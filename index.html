@@ -1013,6 +1013,195 @@ int main() {
 <p class="muted">検証：解答側は箱の状態そのものに対して合法な全隣接移動を再帰探索。N=2〜9・A_i≤4、N=2〜6・A_i≤10、N=2〜5・A_i≤20 の総和がNの倍数となる全入力、重複を除く1,433,165件（延べ1,484,159件）で一致。作問側の独立な逆向きBFSでも、(N,最大値)=(10,3),(11,3),(12,2),(8,5),(7,7),(6,12),(5,25) の4,162,698件で一致。必要十分性の証明も別途監査した。N=100の巨大値を含む20,000件は計約0.31秒。gpt-6.3-astra / persistent、壁時計計測約369秒（テスト含む）。</p>
 <p class="muted">既出チェック：局所的な移送規則自体は古典的で、<a href="https://arxiv.org/abs/cs/0606120">On symmetric sandpiles</a> は一次元の単一の山からの安定状態・到達状態を、<a href="https://numdam.org/articles/10.1051/ita/2012023/">Cori–Phan–Tran (2013)</a> は円環上の関連モデルを扱う。ここでの任意の初期配置から全箱を同数にできるかという判定と、三角数の閾値を使う証明書は検索した範囲では同じ競プロ問題・解法を確認できなかった。完全な新規性や数学上の先取権は保証しない。</p>
 </details></article>
+<article class="problem" id="p010" data-seconds="131"><div class="meta"><a class="number permalink" href="#p010">#010</a><span>2026-12-16</span><span class="time">約 2m 11s · Astra persistent</span></div><h2 class="problem-title">ちょうど K 本の道</h2>
+<p>辺ごとに通行料が決まっている木があります。各質問 (s,t,K) について、頂点 s から頂点 t まで辺をちょうど K 回通って移動するとき、支払う通行料の最小値を求めてください。同じ辺や頂点を何回通ってもかまいません。移動できなければ −1 を出力してください。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 60000、1 ≤ Q ≤ 60000</li><li>1 ≤ w<sub>i</sub> ≤ 10<sup>6</sup></li><li>1 ≤ s,t ≤ N、0 ≤ K ≤ 10<sup>9</sup></li><li>与えられるグラフは木。</li><li>想定実行時間制限：8秒。</li></ul><h3>入力</h3><pre>N Q
+u_1 v_1 w_1
+…
+u_(N−1) v_(N−1) w_(N−1)
+s_1 t_1 K_1
+…
+s_Q t_Q K_Q</pre><h3>出力</h3><p>各質問の答えを1行ずつ出力してください。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>5 7
+1 2 8
+2 3 8
+2 4 5
+4 5 1
+1 3 2
+1 3 4
+1 3 6
+1 3 7
+1 1 4
+5 5 0
+2 4 3</pre><pre>16
+26
+28
+-1
+26
+0
+7</pre></div>
+<details><summary>解説（ネタバレ）</summary>
+<p>余分な歩数をすべて適当な辺で往復させるだけでは足りない。最安の辺が単純路から離れているときは、そこまで行く費用と歩数も考える必要がある。それを頂点ごとに直線として表し、重軽分解で一括して答える。</p>
+<h3>証明</h3>
+<p>P=s-t の単純路。長さ d(s,t) 以下の不足、または余りの奇数は不可能。余り 0 なら路 P の費用が答え。以下 m=(K-d(s,t))/2&gt;0、c[u] は頂点 u の最安隣接辺とする。答えは P の費用に次の最小値の 2 倍を加えたもの：</p>
+<pre>C(P,u) + (m-d(P,u)) c[u],   d(P,u)≤m.
+</pre>
+<p>ここで d は辺数、C は料金。上界は P の頂点から u まで往復し、u で残り回数の最安辺往復を行えば達成。下界には任意の K 歩行で実際に通った最安辺の一端 u を選ぶ。木の各辺の切断を考えると P 上の辺を各 1 回、その外にある u-P の辺を各 2 回は通る。これらを除いた全通過の単価は、その最安辺の料金以上、したがって c[u] 以上。</p>
+<p>根付き木を重軽分解する。a→b を P とある重鎖 H の共通部分（上から下）とする。H の頭の部分木の頂点 u を、その最深の H 上の祖先 p に射影する。P∩H への最短路の着地点は、p が a より上なら a、a→b 内なら p、b より下なら b である。頂点から p までの辺数・料金は根深さ d・根料金 D の差。そして p→着地点の差を符号付きで加える。よって H 上の射影位置の連続する三区間それぞれで、評価する式は</p>
+<pre>offset + B + (x-k)c[u],   k ≤ x
+</pre>
+<p>となる。k=d[u]-f*d[p], B=D[u]-f*D[p]。a より上は (f,x,offset)=(2,m-d[a],D[a])、中は (1,m,0)、b より下は (0,m+d[b],-D[b])。</p>
+<p>l=LCA(s,t)。l の鎖より上にある、根→l と交わる各鎖 H では、l の H への射影 p0（鎖を移動する際に通る親頂点）を用いる。路 P 上の l から p0 への往復をあらかじめ支払い、[a,b]=[p0,p0] として同じ処理を行う。m を d(l,p0) 減らし offset に C(l,p0) を足す。p0 経由が真の最短ではなくても、これは実際に歩けるため最小値を不当に下げない。</p>
+<p>網羅性：U=P∪(root→l) とし、u から初めて U に着く祖先 z を取る。z∈P なら z の鎖の [a,b] への射影（p を [a,b] に丸める）が z で、真の u-P の式を評価する。z が l より上で l と同じ鎖なら、その鎖の [a,b] の上端 a=l への最短路が正確に評価される。z が l より上の別鎖なら z の鎖 H を使う。u と l の鎖 H への射影は共に z 以下であり、その一方が z（両方が z より下なら u と l は z の同じ重い子を共有し、z=LCA(u,l) に反する）。したがって u→p0→l に余計な往復が生じず、その H の処理が真の式を評価する。これは全ての u を尽くす。</p>
+<h3>実装</h3>
+<p>重い子を最後に訪問する DFS 順にすると、鎖 H の頂点 p に射影される頂点が連続し、p の部分木の先頭から重い子の直前までになる（重い子がなければ部分木全体）。H の鎖位置区間に対してセグメント木の標準被覆を取る。セグ木各節点・場合ごとに、候補直線を k の昇順、質問を x の昇順として k≤x になった直線のみを Li Chao 木に追加。候補頂点は各重鎖祖先と各鎖のセグ木の祖先につき一度。質問も同様に分解される。時間 O((N+Q)log³N)、追加空間 O((N+Q)log N)。C++17: main.cpp。</p>
+
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using ll=long long;
+constexpr ll INF=1LL&lt;&lt;61;
+struct Line {
+    int k, w;
+    ll b;
+    ll at(int x) const {return b+1LL*w*x;}
+};
+struct Ask { int x,id; ll offset; };
+struct Segment { int a,b,m,id; ll offset; };
+struct Hull {
+    const vector&lt;Ask&gt;&amp; qs;
+    vector&lt;Line&gt; tree;
+    Hull(const vector&lt;Ask&gt;&amp; v):qs(v),tree(4*v.size(),{0,0,INF}){}
+    void add(Line f,int v,int l,int r) {
+        int m=(l+r)/2;
+        if(f.at(qs[m].x)&lt;tree[v].at(qs[m].x)) swap(f,tree[v]);
+        if(l==r || f.b==INF) return;
+        if(f.at(qs[l].x)&lt;tree[v].at(qs[l].x)) add(f,v*2,l,m);
+        else if(f.at(qs[r].x)&lt;tree[v].at(qs[r].x)) add(f,v*2+1,m+1,r);
+    }
+    ll get(int i,int v,int l,int r) const {
+        ll res=tree[v].at(qs[i].x);
+        if(l==r) return res;
+        int m=(l+r)/2;
+        return min(res,i&lt;=m?get(i,v*2,l,m):get(i,v*2+1,m+1,r));
+    }
+};
+int main(){
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    int n,q;cin&gt;&gt;n&gt;&gt;q;
+    vector&lt;vector&lt;pair&lt;int,int&gt;&gt;&gt; g(n);
+    vector&lt;int&gt; price(n,INT_MAX);
+    for(int i=1,a,b,w;i&lt;n;i++){
+        cin&gt;&gt;a&gt;&gt;b&gt;&gt;w; --a;--b;
+        g[a].emplace_back(b,w);g[b].emplace_back(a,w);
+        price[a]=min(price[a],w);price[b]=min(price[b],w);
+    }
+    vector&lt;int&gt; par(n,-1),dep(n),size(n,1),heavy(n,-1),head(n),order{0};
+    vector&lt;ll&gt; D(n);
+    for(int i=0;i&lt;n;i++){
+        int v=order[i];
+        for(auto [u,w]:g[v]) if(u!=par[v]){
+            par[u]=v;dep[u]=dep[v]+1;D[u]=D[v]+w;order.push_back(u);
+        }
+    }
+    for(int i=n-1;i&gt;0;i--){
+        int v=order[i],p=par[v];
+        size[p]+=size[v];
+        if(heavy[p]&lt;0||size[v]&gt;size[heavy[p]]) heavy[p]=v;
+    }
+    // Heavy child visited last: each chain projection bucket is contiguous.
+    vector&lt;int&gt; tin(n),euler,st{0};
+    while(!st.empty()){
+        int v=st.back();st.pop_back();
+        tin[v]=euler.size();euler.push_back(v);
+        head[v]=(v &amp;&amp; heavy[par[v]]==v)?head[par[v]]:v;
+        if(heavy[v]&gt;=0) st.push_back(heavy[v]);
+        for(auto [u,w]:g[v]) if(par[u]==v&amp;&amp;u!=heavy[v]) st.push_back(u);
+    }
+    vector&lt;vector&lt;Segment&gt;&gt; work(n);
+    vector&lt;ll&gt; base(q,-1),ans(q,INF);
+    for(int id=0;id&lt;q;id++){
+        int s,t,K;cin&gt;&gt;s&gt;&gt;t&gt;&gt;K;--s;--t;
+        int a=s,b=t;
+        while(head[a]!=head[b]){
+            if(dep[head[a]]&lt;dep[head[b]])swap(a,b);
+            a=par[head[a]];
+        }
+        int l=dep[a]&lt;dep[b]?a:b;
+        int d=dep[s]+dep[t]-2*dep[l];
+        if(K&lt;d || ((K-d)&amp;1)) continue;
+        base[id]=D[s]+D[t]-2*D[l];
+        int m=(K-d)/2;
+        if(!m){ans[id]=0;continue;}
+        // Cover both arms of the path, combining their final common chain.
+        for(int u:{s,t}){
+            while(head[u]!=head[l]){
+                int h=head[u];
+                work[h].push_back({h,u,m,id,0});u=par[h];
+            }
+        }
+        int btm=dep[a]&gt;dep[b]?a:b;
+        work[head[l]].push_back({l,btm,m,id,0});
+        // Ancestor chains represent vertices outside the subtree of head[l].
+        for(int p=par[head[l]];p!=-1;p=par[head[p]]){
+            int rem=m-(dep[l]-dep[p]);
+            if(rem&lt;0) break;
+            work[head[p]].push_back({p,p,rem,id,D[l]-D[p]});
+        }
+    }
+    for(int h=0;h&lt;n;h++) if(!work[h].empty()){
+        vector&lt;int&gt; chain;
+        for(int u=h;u!=-1;u=heavy[u]) chain.push_back(u);
+        int L=chain.size(),S=1;while(S&lt;L)S*=2;
+        vector&lt;vector&lt;Ask&gt;&gt; bucket(2*S);
+        vector&lt;int&gt; lo(2*S),hi(2*S);
+        for(int i=S;i&lt;2*S;i++)lo[i]=i-S,hi[i]=i-S+1;
+        for(int i=S-1;i;i--)lo[i]=lo[2*i],hi[i]=hi[2*i+1];
+        auto put=[&amp;](int l,int r,Ask a){
+            for(l+=S,r+=S;l&lt;r;l/=2,r/=2){
+                if(l&amp;1)bucket[l++].push_back(a);
+                if(r&amp;1)bucket[--r].push_back(a);
+            }
+        };
+        vector&lt;Line&gt; lines;
+        for(int mode=0;mode&lt;3;mode++){
+            for(auto [a,b,m,id,off]:work[h]){
+                int l=dep[a]-dep[h],r=dep[b]-dep[h];
+                if(mode==0) put(l,r+1,{m,id,off});
+                if(mode==1) put(0,l,{m-dep[a],id,off+D[a]});
+                if(mode==2) put(r+1,L,{m+dep[b],id,off-D[b]});
+            }
+            for(int i=1;i&lt;2*S;i++){
+                auto &amp;qs=bucket[i];
+                if(qs.empty())continue;
+                sort(qs.begin(),qs.end(),[](auto a,auto b){return a.x&lt;b.x;});
+                lines.clear();
+                int factor=mode==0?1:mode==1?2:0;
+                for(int j=lo[i];j&lt;hi[i];j++){
+                    int p=chain[j],end=heavy[p]&lt;0?tin[p]+size[p]:tin[heavy[p]];
+                    for(int z=tin[p];z&lt;end;z++){
+                        int u=euler[z],k=dep[u]-factor*dep[p];
+                        if(k&gt;qs.back().x)continue;
+                        lines.push_back({k,price[u],D[u]-factor*D[p]-1LL*k*price[u]});
+                    }
+                }
+                sort(lines.begin(),lines.end(),[](auto a,auto b){return a.k&lt;b.k;});
+                int z=0,r=(int)qs.size()-1;
+                Hull hull(qs);
+                for(int j=0;j&lt;=r;j++){
+                    auto [x,id,off]=qs[j];
+                    while(z&lt;(int)lines.size()&amp;&amp;lines[z].k&lt;=x)hull.add(lines[z++],1,0,r);
+                    if(z)ans[id]=min(ans[id],off+hull.get(j,1,0,r));
+                }
+                qs.clear();
+            }
+        }
+    }
+    for(int i=0;i&lt;q;i++)cout&lt;&lt;(base[i]&lt;0?-1:base[i]+2*ans[i])&lt;&lt;'\n';
+}
+</code></pre></details>
+<p class="muted">検証：歩行の全列挙179,313問と1辺ずつ緩和する独立DP3,296,440問、サンプル7問が一致。作問側も別のDPで180,000問を検証し、さらに独立の頂点全走査法と実際の解答実装の98,000問を照合。N=Q=60,000の道・二分木・櫛・乱択・星・箒で最長約0.387秒（測定環境での実測）。gpt-6.3-astra / persistent、開始から検証完了まで約131秒（最初の報告まで約143秒）。</p>
+<p class="muted">既出チェック：<a href="https://codeforces.com/problemset/problem/1000/G">CF1000G Two-Paths</a> は歩数の制限のない歩行で頂点報酬を最適化する問題、<a href="https://atcoder.jp/contests/abc267/tasks/abc267_f">ABC267 F Exactly K Steps</a> は木上で距離がちょうどKの頂点を求める問題。ここでは端点を固定し、辺の通過回数を指定して最小通行料を求めるため異なる。検索範囲で同一問題は見つからなかったが、完全な新規性は保証しない。</p>
+</details></article>
 <!-- PROBLEMS_END -->
 </section><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a> · AI-generated, independently tested.</footer></main><script>
 (() => {
