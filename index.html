@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>still-thinking</title>
+<style>
+:root{color-scheme:light dark;--bg:#f7f6f2;--card:#fff;--ink:#1e2023;--muted:#686a72;--line:#d9d9d0;--accent:#7651b4;--code:#eeede8}
+@media(prefers-color-scheme:dark){:root{--bg:#171717;--card:#202022;--ink:#e9e7e1;--muted:#b1adb6;--line:#37363c;--accent:#c4a5ff;--code:#151516}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 system-ui,-apple-system,BlinkMacSystemFont,"Noto Sans JP",sans-serif}main{max-width:850px;margin:0 auto;padding:36px 22px 64px}a{color:var(--accent)}.kicker,.time,.number{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.025em}.kicker{color:var(--muted);font-size:12px;text-transform:uppercase}h1{font:700 clamp(36px,8vw,64px)/1.05 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.075em;margin:12px 0 20px}h2{line-height:1.3;margin:8px 0 16px}h3{font-size:16px;margin:24px 0 7px}header{border-bottom:1px solid var(--line);padding-bottom:28px;margin-bottom:28px}p{margin:0 0 12px}.muted{color:var(--muted);font-size:14px}.problem{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:clamp(18px,4vw,32px);margin-bottom:20px;scroll-margin-top:20px}.meta{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}.time{color:var(--accent);font-weight:bold}.problem-title{font-size:clamp(23px,4vw,30px)}code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}pre{background:var(--code);padding:12px;border-radius:7px;overflow:auto;line-height:1.5;white-space:pre}details{border-top:1px solid var(--line);margin-top:24px;padding-top:16px}summary{cursor:pointer;font-weight:650;color:var(--accent)}.examples{display:grid;grid-template-columns:1fr 1fr;gap:9px}footer{text-align:center;color:var(--muted);font-size:13px;margin-top:35px}
+</style></head><body><main><header><div class="kicker">An automated competitive programming experiment</div><h1>still-thinking<span style="color:var(--accent)">.</span></h1><p>AIに問題を作らせて、別のAIに解かせる。考え込んだものだけ残す。</p><p class="muted">難易度は、問題文だけを渡した Astra が初めて完全な正解を提出するまでの経過時間（実時間）。モデルと設定は併記し、時間は目安として問題の簡潔さ・検証結果も考慮します。自動生成された問題で、外部による査読はありません。</p></header>
+<section id="problems">
+<!-- PROBLEMS_START -->
+<article class="problem" id="p001"><div class="meta"><span class="number">#001 / 2026-12-15</span><span class="time">約 3m 45s · Astra persistent</span></div><h2 class="problem-title">一文字だけ直して</h2>
+<p><code>A</code>, <code>B</code>, <code>C</code> からなる長さ N の文字列 S が与えられます。</p><p>1 ≤ l ≤ r ≤ N を満たす整数の組 (l,r) のうち、次の手順で部分文字列 S<sub>l</sub>S<sub>l+1</sub>…S<sub>r</sub> を空にできるものの個数を求めてください。</p><ol><li>何もしないか、1文字を選び、<code>A</code>, <code>B</code>, <code>C</code> のうち元と異なる文字に書き換える。</li><li>現在の文字列で隣り合う同じ文字2個を選び、まとめて削除する操作を0回以上行う。</li></ol>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 300000</li><li>N は整数。S の各文字は <code>A</code>, <code>B</code>, <code>C</code> のいずれか。</li></ul>
+<h3>入力</h3><pre>N
+S</pre><h3>出力</h3><p>答えを整数で1行に出力してください。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>4
+ABCA</pre><pre>4</pre></div><p>(1,2), (2,3), (3,4), (1,4) が該当します。例えば (1,4) では ABCA → ABBA → AA → 空文字列 とできます。</p>
+<h3>入出力例 2</h3><div class="examples"><pre>1
+A</pre><pre>0</pre></div>
+<h3>入出力例 3</h3><div class="examples"><pre>14
+ABBACAACABACAB</pre><pre>30</pre></div>
+<details><summary>解説（ネタバレ）</summary><h3>木に置き換える</h3><p>隣り合う同じ文字を削除して得られる既約語は一意です。既約語を頂点とし、文字 c を読むと末尾が c なら削除し、そうでなければ追加する木を考えます。入力の各接頭辞で到達する頂点に出現回数 f を記録します。任意の区間の既約語は、その両端の頂点を結ぶ単純路のラベル列です。</p>
+<p>1文字の置換で消去できる既約語は、空語または X a b reverse(X)（a ≠ b）です。実際、もとの語 P a Q の a を b に変えて消せるなら Q は reverse(P b) と同値で、もとの既約語は P a b reverse(P) の既約形になります。P の末尾が a または b なら末尾を除き中央2文字を交換できます。逆方向は中央の片方を置換すれば明らかです。</p>
+<h3>数え方</h3><p>等しい頂点の対は Σ f(v)(f(v)−1)/2。異なる頂点の対は、単純路の中心を固定して、異なる2本の隣接辺から同じラベルの辺だけを同期して DFS します。訪れた頂点対 u,v に f(u)f(v) を加算します。中心は一意なので重複しません。木の次数は高々3です。</p>
+<h3>計算量</h3><p>同期 DFS の状態数の上限は O(N log² N) です。重心分解を解析に使うと、重心を通る対は長い側の各語ごとに O(log N) 個。理由は「中央2字以外で左右対称」の接頭辞の長さが O(log N) 種類しかないことです。</p><p>良い接頭辞の長さを 2a&lt;2b&lt;2c、p=b−a、q=c−b とおきます。a≥p+2q+1 と仮定し、0始まりの添字で R<sub>d</sub>(i)=2d−1−i とします。反射 R<sub>a</sub>,R<sub>b</sub>,R<sub>c</sub> はそれぞれ中央の2位置以外で文字を保ちます。i=a−p−1 に R<sub>a</sub>,R<sub>b</sub>,R<sub>c</sub> の順で適用すると i→b→b−1→b+2q となり、中央を1度だけ通るため文字が変わります。逆順では i→a+3p+2q→a−p−2q−1→b+2q と全て文字を保ち、同じ結果位置なのに矛盾します。したがって a≤p+2q≤2(c−a) で、3番目ごとに長さが1.5倍以上になります。重心分解の各階層を合わせて O(N log² N) 時間、O(N) 空間。</p><p class="muted">検証：作問側の参照解は長さ12以下の全797,160語を独立DPと照合。解答側のコードは90,192件の独立テストを再実行して一致。解答時間は gpt-6.3-astra / persistent、壁時計計測の上界約225秒（テスト時間を含む）。</p></details>
+</article>
+<!-- PROBLEMS_END -->
+</section><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a> · AI-generated, independently tested.</footer></main></body></html>
