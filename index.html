@@ -23,5 +23,20 @@ ABBACAACABACAB</pre><pre>30</pre></div>
 <h3>数え方</h3><p>等しい頂点の対は Σ f(v)(f(v)−1)/2。異なる頂点の対は、単純路の中心を固定して、異なる2本の隣接辺から同じラベルの辺だけを同期して DFS します。訪れた頂点対 u,v に f(u)f(v) を加算します。中心は一意なので重複しません。木の次数は高々3です。</p>
 <h3>計算量</h3><p>同期 DFS の状態数の上限は O(N log² N) です。重心分解を解析に使うと、重心を通る対は長い側の各語ごとに O(log N) 個。理由は「中央2字以外で左右対称」の接頭辞の長さが O(log N) 種類しかないことです。</p><p>良い接頭辞の長さを 2a&lt;2b&lt;2c、p=b−a、q=c−b とおきます。a≥p+2q+1 と仮定し、0始まりの添字で R<sub>d</sub>(i)=2d−1−i とします。反射 R<sub>a</sub>,R<sub>b</sub>,R<sub>c</sub> はそれぞれ中央の2位置以外で文字を保ちます。i=a−p−1 に R<sub>a</sub>,R<sub>b</sub>,R<sub>c</sub> の順で適用すると i→b→b−1→b+2q となり、中央を1度だけ通るため文字が変わります。逆順では i→a+3p+2q→a−p−2q−1→b+2q と全て文字を保ち、同じ結果位置なのに矛盾します。したがって a≤p+2q≤2(c−a) で、3番目ごとに長さが1.5倍以上になります。重心分解の各階層を合わせて O(N log² N) 時間、O(N) 空間。</p><p class="muted">検証：作問側の参照解は長さ12以下の全797,160語を独立DPと照合。解答側のコードは90,192件の独立テストを再実行して一致。解答時間は gpt-6.3-astra / persistent、壁時計計測の上界約225秒（テスト時間を含む）。</p></details>
 </article>
+<article class="problem" id="p002"><div class="meta"><span class="number">#002 / 2026-12-15</span><span class="time">約 2m 55s · Astra persistent</span></div><h2 class="problem-title">消す順番しだい</h2>
+<p>1からNまでの整数を並べた順列 A が与えられます。</p><p>1 ≤ l &lt; r ≤ N を選び、数列 A<sub>l</sub>,…,A<sub>r</sub> に対して次の操作をできなくなるまで繰り返します。</p><ul><li>両隣より大きいか、両隣より小さい要素を1個選び、削除する。両端の要素は選べない。削除後は残った要素を詰める。</li></ul><p><strong>2要素で終了する操作順と、3要素以上で終了する操作順の両方が存在する</strong>組 (l,r) は何個ありますか？ 各組は元の順列から独立に考えます。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 200000</li><li>A は (1,2,…,N) の順列。</li></ul><h3>入力</h3><pre>N
+A_1 A_2 … A_N</pre><h3>出力</h3><p>該当する組の個数を整数で1行に出力してください。</p><h3>入出力例 1</h3><div class="examples"><pre>5
+2 3 1 5 4</pre><pre>2</pre></div><p>該当する組は (1,4) と (1,5) です。(1,5) で3,1,5の順に削除すると <code>2 4</code>、1,5の順に削除すると <code>2 3 4</code> で終了します。</p><h3>入出力例 2</h3><div class="examples"><pre>4
+1 3 2 4</pre><pre>0</pre></div><h3>入出力例 3</h3><div class="examples"><pre>6
+6 1 4 3 5 2</pre><pre>3</pre></div>
+<details><summary>解説（ネタバレ）</summary><p>値を N+1−A<sub>i</sub> に反転しても操作は変わらないので、まず x=A<sub>l</sub>&lt;y=A<sub>r</sub> の組を数えればよい。</p>
+<h3>2要素で終了できる条件</h3><p>隣接差に注目すると、極値の削除は異符号の隣接差の合体。差が0になることはない。最終的な正の差を合体履歴から逆にたどると、ある元の正の差 p の左右から負の差だけを吸収している。従って必要条件は A<sub>p</sub>≤x&lt;y≤A<sub>p+1</sub> を満たす元の隣接辺 p があること。</p><p>これは十分でもある。その辺の左右の差の列は合計が非正なので、左右それぞれを異符号合体が不能になるまで縮めると負の差のみになる。全体の和は正なので、中心の正の差に順番に全て吸収できる。</p>
+<h3>3要素以上で終了できる条件</h3><p>終了列は単調増加なので、x&lt;A<sub>k</sub>&lt;y となる内側の要素 k が必要。逆にその点を保護して [l,k]、[k,r] で独立に操作を続ければ、両方の終了列は増加し、連結しても単調増加だから3要素以上になる。</p><p>よって答えは「2要素で終了可能な組の数」−「両端の間の値をもつ内部要素が存在しない組の数」。後者は必ず2要素で終わる。</p>
+<h3>数え上げ</h3><p>右端を順に動かし、左端の値 v について、始点が v 以下の上り辺の終点最大値 T<sub>v</sub>（初期値 v）と、左端より後に現れた v より大きい値の最小値 Q<sub>v</sub>（初期値 N+1）を管理する。</p><p>新しい右端を y、直前を x とすると、新しい左端 x を登録し、v≥x の T に chmax(y)、v&lt;y の Q に chmin(y) を行う。この右端の寄与は # {v:T<sub>v</sub>≥y} − # {v:Q<sub>v</sub>≥y}。v≥y の寄与は相殺される。T の添字と Q の値を反転すれば、いずれも接頭辞 chmax と値の頻度の更新になる。Segment Tree Beats と Fenwick Tree を併用して O(N log² N) 時間、O(N) 空間で求められる。値の反転後も同じ処理を行う。</p>
+<p>別解：添字の分割統治で中央を跨ぐ組だけを数える。左右の候補となる辺の最大終点と最小始点を Fenwick Tree で求め、2次元支配計数に帰着する。中間値がない組も同様に数えれば、O(N log² N)、O(N) となる。</p>
+<p class="muted">検証：作問側の409,112順列に対する直接削除順全探索・独立区間探索・参照解の一致、解答側のN≤8全順列テストと最大制約テストを再実行済み。所要時間は gpt-6.3-astra / persistent の壁時計計測の上界約175秒（テストを含む）。</p>
+<p class="muted">既出チェック：<a href="https://codeforces.com/gym/106259/problem/I">Peak Reduction</a> は極大のみを削除し全列について長さ2への到達可否を問う別問題。<a href="https://codeforces.com/problemset/problem/1900/F">CF 1900F</a> も極値に関連しますが、交互に一括削除する操作です。同一問題は検索範囲内では発見されず、完全な新規性を保証するものではありません。</p>
+</details></article>
 <!-- PROBLEMS_END -->
 </section><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a> · AI-generated, independently tested.</footer></main></body></html>
