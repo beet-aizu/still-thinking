@@ -1202,6 +1202,147 @@ int main(){
 <p class="muted">検証：歩行の全列挙179,313問と1辺ずつ緩和する独立DP3,296,440問、サンプル7問が一致。作問側も別のDPで180,000問を検証し、さらに独立の頂点全走査法と実際の解答実装の98,000問を照合。N=Q=60,000の道・二分木・櫛・乱択・星・箒で最長約0.387秒（測定環境での実測）。gpt-6.3-astra / persistent、開始から検証完了まで約131秒（最初の報告まで約143秒）。</p>
 <p class="muted">既出チェック：<a href="https://codeforces.com/problemset/problem/1000/G">CF1000G Two-Paths</a> は歩数の制限のない歩行で頂点報酬を最適化する問題、<a href="https://atcoder.jp/contests/abc267/tasks/abc267_f">ABC267 F Exactly K Steps</a> は木上で距離がちょうどKの頂点を求める問題。ここでは端点を固定し、辺の通過回数を指定して最小通行料を求めるため異なる。検索範囲で同一問題は見つからなかったが、完全な新規性は保証しない。</p>
 </details></article>
+<article class="problem" id="p011" data-seconds="133"><div class="meta"><a class="number permalink" href="#p011">#011</a><span>2026-12-16</span><span class="time">約 2m 13s · Astra persistent</span></div><h2 class="problem-title">層ごとに読む</h2>
+<p>頂点1を根とする木があり、各頂点には英小文字が一つ書かれています。各頂点の子は高々二つです。各頂点で子の順番を自由に決めてから、根をキューに入れて幅優先探索を行います。頂点を取り出すたびに、その文字を記録し、子を決めた順番でキューの末尾に加えます。</p>
+<p>できる文字列のうち、辞書順で最小のものを求めてください。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 200000</li><li>各 i=2,…,N の親 p<sub>i</sub> は 1 ≤ p<sub>i</sub> &lt; i</li><li>各頂点の子は高々二つ。</li><li>S は長さ N の英小文字列。</li><li>想定実行時間制限5秒、メモリ制限512MB。</li></ul>
+<h3>入力</h3><pre>N
+S
+p_2 … p_N</pre><h3>出力</h3><p>辞書順で最小の文字列を出力してください。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>7
+raaabaz
+1 1 2 2 3 6</pre><pre>raaaabz</pre></div>
+<h3>入出力例 2</h3><div class="examples"><pre>7
+aaaaacb
+1 1 2 3 4 5</pre><pre>aaaaabc</pre></div>
+<details><summary>解説（ネタバレ）</summary>
+<h3>部分木の最適解を層に分解する</h3>
+<p>幅優先探索の文字列を、根からの深さごとの文字列の連結として考える。ある部分木に着目すると、その部分木の各深さの頂点は、全体の対応する深さの中で必ず連続して現れる。ある層で先に並ぶ頂点の子は、次の層でも先に並ぶからである。</p>
+<p>部分木の外側の子順序を固定すると、部分木の頂点の文字が現れる位置と各層の長さは、部分木内部の子順序に依存しない。従って、部分木単独の幅優先文字列を辞書順最小にすれば全体も悪化しない。子が二つの場合、それぞれの最適な層文字列を X<sub>i</sub>,Y<sub>i</sub> とする。子 X が先なら親の層は X<sub>i</sub>Y<sub>i</sub>、子 Y が先なら Y<sub>i</sub>X<sub>i</sub> となる。浅い層から順に、初めて両者が異なる層で小さい方を選ぶ。一方の層が空なら順序の差はない。全層が同じならどちらでもよい。各層ごとに別々に順序を選んではいけない。</p>
+<p>層の列は深い方を先頭としてベクタに保持し、p<sub>i</sub>&lt;i なので後ろから親へ渡す。頂点の文字を最後に1層追加し、子二つのベクタは末尾を合わせる。長い方を保持して重なる層だけを比較・結合すると、重ならない層はそのまま使える。</p>
+<h3>短い文字列の長さだけに依存する比較</h3>
+<p>問題は、層文字列をすべて明示的に連結して比べると長い文字列を何度も読む必要が生じること。長い語を L、短い語を T、m=|T| とする。比較の符号は LT 対 TL と、LT 対無限周期語 TTT… の先頭 |L|+m 文字とで等しい。</p>
+<p>実際、L が周期語と初めて異なる位置を j とする。TL の位置 j は、j&lt;m なら T[j]、そうでなければ L[j−m] であり、どちらも周期語の文字と一致する。j より前も同様に一致するため、LT と TL の最初の差は j になる。L 全体が周期語に一致する場合は、TL 全体も周期語に一致するので、LT の末尾の T を、位相 |L| mod m から始まる残りの周期語と比較すればよい。</p>
+<h3>両端の二進カウンタと Z 配列</h3>
+<p>各層文字列を、前に付け加えたブロックのスタック（逆順に読む）と後ろに付け加えたブロックのスタック（順方向に読む）に分けて持つ。ブロックの長さは2のべき乗で、スタック内では底から先に向かって長さが減る。各ブロックは実際の読み順の文字列とその Z 配列（Z[i] は先頭と位置 i からの接尾辞の最長共通接頭辞長）を保存する。</p>
+<p>一文字を端に追加したら長さ1のブロックとして積み、同じ長さのブロックが二つ隣接したら適切な順に連結して Z 配列を線形時間で再構築する。どちらのスタックも二進カウンタと同じ動作になり、合計 O(log N) 個のブロックを保持する。</p>
+<p>短い語 T を一度展開しておき、L のブロック B を順に巡る。B の長さを k とし、周期語の今の位相を q とする。最初の min(k,m) 文字を T[(q+j) mod m] と比較する。k≤m ならこの直接比較だけでよい。k&gt;m かつ最初の m 文字が一致したなら、残りが周期語と一致するかどうかは B 自身の m 文字ずらした一致長 Z<sub>B</sub>[m] だけで判定できる。周期語では m 離れた文字が同じだからである。</p>
+<ul><li>r=Z<sub>B</sub>[m] として m+r&lt;k なら、位置 m+r が最初の不一致。B[r] はそこより前で周期語と一致済みなので、B[m+r] と B[r] を比較すればよい。</li><li>m+r=k ならブロック全体が周期語と一致する。位相を (q+k) mod m に進める。</li></ul>
+<p>全ブロックが一致した場合だけ末尾の T も比較する。1ブロックあたり O(m)、全体で O(m log N)。ハッシュを使わず決定的に比較できる。</p>
+<h3>短い方を移す償却計算量</h3>
+<p>層の結合では文字数の多い方のデータ構造を保持し、短い方の文字だけを展開して前または後ろに追加する。前に追加する場合は末尾から順に一文字ずつ追加する。ある文字が短い側として移動するたび、それが属する層の長さは2倍以上になる。各文字が移動する回数は O(log N) 回なので、全結合で短い側の文字数の合計は O(N log N)。1回の層比較の O(m log N) はこれにより全体 O(N log² N) になる。</p>
+<p>二進カウンタのブロック再構築も、一つの文字を挿入してから保持されている間、その文字が新しく組み込まれるブロックは長さが倍々に増える。したがって挿入1回につき償却 O(log N)。文字挿入（頂点の追加および短い側からの移動）の総数 O(N log N) と合わせて、時間は O(N log² N)。存在する層文字列には頂点の文字が合計 N 個以下しかなく、ブロックの文字列と Z 配列の合計領域も線形なので、空間 O(N)。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+// A block holds its text and the length of agreement with each shifted copy.
+struct Block {
+    string s;
+    vector&lt;int&gt; z;
+    explicit Block(char c): s(1,c) {}
+    explicit Block(string t): s(move(t)), z(s.size()) {
+        int n=s.size();
+        for (int i=1,l=0,r=0;i&lt;n;i++) {
+            if (i&lt;r) z[i]=min(r-i,z[i-l]);
+            while (i+z[i]&lt;n &amp;&amp; s[z[i]]==s[i+z[i]]) ++z[i];
+            if (i+z[i]&gt;r) l=i,r=i+z[i];
+        }
+    }
+};
+struct Level {
+    int n=0;
+    vector&lt;Block&gt; front,back;
+    // Each side is a binary counter, with its smallest block outermost.
+    void add(char c, bool prepend) {
+        ++n;
+        auto &amp;v=prepend ? front : back;
+        v.emplace_back(c);
+        while (v.size()&gt;=2 &amp;&amp; v.back().s.size()==v[v.size()-2].s.size()) {
+            auto &amp;a=v[v.size()-2].s, &amp;b=v.back().s;
+            string s=prepend ? b+a : a+b;
+            v.pop_back(); v.pop_back(); v.emplace_back(move(s));
+        }
+    }
+    string str() const {
+        string s; s.reserve(n);
+        for (auto it=front.rbegin();it!=front.rend();++it) s+=it-&gt;s;
+        for (auto &amp;b:back) s+=b.s;
+        return s;
+    }
+    // sign of (this + t) versus (t + this). t is the shorter word.
+    int cmp(const string &amp;t) const {
+        int m=t.size(),phase=0;
+        auto step=[&amp;](const Block &amp;b)-&gt;int {
+            int k=b.s.size();
+            for (int j=0;j&lt;min(k,m);j++) {
+                if (b.s[j]!=t[phase]) return b.s[j]-t[phase];
+                if (++phase==m) phase=0;
+            }
+            if (k&gt;m) {
+                int r=b.z[m];
+                if (m+r&lt;k) return b.s[m+r]-b.s[r];
+                phase=(phase+k-m)%m;
+            }
+            return 0;
+        };
+        for (auto it=front.rbegin();it!=front.rend();++it)
+            if (int c=step(*it)) return c;
+        for (auto &amp;b:back) if (int c=step(b)) return c;
+        for (char c:t) {
+            if (c!=t[phase]) return c-t[phase];
+            if (++phase==m) phase=0;
+        }
+        return 0;
+    }
+    int compare(const Level &amp;b) const {
+        return n&gt;=b.n ? cmp(b.str()) : -b.cmp(str());
+    }
+    // Store the concatenation here, keeping the larger representation.
+    void merge(Level &amp;b, bool bFirst) {
+        if (n&lt;b.n) { swap(*this,b); bFirst=!bFirst; }
+        auto t=b.str();
+        if (bFirst) reverse(t.begin(),t.end());
+        for (char c:t) add(c,bFirst);
+    }
+};
+
+string solve(const string &amp;s, const vector&lt;int&gt; &amp;par) {
+    int n=s.size();
+    vector&lt;vector&lt;Level&gt;&gt; a(n); // deepest first
+    for (int v=n-1;v&gt;=0;--v) {
+        auto &amp;x=a[v];
+        x.emplace_back();
+        x.back().add(s[v],false);
+        if (!v) break;
+        auto &amp;y=a[par[v]];
+        if (x.size()&gt;y.size()) x.swap(y);
+        int h=x.size(),k=y.size();
+        bool xFirst=false;
+        for (int i=1;i&lt;=h;i++) {
+            int cmp=x[h-i].compare(y[k-i]);
+            if (cmp) { xFirst=cmp&lt;0; break; }
+        }
+        for (int i=1;i&lt;=h;i++) y[k-i].merge(x[h-i],xFirst);
+        vector&lt;Level&gt;().swap(x);
+    }
+    string ans; ans.reserve(n);
+    for (auto it=a[0].rbegin();it!=a[0].rend();++it) ans+=it-&gt;str();
+    return ans;
+}
+#ifndef TEST
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n; string s;
+    cin&gt;&gt;n&gt;&gt;s;
+    vector&lt;int&gt; p(n);
+    for (int i=1;i&lt;n;i++) { cin&gt;&gt;p[i]; --p[i]; }
+    cout&lt;&lt;solve(s,p)&lt;&lt;'\n';
+}
+#endif
+</code></pre></details>
+<p class="muted">検証：全許容親列と全2文字ラベル N=2〜8 の393,892件、およびN≤21の乱択20,000件に対し、子順の全割当てから実際にキュー BFS を行う合計2,834,926回の全探索と一致。周期語・不一致文字・前後ブロックの別途20,000比較も一致。作問側の別アルゴリズム（ハッシュ候補を厳密に検査）とも600小中規模入力と最大5形状で一致。N=200,000の6形状で実測0.043〜0.300秒、最大31,824KiB。gpt-6.3-astra / persistent、壁時計計測上界約133秒（テスト含む）。</p>
+<p class="muted">既出チェック：<a href="https://info.atcoder.jp/entry/algorithm_lectures/lex_min_string_concatenation">文字列の並べ替えと辞書順最小化</a>は通常の文字列連結比較の関連技法。<a href="https://codeforces.com/problemset/problem/2237/I2">CF2237 I2</a> は子順固定の木における色依存の探索であり別問題。今回はBFSの全層に共通の子順制約と、決定的な高速文字列比較の組合せが中心。検索範囲内で同一問題は見つからなかったが、完全な新規性は保証しない。</p>
+</details></article>
 <!-- PROBLEMS_END -->
 </section><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a> · AI-generated, independently tested.</footer></main><script>
 (() => {
