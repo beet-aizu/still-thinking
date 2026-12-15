@@ -623,6 +623,250 @@ int main(){
 <p class="muted">検証：合法な頂点削除順を直接列挙して辺の記録を集合にした独立検査と、N≤5 の全399連結カクタスに対する897,340条件、N=6〜10 の乱択10,000件が一致。作問側の別実装でも小規模ランダム30,000件を直接削除全探索と照合。最大 N=300000 のパス、および一つの頂点に多数の異なる多項式が寄与する N=229007 のカクタスに対する独立期待値とも一致。gpt-6.3-astra / persistent、壁時計計測上界約133秒（テスト含む）。</p>
 <p class="muted">既出チェック：<a href="https://atcoder.jp/contests/abc226/tasks/abc226_e">ABC226 E</a> は各頂点の出次数が1となる向き付けの数を扱う別問題。<a href="https://www.sciencedirect.com/science/article/pii/S0166218X26001551">Note about the complexity of the acyclic orientation with parity constraint problem</a> は入次数の偶奇を指定した非巡回向き付けの存在判定を扱う。今回のカクタスに対する任意の法の次数条件・偶奇計数・疎な多項式積とは異なり、検索範囲内で同一問題は見つからなかったが、完全な新規性は保証しない。</p>
 </details></article>
+<article class="problem" id="p008" data-seconds="148"><div class="meta"><a class="number permalink" href="#p008">#008</a><span>2026-12-16</span><span class="time">約 2m 28s · Astra persistent</span></div><h2 class="problem-title">辺を一度ずつ</h2>
+<p>頂点 1,…,N と N 本の辺からなる、連結な単純無向グラフが与えられます。はじめ、頂点 i には札 i が置かれています。</p>
+<p>辺を好きな順に1本ずつ選び、選んだ辺の両端にある札を交換します。すべての辺をちょうど1回ずつ選んだとき、札 i が頂点 P<sub>i</sub> にあるような辺の順番は何通りありますか。答えを998244353で割った余りを求めてください。</p>
+<h3>制約</h3><ul><li>3 ≤ N ≤ 45</li><li>グラフは連結であり、自己ループ・多重辺はない。</li><li>P は1,…,Nの順列。</li><li>想定実行時間制限：4秒。</li></ul>
+<h3>入力</h3><pre>N
+u_1 v_1
+…
+u_N v_N
+P_1 … P_N</pre>
+<h3>出力</h3><p>条件を満たす辺の順番の個数を998244353で割った余りを出力してください。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>4
+1 2
+2 3
+3 4
+4 1
+3 4 1 2</pre><pre>8</pre></div>
+<h3>入出力例 2</h3><div class="examples"><pre>6
+1 2
+2 3
+3 4
+4 1
+1 5
+5 6
+3 4 5 2 6 1</pre><pre>56</pre></div>
+<h3>入出力例 3</h3><div class="examples"><pre>6
+1 2
+2 3
+3 4
+4 1
+1 5
+5 6
+2 1 5 6 4 3</pre><pre>0</pre></div>
+<details><summary>解説（ネタバレ）</summary>
+<h3>辺を1本だけ除く</h3>
+<p>連結で頂点数と辺数が同じなので、グラフにはちょうど1個の単純閉路がある。その閉路上に任意の辺 e=(u,v) を固定する。e を選ぶ直前、u に札 a、v に札 b が置かれていると仮定し、相異なる a,b を全列挙する。</p>
+<p>e の交換だけを省略して他の交換を同じ順番で行うと、それ以降の札 a,b の動きが入れ替わる。よって残りの木の辺で最終的に達成すべき順列 Q は、P の a,b 番目を入れ替えたものである。</p>
+<h3>木では各頂点の局所的な順番が決まる</h3>
+<p>各辺は一度しか選ばないので、木における札 i の移動経路は i から Q<sub>i</sub> への唯一の単純路でなければならない。頂点 w で、その経路が辺 f から入って辺 g で出るなら、w に接続する辺の交換順では f の直後が g でなければならない。札が w から出発する場合は最初、w で終わる場合は最後という条件になる。始点と終点を共通の番兵で表し、「入ってきた辺（または番兵）→出ていく辺（または番兵）」を全札について記録しよう。</p>
+<p>対応が衝突する、または番兵からたどって接続する全辺を一度ずつ訪れ番兵へ戻れない場合は不可能。それ以外では、局所順が一意に決まる。逆に、全頂点の局所順を守るように辺を選べば、各札は必ず指定した経路をたどる。ある札が頂点に来た次の交換は、経路に記録された次の辺だからである。</p>
+<p>u,v の局所順でそれぞれ札 a,b が存在する隙間に e を挿入する。その隙間は各々高々1個であり、見つからなければこの仮定は不可能。局所順の隣接する辺同士に先後関係を課す。全頂点の先後関係を満たす辺順は必ず P を実現し、逆も成り立つ。どの辺順でも e の直前の2枚の札は一意なので、a,b の列挙で重複しない。</p>
+<h3>先後関係のグラフを森にする</h3>
+<p>木だけを考えると、各頂点に接続する辺を局所順の鎖で結んだ比較グラフは連結である。頂点は元の木の辺（N−1個）、比較辺は Σ(deg(w)−1)=N−2 本なので、この比較グラフも木になる。e を挿入した比較グラフから e を除けば、この木の一部の比較辺がなくなるだけで、森となる。</p>
+<p>各交換に独立な一様乱数の時刻（0～1）を与える。時刻順で選べば N! 通りが等確率なので、先後関係を満たす確率を N! 倍すればよい。e の時刻 z を固定すると、残る比較グラフは森である。隣接する e との比較条件だけが、時刻が z より先か後かという制限を課す。</p>
+<h3>多項式を積分する木DP</h3>
+<p>森の各成分を根付き木にする。頂点の時刻を t として、子からの条件付き確率の積を、t&lt;z のとき L(t)、t&gt;z のとき R(t) と書く。これらは多項式であり、e との比較を満たさない側は0とする。L,R の定数項0の原始関数を A,B、D=A(z)−B(z) と置く。親の時刻が x で、自分が親より先なら子から親へ伝える関数は</p>
+<ul><li>x&lt;z：A(x)</li><li>x&gt;z：B(x)+D</li></ul>
+<p>自分が親より後ならそれぞれ B(1)+D−A(x)、B(1)−B(x) となる。これは許される区間 [0,x] または [x,1] で積分しただけである。根は時刻1の仮想の親より先にする。各成分の根の積が、e の時刻 z を固定した条件付き確率 F(z) となる。</p>
+<p>変数 t,z に関する合計次数は、子の積で足し合わされ、積分ごとに高々1増える。e 以外の N−1 頂点を積分するので F(z) の次数は高々 N−1 である。従って N 個の相異なる点の値から F を復元できる。実装では、各単項式 z<sup>k</sup> の [0,1] 上の積分値 1/(k+1) を再現する N 個の重みを前計算し、評価値の重み付き和で積分する。評価は多項式の形式的な代入なので、点として 0,1,…,N−1 を法998244353上で使ってよい（z が区間外の実際の時刻だと解釈する必要はない）。最後に N! を掛け、a,b の全候補について加える。</p>
+<p>1回の評価では部分木サイズの積で多項式積の費用を評価でき、全木で O(N²)。N 点評価を各 a,b について行うので全体 O(N⁵) 時間、O(N²) 空間。次数は小さく、全計算を法998244353上で扱える。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using Edge = pair&lt;int,int&gt;;
+using Poly = vector&lt;int&gt;;
+const int MOD = 998244353, MX = 46;
+int mul(int x,int y){return int(1LL*x*y%MOD);}
+int add(int x,int y){x+=y; return x&gt;=MOD?x-MOD:x;}
+int sub(int x,int y){return x&lt;y?x-y+MOD:x-y;}
+int mpow(int a,int k){
+    int r=1;
+    for(;k;k&gt;&gt;=1,a=mul(a,a)) if(k&amp;1) r=mul(r,a);
+    return r;
+}
+Poly product(const Poly&amp; a,const Poly&amp; b){
+    Poly c(a.size()+b.size()-1);
+    for(int i=0;i&lt;(int)a.size();i++) if(a[i])
+        for(int j=0;j&lt;(int)b.size();j++)
+            c[i+j]=add(c[i+j],mul(a[i],b[j]));
+    return c;
+}
+int eval(const Poly&amp; a,int x){
+    int v=0;
+    for(int i=int(a.size())-1;i&gt;=0;i--) v=add(mul(v,x),a[i]);
+    return v;
+}
+
+struct Solver{
+    int n,e,inv[MX],weight[MX],fac;
+    vector&lt;Edge&gt; edges;
+    vector&lt;int&gt; tree[MX],p;
+    int step[MX][MX]; // first edge on a tree path
+    vector&lt;Edge&gt; adj[MX]; // (other edge, +1 if it comes later, -1 otherwise)
+    int z;
+    bool seen[MX];
+
+    // Integrate any polynomial of degree &lt; n from its values at 0,...,n-1.
+    void quadrature(){
+        fac=1;
+        for(int i=1;i&lt;=n;i++) inv[i]=mpow(i,MOD-2),fac=mul(fac,i);
+        int a[MX][MX]={};
+        for(int k=0;k&lt;n;k++){
+            for(int j=0;j&lt;n;j++) a[k][j]=mpow(j,k);
+            a[k][n]=inv[k+1];
+        }
+        for(int k=0;k&lt;n;k++){
+            int r=k;
+            while(!a[r][k]) ++r;
+            swap(a[r],a[k]);
+            int c=mpow(a[k][k],MOD-2);
+            for(int j=k;j&lt;=n;j++) a[k][j]=mul(a[k][j],c);
+            for(int i=0;i&lt;n;i++) if(i!=k){
+                c=a[i][k];
+                for(int j=k;j&lt;=n;j++) a[i][j]=sub(a[i][j],mul(c,a[k][j]));
+            }
+        }
+        for(int j=0;j&lt;n;j++) weight[j]=a[j][n];
+    }
+    Poly primitive(const Poly&amp; a) const{
+        Poly b(a.size()+1);
+        for(int i=0;i&lt;(int)a.size();i++) b[i+1]=mul(a[i],inv[i+1]);
+        return b;
+    }
+
+    // Conditional volume as a polynomial in the parent's time x, for x&lt;z and x&gt;z.
+    // "before" means v must precede its parent; a dummy parent at 1 handles a root.
+    pair&lt;Poly,Poly&gt; dfs(int v,int par,bool before){
+        seen[v]=true;
+        Poly l{1},r{1};
+        for(auto [u,dir]:adj[v]) if(u!=par){
+            if(u==e){
+                if(dir==1) r.assign(1,0); else l.assign(1,0);
+            }else{
+                auto [a,b]=dfs(u,v,dir==-1);
+                l=product(l,a);
+                r=product(r,b);
+            }
+        }
+        l=primitive(l); r=primitive(r);
+        int jump=sub(eval(l,z),eval(r,z));
+        if(before){
+            r[0]=jump;
+        }else{
+            int top=eval(r,1);
+            for(int &amp;x:l) x=sub(0,x);
+            for(int &amp;x:r) x=sub(0,x);
+            l[0]=add(top,jump); r[0]=top;
+        }
+        return {move(l),move(r)};
+    }
+    int extensions(){
+        int ans=0;
+        for(z=0;z&lt;n;z++){
+            fill(seen,seen+e,false);
+            int vol=1;
+            for(int v=0;v&lt;e;v++) if(!seen[v])
+                vol=mul(vol,eval(dfs(v,-1,true).second,1));
+            ans=add(ans,mul(weight[z],vol));
+        }
+        return mul(ans,fac);
+    }
+    int other(int id,int u) const{
+        return edges[id].first^edges[id].second^u;
+    }
+    // Delete the swap on e, which had labels a and b at its two endpoints.
+    int candidate(int a,int b){
+        int nxt[MX][MX],label[MX][MX];
+        for(int v=0;v&lt;n;v++) fill(nxt[v],nxt[v]+n,-1);
+        for(int i=0;i&lt;n;i++){
+            int d=p[i==a?b:i==b?a:i],v=i,in=e;
+            for(;;){
+                if(nxt[v][in]!=-1) return 0;
+                int out=(v==d?e:step[v][d]);
+                nxt[v][in]=out;
+                label[v][in]=i;
+                if(v==d) break;
+                v=other(out,v);
+                in=out;
+            }
+        }
+        for(int j=0;j&lt;n;j++) adj[j].clear();
+        for(int v=0;v&lt;n;v++){
+            int want=(v==edges[e].first?a:v==edges[e].second?b:-1);
+            int last=-1;
+            auto append=[&amp;](int id){
+                if(last!=-1){
+                    adj[last].emplace_back(id,1);
+                    adj[id].emplace_back(last,-1);
+                }
+                last=id;
+            };
+            int in=e;
+            for(int k=0;k&lt;=(int)tree[v].size();k++){
+                if(nxt[v][in]==-1) return 0;
+                if(want!=-1 &amp;&amp; label[v][in]==want) append(e),want=-1;
+                int out=nxt[v][in];
+                if((out==e)!=(k==(int)tree[v].size())) return 0;
+                if(out!=e) append(out);
+                in=out;
+            }
+            if(want!=-1) return 0;
+        }
+        return extensions();
+    }
+    int solve(vector&lt;Edge&gt; es,vector&lt;int&gt; target){
+        edges=move(es); p=move(target);
+        n=p.size(); e=n-1;
+        vector&lt;int&gt; comp(n);
+        iota(comp.begin(),comp.end(),0);
+        for(int j=0;j&lt;n;j++){
+            auto [u,v]=edges[j];
+            int a=comp[u],b=comp[v];
+            if(a==b){swap(edges[j],edges[e]);break;}
+            for(int&amp; x:comp) if(x==a)x=b;
+        }
+        for(int j=0;j&lt;e;j++){
+            auto [u,v]=edges[j];
+            tree[u].push_back(j);
+            tree[v].push_back(j);
+        }
+        for(int d=0;d&lt;n;d++){
+            vector&lt;int&gt; q{d};
+            step[d][d]=e;
+            for(int i=0;i&lt;(int)q.size();i++){
+                int v=q[i];
+                for(int j:tree[v]) if(j!=step[v][d]){
+                    int u=other(j,v);
+                    step[u][d]=j;
+                    q.push_back(u);
+                }
+            }
+        }
+        quadrature();
+        int ans=0;
+        for(int a=0;a&lt;n;a++) for(int b=0;b&lt;n;b++)
+            if(a!=b) ans=add(ans,candidate(a,b));
+        return ans;
+    }
+};
+#ifndef TEST
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n;
+    if(!(cin&gt;&gt;n)) return 0;
+    vector&lt;Edge&gt; edges(n);
+    for(auto&amp; [u,v]:edges){cin&gt;&gt;u&gt;&gt;v; --u;--v;}
+    vector&lt;int&gt; p(n);
+    for(int&amp; x:p){cin&gt;&gt;x; --x;}
+    cout&lt;&lt;Solver().solve(edges,p)&lt;&lt;'\n';
+}
+#endif
+</code></pre></details>
+<p class="muted">検証：N=3～5の全238ラベル付き連結単閉路グラフおよび N=6～9 の追加65グラフに対し、実際に札を交換する全探索で合計2,367,006辺順を調査、59,254目標順列で一致。全サンプル、および N=45 の344件の実測を通過。別の作問参照解は局所巡回順・順序多項式の包除原理を用い、2,669,742小ケースで全探索と照合。さらに両解法を469件（N=45の29件を含む）で直接照合し一致。gpt-6.3-astra / persistent、壁時計計測上界約148秒（テスト含む）。</p>
+<p class="muted">既出チェック：<a href="https://codeforces.com/gym/105632/problem/E">CCPC Zhengzhou 2024 E</a> は木でマッチングによる並列交換を扱う別問題。<a href="https://combinatorialpress.com/jcmcc-articles/volume-018/an-algorithm-for-the-factorization-of-permutations-on-a-tree/">An Algorithm for the Factorization of Permutations on a Tree</a> は木における互換分解の関連研究。<a href="https://amc-journal.eu/index.php/amc/article/download/3023/2074">Upper embeddability of graphs and products of transpositions associated with edges</a> は同様の辺順・互換の枠組みで閉路数の極値や存在を扱う研究。今回の固定単閉路グラフにおける各辺1回・指定順列への順序計数とは異なり、検索範囲内で同一競プロ問題は見つからなかったが、完全な新規性は保証しない。</p>
+</details></article>
 <!-- PROBLEMS_END -->
 </section><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a> · AI-generated, independently tested.</footer></main><script>
 (() => {
