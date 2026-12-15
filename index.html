@@ -1963,6 +1963,95 @@ int main(){init();ios::sync_with_stdio(false);cin.tie(nullptr);int n,k;long long
 <p class="small">独立検証：初見ソルバーは 145 秒で証明・実装・検証を完了。小規模 225 ケース（2,821,483 列を直接列挙）、中規模300ケースの別DP、巨大Mの全長窓200ケースを照合。最大 N=3500, M=10¹⁸ の4種は約2.63〜3.16秒（クラウド実測）。作問側の追加監査では別の係数DPとNewton差分補間で160ケース、最大規模の K=N−1 の閉形式で巨大Mの4ケースを照合。作問側の初期解は境界条件で破綻し、独立ソルバーが補正込みで解決した。</p>
 <p class="small">既出調査：<a href="https://domotorp.web.elte.hu/cikkek/cfumhypt.pdf">unique-maximum coloring の研究</a>と概念上関連するが、一般のハイパーグラフ彩色の存在や最小色数が主題。本問は一定長の窓に限定し、巨大な値域での列数を求める。<a href="https://codeforces.com/gym/105386/attachments/download/27340/2024kunming-en.pdf#page=12">ICPC Kunming 2024</a>は与えられた配列の最大値出現回数別の部分配列数。<a href="https://codeforces.com/blog/entry/151671">ICPC de Tryst 2026 M</a> は全ての部分列（連続区間）で最大値が一意となる並べ方の構築問題であり、固定長・個数計算とは異なる。AtCoder・Codeforces・ICPC を中心に検索し、同一の問題は確認されなかった（新規性を保証するものではない）。</p>
 </article>
+<article class="problem" id="p016" data-seconds="261"><div class="meta"><a class="number permalink" href="#p016">#016</a><span>2026-12-16</span><span class="time">約 4m 21s · Astra persistent</span></div><h2 class="problem-title">タンクの初期水量</h2>
+<p>容量 C のタンクと、N 枚の指示札があります。札 i を使うとタンクの水の量が A<sub>i</sub> 増えます（負なら減ります）。各 A<sub>i</sub> の絶対値は 2 の累乗です。</p>
+<p>すべての札をちょうど一度ずつ、好きな順番で使います。札を使う前も使った後も、水の量を 0 以上 C 以下に保てる順番が存在するような、整数の初期水量は何通りあるか求めてください。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 300000</li><li>1 ≤ C ≤ 10<sup>18</sup></li><li>|A<sub>i</sub>| ∈ {2<sup>0</sup>,…,2<sup>59</sup>}</li><li>入力は全て整数。</li></ul>
+<h3>入力</h3><pre>N C
+A_1 … A_N</pre><h3>出力</h3><p>答えを整数で出力してください。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>4 8
+-8 -4 1 8</pre><pre>4</pre></div>
+<h3>入出力例 2</h3><div class="examples"><pre>2 8
+-8 8</pre><pre>2</pre></div>
+<h3>入出力例 3</h3><div class="examples"><pre>3 5
+4 -2 -2</pre><pre>6</pre></div>
+<h3>入出力例 4</h3><div class="examples"><pre>2 5
+4 4</pre><pre>0</pre></div>
+<details><summary>解説（ネタバレ）</summary>
+<p>最大の変化量を D とする。初期水量が最大札を使える領域に入っていれば、あとは端点の条件だけでよい。残る初期水量についても、2 の累乗の部分和の個数計算へ還元できる。</p>
+<h3>1. 端点条件</h3>
+<p>S=ΣA<sub>i</sub>、D=max|A<sub>i</sub>| とする。初期水量 x が可能であるためには D≤C、0≤x≤C、0≤x+S≤C が必要。D&gt;C または候補区間 [L,R]=[max(0,−S), min(C,C−S)] が空なら答えは0。</p>
+<p>正の札の最大値 p、負の札の絶対値最大 q が p+q≤C を満たすとき（ない符号の最大値は0）、開始・終了水量が有効なら順番が存在する。両符号が残っていれば、今の水量 z に対して正・負の両方が一枚も使えないなら C−z&lt;p、z&lt;q となり矛盾する。片符号のみなら有効な終了水量に向かって単調に進める。従って C≥2D なら [L,R] の全てが可能。また D 未満の札だけなら最大絶対値 D/2 なので、常にこの補題を使える。</p>
+<h3>2. 最大札を使える初期水量</h3>
+<p>D≤C&lt;2D とし s=C−D。x∈[0,s]∪[D,C] から開始する場合、同じ剰余類に D 離れた二つの水量が存在する。実は端点条件だけで十分。</p>
+<p>正負それぞれの D 未満の札を、同じ絶対値の札を二枚ずつ束ねることによって ±D の束と、総量 p,q&lt;D の余りに分ける。束は同符号の札だけなので、束の始点・終点が有効なら実際の札を続けて使っても有効。元の最大札と作った束を合わせ、±D の列として扱う。</p>
+<p>束だけ使った後の水量を z=x+D(正束数−負束数) とする。z が有効なら、まず相殺する正負ペアを往復として使い、残りを単調に z まで使える。z にも距離 D の有効な隣接水量があるので、そちらに向かう符号の余り（総量&lt;D）を先に、逆符号の余りを後に実行すればよい。終了水量が有効なので途中も有効である。</p>
+<p>z&gt;C なら z=x+S−(p−q)、p−q の絶対値は D 未満だから z は剰余類の有効最大水量から一段だけ外にある。正束一枚を予約して、他の束を z−D まで使う。そこから負の余り、正の余りの順に使い、予約した正束で x+S に達する。z−D には下向きに距離 D の余裕があり、p−q&lt;0 だから余りの全過程は有効で、最後の正束も有効。z&lt;0 は対称。</p>
+<p>よって [L,R] と [0,s]、[D,C] の共通部分は全て数えてよい。</p>
+<h3>3. 中間の水量を部分和で数える</h3>
+<p>s&lt;x&lt;D から開始すると ±D は使えない。最初の最大札の直前までに小さい札の部分集合を使って、[0,s]∪[D,C] のどこかに到達することが必要である。逆に、そのような部分集合があれば、端点補題によりそこまで実行し、直前の節の方法で残り札を使える。残りの最大絶対値は D のまま、最終水量 x+S は有効なので十分。</p>
+<p>B を小さい負札の絶対値の総和とする。小さい札の符号付き部分和は、負札を「選ぶ」代わりに「選ばない」ものとして扱うことで、絶対値の部分和から B を引いた値に一致する。</p>
+<p>小さい札の絶対値と s 枚の仮想的な 1 の札から作れる部分和の集合を U とする。Y=B−x+s と変数変換すると、最初の到達範囲が [0,s] であることは Y∈U、[D,C] であることは Y+D∈U と同値。仮想の 1 を0〜s枚使うことで区間内のどこかに部分和がある条件を、一点の部分和条件に変えられる。</p>
+<p>U の全札は D 未満の2の累乗なので、D 以上の部分和を作れたなら、その選んだ札を二枚ずつ束ねてちょうど D の束を取り出すことができる。従って非負の Y に関して Y+D∈U なら Y∈U。負の Y なら Y∈U は不可能で、−D≤Y&lt;0 かつ Y+D∈U の場合だけ数えればよい。この二つの区間は重複しない。</p>
+<h3>4. 異なる部分和の個数</h3>
+<p>U に額面 w=2<sup>k</sup> の札が c<sub>k</sub> 枚あるとする。ある部分和 t を作れるかは、最大額面から j=min(c<sub>k</sub>,⌊t/w⌋) 枚を貪欲に使い、残額 t−jw を小さい札で表現できるかで判定できる。実際 j 未満の枚数で t を表現していた場合は、小さい選択済み札から不足分の w の束を取り出して置換できる。</p>
+<p>f<sub>k</sub>(t) を額面 2<sup>k</sup> 以下の札を使い、0以上t以下で表現できる異なる値の個数とする。t&lt;0 なら0、k&lt;0 で t≥0 なら1（0のみ）。各完全ブロック [iw,(i+1)w−1]（i&lt;j）で貪欲は i 枚を使用するため f<sub>k−1</sub>(w−1) 個ずつあり、最後のブロックは j 枚を使用して数える。従って</p>
+<pre>j = min(c[k], floor(t / 2^k))
+f[k](t) = j * f[k-1](2^k - 1) + f[k-1](t - j * 2^k)</pre>
+<p>固定値 f<sub>k−1</sub>(2<sup>k</sup>−1) を小さい k から事前計算すれば、任意の区間内で U に属する個数を二つの前置個数の差で求められる。第3節の二つの区間に適用する。時間 O(N+log² C)、追加領域 O(log C)（入力保存を除く）。総和や個数の途中値は64ビットを超えるため128ビット整数を使う。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using i64=long long;
+using I=__int128_t;
+
+I count_levels(i64 C, const vector&lt;i64&gt;&amp; a){
+    i64 D=0;
+    I S=0;
+    for(i64 v:a){D=max(D,abs(v)); S+=v;}
+    if(D&gt;C || S&gt;C || S&lt;-I(C)) return 0;
+    I L=max(I(0),-S), R=min(I(C),I(C)-S);
+    if(C&gt;=2*I(D)) return R-L+1;
+    I s=C-D;
+    auto intersect=[&amp;](I u,I v){return max(I(0),min(R,v)-max(L,u)+1);};
+    I ans=intersect(0,s)+intersect(D,C);
+    I l=max(L,s+1), r=min(R,I(D)-1);
+    if(l&gt;r)return ans;
+    int H=__builtin_ctzll(D);
+    vector&lt;I&gt; cnt(H), pre(H);
+    I B=0;
+    for(i64 v:a)if(abs(v)&lt;D){
+        ++cnt[__builtin_ctzll(abs(v))];
+        if(v&lt;0)B-=v;
+    }
+    cnt[0]+=s;
+    auto f=[&amp;](auto&amp;&amp; self,int k,I t)-&gt;I {
+        if(t&lt;0)return 0;
+        if(k&lt;0)return 1;
+        I w=I(1)&lt;&lt;k, j=min(cnt[k],t/w);
+        return j*pre[k]+self(self,k-1,t-j*w);
+    };
+    for(int k=0;k&lt;H;++k) pre[k]=f(f,k-1,(I(1)&lt;&lt;k)-1);
+    auto count_range=[&amp;](I lo,I hi){
+        return lo&gt;hi?I(0):f(f,H-1,hi)-f(f,H-1,lo-1);
+    };
+    I lo=B-r+s, hi=B-l+s;
+    ans+=count_range(max(I(0),lo),hi);
+    // Negative Y belongs to U-D exactly when Y+D is a subset sum.
+    I nl=max(-I(D),lo), nr=min(I(-1),hi);
+    if(nl&lt;=nr)ans+=count_range(nl+D,nr+D);
+    return ans;
+}
+int main(){
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    int N; i64 C;cin&gt;&gt;N&gt;&gt;C;
+    vector&lt;i64&gt;a(N);for(auto&amp; v:a)cin&gt;&gt;v;
+    cout&lt;&lt;(i64)count_levels(C,a)&lt;&lt;'\n';
+}
+</code></pre></details>
+<h3>独立ソルバーの別解</h3><p>初見解答側は、最大札の逆符号ペアを除き、残りの最大札の最初と最後に対応する二つの互いに素な小札部分集合を同時に選ぶ方法を発見した。各桁の部分集合和の組 (a,b) は a,b,a+b の上下限を持つ整数六角形として表現できる。この型は Minkowski 和と偶奇制約による桁繰り上がりで閉じるので、状態の六つの極値と目標値のキャリーを保持する下位ビットDPにより初期水量を数えられる。各層の極値の丸め誤差が2未満に抑えられることから状態数は変化量の大きさに依存しない。上の解法はより短い作問側の別解。</p>
+</details><p class="small">検証：独立ソルバーが261秒で証明・C++実装・検証完了。文字通りの順列全探索73,424ケース、N=300000の3最大ケース（約0.023〜0.035秒）。作問側別解は直接探索545,479初期値、実バイナリとの1,400混合乱択および8最大ケース、さらに掲載C++と独立ソルバーの12,000高ビット乱択比較すべて一致。</p>
+<p class="small">既出調査：<a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2016.71">Stock Size Problem（ESA 2016）</a>と操作が近いが、一般の増減量から必要容量を最小化する問題や交互操作の変種が主題。本問は2の累乗に限定し、指定容量に対する初期値の個数を求める。<a href="https://codeforces.com/problemset/problem/1809/E">CF1809E</a>は順序固定の二タンクの操作結果を求める。日英検索で同一の問題は確認されなかった（新規性を保証しない）。</p>
+</article>
 <!-- PROBLEMS_END -->
 </section><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a> · AI-generated, independently tested.</footer></main><script>
 (() => {
