@@ -297,6 +297,116 @@ int main() {
 <p class="muted">検証：操作を直接列挙する全状態 BFS と、N=3〜7 の全初期・目標配置（各色の総石数の上限を順に 5,3,2,2,2 とする）1,913,674 件で一致。さらに独立した区間和・二分探索版と元の実装の両方で、別の全探索・抽出 BFS 4,930,850 件および大きい在庫数の乱択400件に一致。N=250、最大10⁹級の個数を含むケースで実行確認。作問側は解法を完成させずに渡し、解答側が独立に解いた。所要時間は gpt-6.3-astra / persistent、壁時計計測の上界約153秒（テスト含む）。</p>
 <p class="muted">既出チェック：<a href="https://atcoder.jp/contests/arc189/tasks/arc189_c">ARC189 C</a> は赤青を別々の固定された行き先に全量移し一箱に集める別問題。<a href="https://atcoder.jp/contests/abc004/tasks/abc004_4">ABC004 D</a> はマーブルを一個ずつ移動するコスト最小化、<a href="https://atcoder.jp/contests/agc010/tasks/agc010_b">AGC010 B</a> は円環から一定量ずつ石を除く問題。日本語・英語の検索範囲では同一の操作・目的・解法は見つからなかったが、完全な新規性は保証しない。</p>
 </details></article>
+<article class="problem" id="p005" data-seconds="173"><div class="meta"><a class="number permalink" href="#p005">#005</a><span>2026-12-16</span><span class="time">約 2m 53s · Astra persistent</span></div><h2 class="problem-title">小さい方から回す</h2>
+<p>番号 1,…,N の位置がこの順に輪をなし、各位置に整数が1個ずつ置かれています。初めの並びと目標の並びはともに 1,…,N の順列です。</p>
+<p>1回の操作では、含まれる整数の集合がちょうど {1,…,k} である連続した k 個の位置 (2 ≤ k ≤ N) を選び、その k 個の整数を任意の個数だけ巡回シフトできます。その区間以外の整数は動きません。</p>
+<p>目標の並びにするための最小操作回数を求めてください。不可能なら −1 を出力してください。位置番号は固定で、輪全体の巡回シフトも1回の操作です。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 2000</li><li>A, B は 1,…,N の順列。</li></ul>
+<h3>入力</h3><pre>N
+A_1 … A_N
+B_1 … B_N</pre><p>初めの順列 A、目標の順列 B は位置 1,…,N の順に与えられます。</p>
+<h3>出力</h3><p>最小操作回数（不可能なら −1）を出力してください。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>5
+5 2 1 4 3
+3 5 1 4 2</pre><pre>5</pre></div>
+<p>輪の位置1から順に書くと、次の5回で達成できます。</p><pre>5 2 1 4 3
+3 5 2 1 4
+3 5 1 2 4
+4 5 3 1 2
+4 5 2 3 1
+3 5 1 4 2</pre>
+<h3>入出力例 2</h3><div class="examples"><pre>6
+1 4 2 5 3 6
+6 3 5 2 4 1</pre><pre>8</pre></div>
+<h3>入出力例 3</h3><div class="examples"><pre>5
+1 2 3 4 5
+1 2 3 4 5</pre><pre>0</pre></div>
+<details><summary>解説（ネタバレ）</summary>
+<h3>線形区間での全体回転は最初と最後だけでよい</h3>
+<p>1,…,k が入った長さ k の<strong>線形区間</strong>を考える。この区間内でのみ操作する。区間全体の回転で途中の切れ目をずらせるが、最短操作列を全体回転なし、先頭か末尾の1回、両端の2回のいずれかにできる。</p>
+<p>証明：全体回転をいったん座標系の回転として扱い、k 個の位置を円周上で追跡する。操作列に現れる k 未満の最大のサイズを j とする。全体回転を除けば、{1,…,j} が占める位置の集合は変わらない。j の操作が一度はできたので、その集合は円上の一つの弧である。これを分断しない位置で切っておけば、元のすべてのサイズ≤j の操作を、同じ順番で実行できる。その操作区間はすべて j の弧に含まれるからである。</p>
+<p>元の全体回転が0回なら元の切れ目、1回ならその前後のどちらかの切れ目が使える。2回以上なら、適切な切れ目に最初に回し、最後に目標の向きへ戻す高々2回でよい。よって回数は増えない。</p>
+<h3>小さい値だけ残した輪の DP</h3>
+<p>初期と目標の輪のそれぞれから k より大きい値を消す。k をはじめに置いて輪を読んだとき、その後に並ぶ k−1 個の列を U,V とする。f<sub>k</sub>(x) を、二つの輪を線形化して k がいずれも位置 x (0始まり) にある状態から、サイズ k 未満の操作だけで変換する最小回数とする。不可能は ∞。f<sub>1</sub>(0)=0。</p>
+<p>実行する操作の最大サイズの候補 j&lt;k を考える。j より大きい値は全く動かせないので U,V 内でそれらの位置は一致する必要がある。また 1,…,j が共通の連続区間 [L,R] を占める必要がある。これらが満たされ、線形化の切れ目が区間を分断しなければ、変換はこの j 区間内だけで行える。</p>
+<p>その区間内で j の初期位置を a、目標位置を b (0始まり) とする。上の補題より j 回転は両端で高々1回ずつ。従って j 区間を変換する費用は</p>
+<pre>C = min(2 + min_z f_j(z),
+        [a != b] + min(f_j(a), f_j(b)))</pre>
+<p>両端ともしないか片方だけ回すなら、j が揃う位置は a または b。両端とも回すなら任意の z を選べるのでこの式になる。もし両端回転の式に実際には回転不要の端が含まれていても、片方以下の式でその費用を正しく評価できる。</p>
+<p>k を位置 x に固定する際の、U 上での線形区間の切れ目は g=k−1−x。候補 [L,R] を分断しないのは g≤L または g≥R+1 のとき。候補 C を全てのこの範囲に chmin する。</p>
+<p>j を増やしながら、U,V で位置の異なる最大ラベルと、U 内の 1,…,j の位置の最小・最大を使えば各候補を O(1) で判定できる。各候補 C を L と R+1 に登録し、後ろから・前からの累積最小値で全 g の値を得る。これで全 DP は時間・空間とも O(N²)。</p>
+<p>最後に元の問題は円周なので、全体回転は他の操作と自由に移動できる。N の位置が異なるなら1回、同じなら0回だけ必要。適切な切れ目を選んでサイズ N 未満の変換を行えばよく、答えは [pos<sub>A</sub>(N) ≠ pos<sub>B</sub>(N)] + min<sub>x</sub> f<sub>N</sub>(x)。各 k で x=0、j=k−1 を使えば有限になるので、実はどの順列にも到達可能である。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+using V = vector&lt;int&gt;;
+
+int solve(const V&amp; a, const V&amp; b) {
+    const int n = (int)a.size(), INF = 100000000;
+    // pos(v,k)[t] = index of t (&lt; k) after reading clockwise from k,
+    // skipping labels greater than k.
+    auto pos = [&amp;](const V&amp; v, int k) {
+        int i = int(find(v.begin(), v.end(), k) - v.begin());
+        V p(k + 1);
+        p[k] = i;
+        int m = 0;
+        for (int h = 1; h &lt; n; ++h) {
+            int t = v[(i + h) % n];
+            if (t &lt; k) p[t] = m++;
+        }
+        return p;
+    };
+    // f[k][x]: distance after fixing k at index x; cut at k's block boundary.
+    vector&lt;V&gt; f(n + 1);
+    V best(n + 1);
+    f[1] = {0};
+    for (int k = 2; k &lt;= n; ++k) {
+        V u = pos(a, k), v = pos(b, k);
+        int d = 0;
+        for (int i = 1; i &lt; k; ++i)
+            if (u[i] != v[i]) d = i;
+        V left(k, INF), right(k, INF);
+        int lo = k, hi = -1;
+        for (int j = 1; j &lt; k; ++j) {
+            lo = min(lo, u[j]);
+            hi = max(hi, u[j]);
+            if (j &lt; d || hi - lo + 1 != j) continue;
+            // The j-block is the same interval in both words.
+            int x = u[j] - lo, y = v[j] - lo;
+            int cost = min(2 + best[j], (x != y) + min(f[j][x], f[j][y]));
+            // Allowed cuts g are [0,lo] and [hi+1,k-1].
+            left[lo] = min(left[lo], cost);
+            right[hi + 1] = min(right[hi + 1], cost);
+        }
+        for (int g = k - 2; g &gt;= 0; --g) left[g] = min(left[g], left[g+1]);
+        for (int g = 1; g &lt; k; ++g) right[g] = min(right[g], right[g-1]);
+        f[k].resize(k);
+        for (int x = 0; x &lt; k; ++x) {
+            int g = k - 1 - x;
+            f[k][x] = min(left[g], right[g]);
+        }
+        best[k] = *min_element(f[k].begin(), f[k].end());
+        if (k == n) return (u[n] != v[n]) + best[n];
+    }
+    return 0;
+}
+
+#ifndef TEST055
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n;
+    if (!(cin &gt;&gt; n)) return 0;
+    V a(n), b(n);
+    for (int &amp;x : a) cin &gt;&gt; x;
+    for (int &amp;x : b) cin &gt;&gt; x;
+    cout &lt;&lt; solve(a, b) &lt;&lt; '\n';
+}
+#endif</code></pre></details>
+<p class="muted">検証：文字通り全ての合法な円環部分回転を列挙する BFS と、N≤6 の全順列対533,416件、N=7,8の241,200件、計774,616件で一致。さらに別実装の独立監査では円環906,376組、線形区間内の切れ目を固定した部分問題140,558組で直接BFSと一致。最大 N=2000 の逆順、乱数、恒等順列も実行確認。作問側が解法未完成の状態から独立解答側が解いた。壁時計計測上界約173秒（テストを含む）、gpt-6.3-astra / persistent。</p>
+<p class="muted">既出チェック：<a href="https://codeforces.com/problemset/problem/1268/C">CF1268C</a> は値1,…,k の連続配置を隣接交換で作る問題。<a href="https://atcoder.jp/contests/agc062/tasks/agc062_b">AGC062 B</a> は分割・挿入で順列を作る問題。円周上の値で定まる連続区間の任意巡回シフトと今回の最短回数・DP は異なる。日英検索範囲内では同一問題を確認できなかったが、完全な新規性は保証しない。</p>
+</details></article>
 <!-- PROBLEMS_END -->
 </section><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a> · AI-generated, independently tested.</footer></main><script>
 (() => {
