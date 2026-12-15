@@ -190,6 +190,113 @@ int main(){
 </code></pre></details>
 <p class="muted">検証：解答側の全 N≤3 の14,424盤面、N=4の乱択3,000盤面を文字通りの盤面BFSと照合。さらに独立検証で長さ13以下の514,228個のブロック内正規化語と23,553,561通りの挿入候補を調べ、状態遷移の実現可能性と支配関係を確認。作問側は N=5 の全7,962,624盤面を独立DPと盤面BFSで照合し、解答実装も N=5 の12,000盤面、N=6〜16 の双方向BFSで解ける1,800盤面、N=400の600個の厳密な不変性試験で確認。任意の長さに対する状態圧縮証明の独立監査も通過。所要時間は gpt-6.3-astra / persistent、壁時計計測の上界約251秒（テストを含む）。</p>
 <p class="muted">既出チェック：<a href="https://atcoder.jp/contests/abc332/tasks/abc332_d">ABC332 D</a> は行・列全体の交換を扱う別問題。単独の順列で隣接部分列を交換する prefix transposition とも異なる。検索範囲内で同じ操作・目的の問題は見つからなかったが、完全な新規性は保証しない。</p></details></article>
+<article class="problem" id="p004" data-seconds="153"><div class="meta"><a class="number permalink" href="#p004">#004</a><span>2026-12-16</span><span class="time">約 2m 33s · Astra persistent</span></div><h2 class="problem-title">赤と青を一緒に運ぶ</h2>
+<p>円周上に N 個の箱があり、各箱には赤い石と青い石が入っています。箱 i の最初の石の個数はそれぞれ R<sub>i</sub>, B<sub>i</sub>、目標の個数は U<sub>i</sub>, V<sub>i</sub> です。</p>
+<p>1回の操作で、隣り合う箱の一方を出発元、もう一方を移動先として選びます。出発元から移動先へ、赤と青の石をそれぞれ好きな個数だけ移せます。ただし合計で少なくとも1個は移します。石を逆方向へ同時に移すことはできません。</p>
+<p>すべての箱を目標どおりにするための最小操作回数を求めてください。</p>
+<h3>制約</h3><ul><li>3 ≤ N ≤ 250</li><li>箱 i と箱 i+1、および箱 N と箱 1 は隣り合う。</li><li>0 ≤ R<sub>i</sub>, B<sub>i</sub>, U<sub>i</sub>, V<sub>i</sub> ≤ 10<sup>9</sup>、すべて整数。</li><li>Σ R<sub>i</sub> = Σ U<sub>i</sub>、Σ B<sub>i</sub> = Σ V<sub>i</sub></li></ul>
+<h3>入力</h3><pre>N
+R_1 B_1
+…
+R_N B_N
+U_1 V_1
+…
+U_N V_N</pre><h3>出力</h3><p>最小操作回数を出力してください。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>4
+0 0
+3 0
+0 0
+0 3
+1 1
+0 1
+1 1
+1 0</pre><pre>5</pre></div><p>箱2→1へ赤1個、4→1へ青3個、1→2へ青2個、2→3へ赤2個・青1個、3→4へ赤1個の順に移せば、5回で達成できます。</p>
+<h3>入出力例 2</h3><div class="examples"><pre>3
+2 3
+0 0
+0 0
+0 0
+2 3
+0 0</pre><pre>1</pre></div>
+<h3>入出力例 3</h3><div class="examples"><pre>5
+2 0
+0 0
+0 2
+0 1
+1 0
+0 1
+1 0
+0 1
+2 0
+0 1</pre><pre>6</pre></div>
+<details><summary>解説（ネタバレ）</summary>
+<h3>輸送量を決めても、操作回数は決まらない</h3>
+<p>各色について初期在庫 a<sub>i</sub>、目標在庫 b<sub>i</sub>、累積差 S<sub>i</sub>=Σ<sub>t≤i</sub>(a<sub>t</sub>−b<sub>t</sub>) とする。時計回りの辺 i→i+1 の正味輸送量 x<sub>i</sub> は保存則から S<sub>i</sub>−c と表せる。c は色ごとに独立に選ぶ。</p>
+<p>一方の向きを固定して箱をその向きに番号付けする。f<sub>i</sub> を箱 i から次の箱への、その向きの正味輸送量の正部分（2色のベクトル）とする。M は f<sub>i</sub>≠0 となる辺数。L は、空でない連続区間 [s,j] が終端の f<sub>j</sub> を両色とも区間内の初期在庫の和だけで賄えるときの、最小の区間長とする。</p><p>この向きの必要操作数の下界は M+L−1。これを実現できる輸送順がある。正味の輸送量があっても、石がまだ届いていなければ追加操作が要るのがポイント。</p>
+<h3>下界</h3><p>M&lt;N なら f<sub>j</sub>=0 の辺があるため L=1、各必要辺を1回使うのが下界。M=N のとき、各辺を最低1回使う。1回しか使わない辺が2本以上あるとし、そのうち最も早く使う辺 j と、円周上で j の直前にある1回しか使わない辺 h を取る。辺 j の操作時点では h から区間 [h+1,j] への順方向の流入はない。辺 j から逆向きに流入した石は唯一の順向き操作で送り返す必要があるので、正味輸送量は区間の初期在庫以下。区間長は L 以上であり、中間の L−1 本以上を複数回使う必要がある。1回だけ使う辺が1本以下でも L≤N なら同じ下界。</p>
+<h3>実現方法</h3><p>各色で f<sub>i</sub>≤a<sub>i</sub>+f<sub>i−1</sub>。最短区間の先頭から順に、辺で必要な量とその時点の在庫の小さい方だけ送る。初回に送れる量は帰納的に min(f<sub>i</sub>, Σ<sub>t=s…i</sub>a<sub>t</sub>) となる。終端 j で必要量を送り切れる。そのまま一周し、最後に区間の先頭から j の直前まで再度訪問すれば必要量をすべて送れる。辺が空なら操作を飛ばす。よって高々 M+L−1 回。</p>
+<p>この構成は両方向で併用できる。同じ色が一つの箱から両方向に出る場合、その箱はどちら側からもその色の正味輸送を受けず、初期在庫だけで両方の出荷を賄える。逆向きの出荷分を予約しても、順向きは必要量以上の石を使わないので上記の貪欲手順は変わらない。片方にしか出ない色には競合がない。よって両方向の下界の和を達成できる。</p>
+<h3>c の候補を絞る</h3><p>各色の c をまず [min S,max S] に切り詰められる。各方向の正味輸送の正部分が増えないので、この下界は増えない。この範囲では輸送量は総在庫以下で L≤N。</p><p>次に c が累積差の値でない場合、累積差の隣り合う値の間にある。一方向で M&lt;N なら、その方向の M を増やさず反対方向の輸送を減らす側の端点に c を動かせる。空辺は残り、反対方向の M,L は増えない。両方向が M=N なら全辺で両色が厳密に逆向き。切り詰め済みなので途中で向きが入れ替わる箱がある。その箱では一色が両方向へ出ていき、初期在庫で両方を賄える。端点に丸めても新しい符号は生まれず、その箱から出る一色の正味輸送の両方向の合計は保存則で不変。したがってその箱が引き続き両方向の L=1 を保証し、必要辺も増えない。したがって各色の c は N 個の累積差のいずれかで十分。</p>
+<p>候補対は O(N²) 個。各方向の M,L を円を2周する尺取り法で求める。f<sub>i</sub>≤f<sub>i−1</sub>+a<sub>i</sub> なので、前の終端で条件を満たす区間に次の箱を足せば次の終端でも条件を満たす。左端を後ろへ戻さず縮めてよい。全体で O(N³) 時間、O(N) 空間。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using ll = long long;
+using Box = array&lt;ll, 2&gt;;
+using State = vector&lt;Box&gt;;
+
+int solve(const State&amp; a, const State&amp; b) {
+    int n = a.size();
+    State s(n);
+    Box sum{};
+    for (int i = 0; i &lt; n; ++i) {
+        for (int t = 0; t &lt; 2; ++t)
+            sum[t] += a[i][t] - b[i][t];
+        s[i] = sum;
+    }
+    auto dir = [&amp;](Box c, int d) {
+        int count = 0, best = n - 1, left = 0;
+        Box have{};
+        for (int j = 0; j &lt; 2 * n; ++j) {
+            int i = d == 1 ? j % n : n - 1 - j % n;
+            int e = d == 1 ? i : (i + n - 1) % n;
+            ll r = d * (s[e][0] - c[0]), z = d * (s[e][1] - c[1]);
+            if (j &lt; n) count += (r &gt; 0 || z &gt; 0);
+            have[0] += a[i][0];
+            have[1] += a[i][1];
+            while (left &lt; j) {
+                int p = d == 1 ? left % n : n - 1 - left % n;
+                if (have[0] - a[p][0] &lt; r || have[1] - a[p][1] &lt; z)
+                    break;
+                have[0] -= a[p][0];
+                have[1] -= a[p][1];
+                ++left;
+            }
+            if (j &gt;= n) best = min(best, j - left);
+        }
+        return count + best;
+    };
+    int ans = 2 * n;
+    for (auto x : s) for (auto y : s) {
+        Box c{x[0], y[1]};
+        ans = min(ans, dir(c, 1) + dir(c, -1));
+    }
+    return ans;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n;
+    cin &gt;&gt; n;
+    State a(n), b(n);
+    for (auto&amp; v : a) cin &gt;&gt; v[0] &gt;&gt; v[1];
+    for (auto&amp; v : b) cin &gt;&gt; v[0] &gt;&gt; v[1];
+    cout &lt;&lt; solve(a,b) &lt;&lt; '\n';
+    return 0;
+}</code></pre></details>
+<p class="muted">検証：操作を直接列挙する全状態 BFS と、N=3〜7 の全初期・目標配置（各色の総石数の上限を順に 5,3,2,2,2 とする）1,913,674 件で一致。さらに独立した区間和・二分探索版と元の実装の両方で、別の全探索・抽出 BFS 4,930,850 件および大きい在庫数の乱択400件に一致。N=250、最大10⁹級の個数を含むケースで実行確認。作問側は解法を完成させずに渡し、解答側が独立に解いた。所要時間は gpt-6.3-astra / persistent、壁時計計測の上界約153秒（テスト含む）。</p>
+<p class="muted">既出チェック：<a href="https://atcoder.jp/contests/arc189/tasks/arc189_c">ARC189 C</a> は赤青を別々の固定された行き先に全量移し一箱に集める別問題。<a href="https://atcoder.jp/contests/abc004/tasks/abc004_4">ABC004 D</a> はマーブルを一個ずつ移動するコスト最小化、<a href="https://atcoder.jp/contests/agc010/tasks/agc010_b">AGC010 B</a> は円環から一定量ずつ石を除く問題。日本語・英語の検索範囲では同一の操作・目的・解法は見つからなかったが、完全な新規性は保証しない。</p>
+</details></article>
 <!-- PROBLEMS_END -->
 </section><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a> · AI-generated, independently tested.</footer></main><script>
 (() => {
