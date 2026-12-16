@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>同じ色の帯 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p025" data-seconds="125"><div class="meta"><a class="number permalink" href="#p025">#025</a><span>2026-12-16</span><span class="time">約 2m 5s · Astra persistent</span></div><h2 class="problem-title">同じ色の帯</h2>
+<p>H 行 W 列のマスがすべて白です。行の連続区間に対応する横帯のリストと、列の連続区間に対応する縦帯のリストが与えられます。各帯に1、2、3のどれかの色が付いています。</p>
+<p>1回の操作では同じ色の横帯と縦帯を一つずつ選び、両方に含まれる長方形の白黒をすべて反転します。操作を0回以上行って得られる盤面の数を998244353で割った余りを求めてください。</p>
+<h3>制約</h3><ul><li>1 ≤ H,W ≤ 2000</li><li>0 ≤ A+B ≤ 200000</li><li>横帯 1 ≤ l ≤ r ≤ H、縦帯 1 ≤ l ≤ r ≤ W</li><li>1 ≤ c ≤ 3、すべて整数</li><li>想定時間制限5秒、メモリ512MB</li></ul>
+<h3>入力</h3><pre>H W A B
+l r c  （横帯 A 行）
+…
+l r c  （縦帯 B 行）
+…</pre><h3>出力</h3><p>盤面数を1行に出力。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>2 2 3 3
+1 1 1
+2 2 2
+1 2 3
+1 1 1
+2 2 2
+1 2 3</pre><pre>8</pre></div>
+<h3>入出力例 2</h3><div class="examples"><pre>2 3 3 3
+1 1 1
+2 2 1
+1 2 3
+1 2 1
+1 3 3
+1 1 3</pre><pre>16</pre></div>
+<h3>入出力例 3</h3><div class="examples"><pre>1 3 1 2
+1 1 1
+1 1 2
+1 3 3</pre><pre>1</pre></div>
+<details><summary>解説（ネタバレ）</summary>
+<p>GF(2) 上の線形代数として捉えると、盤面そのものを管理せず、横・縦それぞれの部分空間の次元だけから答えが計算できる。</p>
+<h3>1. 長方形を外積で表す</h3>
+<p>色 i の横帯（行区間）の指示ベクトルの張る空間を U<sub>i</sub>、縦帯（列区間）のそれを V<sub>i</sub> とする。反転はGF(2) 上の加算であり、一つの長方形の指示行列は行指示ベクトルと列指示ベクトルの外積である。操作は自由に加えるか加えないか選べるので、到達可能空間は厳密に L=Σ<sub>i</sub>U<sub>i</sub>⊗V<sub>i</sub>。D=dim L とすれば答えは 2<sup>D</sup>。</p>
+<h3>2. 3色の合成空間の次元</h3>
+<p>a<sub>I</sub>=dim(∩<sub>i∈I</sub>U<sub>i</sub>)、a=dim(Σ U<sub>i</sub>)、t=a<sub>123</sub> とする。縦側の対応する量を b<sub>I</sub>,b,u と書く。このとき次元は次の短い式になる。</p>
+<pre>D = tb + (a−t)u
+    + Σ_i (a_i−t)(b_i−u)
+    − Σ_{i&lt;j}(a_ij−t)(b_ij−u)</pre>
+<p>証明：横の三重共通 T に全体の補空間を一つ選ぶと、全 i で U<sub>i</sub>=T⊕U'<sub>i</sub> と同時に分解できる。縦も S⊕V'<sub>i</sub> とする。この直和分解で T あるいは S の現れる部分は T⊗(ΣV<sub>i</sub>) と (ΣU'<sub>i</sub>)⊗S で、互いに独立。よって次元は tb+(a−t)u。残りは両軸の三重共通部分が0なので、以下はその場合だけ示す（プライムを省略）。</p>
+<p>L<sub>i</sub>=U<sub>i</sub>⊗V<sub>i</sub> とする。二つの外積空間の共通部分は因子ごとの共通部分の外積、すなわち L<sub>i</sub>∩L<sub>j</sub>=(U<sub>i</sub>∩U<sub>j</sub>)⊗(V<sub>i</sub>∩V<sub>j</sub>)。これは軸ごとに共通部分から基底を拡張し積基底を取れば分かる。</p>
+<p>三つの場合、一般の部分空間では包除原理は成立しないが、ここでは成立する。z∈L<sub>1</sub>∩(L<sub>2</sub>+L<sub>3</sub>) を取る。横空間を U<sub>2</sub> で割る商写像を施すと L<sub>2</sub> の像は0、残る像は商の U<sub>1</sub>⊗V<sub>1</sub> と U<sub>3</sub>⊗V<sub>3</sub> の両方に入るので縦因子は V<sub>13</sub>=V<sub>1</sub>∩V<sub>3</sub> に属す。元の L<sub>1</sub> における逆像は</p><pre>z ∈ U₁₂⊗V₁ + U₁⊗V₁₃</pre>
+<p>。同様に横を U<sub>3</sub> で割ると</p><pre>z ∈ U₁₃⊗V₁ + U₁⊗V₁₂</pre>
+<p>となる。三重共通が0だから U<sub>12</sub> と U<sub>13</sub> の基底を同時に U<sub>1</sub> の基底へ拡張でき、縦も同様。積基底上で両条件を満たすのは U<sub>12</sub>⊗V<sub>12</sub> と U<sub>13</sub>⊗V<sub>13</sub> の成分のみ。逆の包含は明らかなので、</p><pre>L₁ ∩ (L₂ + L₃) = (L₁ ∩ L₂) ⊕ (L₁ ∩ L₃)</pre>
+<p>である。従って残部では通常の包除式が成立し、上の D の式を得る。</p>
+<h3>3. 帯から次元を取得</h3>
+<p>長さ n の指示ベクトルの両端に0を置き、隣接差分を取る。これは単射で、区間 [l,r] は n+1 次元の e<sub>l−1</sub>+e<sub>r</sub> に移る。よって色集合ごとに端点 0,…,n を頂点、各帯を辺とするグラフを考えると、辺ベクトルの張る空間は各連結成分内で座標和が0のベクトル全体。任意の2頂点を結ぶパスの辺ベクトルを XOR すれば両端だけが1となるからである。</p>
+<p>単色および任意の色集合の和の次元は DSU の併合成功回数。二重交差次元は二空間の次元公式で得る。三重交差は単色グラフそれぞれの全連結成分の指示ベクトルを行に並べた行列の核だから、bitset による GF(2) の掃き出しで次元を求められる。N=max(H,W)+1 として O((A+B)α(N)+N²⌈N/64⌉) 時間、O(N⌈N/64⌉) ワード。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+constexpr int MOD = 998244353, LIM = 2001;
+struct DSU {
+    vector&lt;int&gt; p;
+    int rank = 0;
+    explicit DSU(int n): p(n, -1) {}
+    int find(int x) { return p[x]&lt;0 ? x : p[x]=find(p[x]); }
+    void join(int x,int y) {
+        x=find(x); y=find(y);
+        if (x==y) return;
+        if (p[x]&gt;p[y]) swap(x,y);
+        p[x]+=p[y]; p[y]=x; ++rank;
+    }
+};
+struct Info {
+    int d[8]{};  // intersection dimensions of nonempty color subsets
+    int total;   // dimension of the sum
+};
+Info read_axis(int len,int m,istream&amp; in) {
+    const int n=len+1;
+    vector&lt;DSU&gt; g(8, DSU(n));
+    while (m--) {
+        int l,r,c; in &gt;&gt; l &gt;&gt; r &gt;&gt; c;
+        int bit=1&lt;&lt;(c-1);
+        for (int s=1;s&lt;8;++s) if (s&amp;bit) g[s].join(l-1,r);
+    }
+    Info a;
+    a.total=g[7].rank;
+    for (int i:{1,2,4}) a.d[i]=g[i].rank;
+    for (int i:{1,2,4}) for (int j:{1,2,4}) if (i&lt;j)
+        a.d[i|j]=a.d[i]+a.d[j]-g[i|j].rank;
+    using Row=bitset&lt;LIM&gt;;
+    vector&lt;Row&gt; basis(n);
+    int rank=0;
+    for (int i:{1,2,4}) {
+        vector&lt;Row&gt; row(n);
+        for (int v=0;v&lt;n;++v) row[g[i].find(v)].set(v);
+        for (int v=0;v&lt;n;++v) if (g[i].find(v)==v) {
+            Row&amp; x=row[v];
+            for (int j=0;j&lt;n;++j) if (x[j]) {
+                if (basis[j][j]) x ^= basis[j];
+                else { basis[j]=x; ++rank; break; }
+            }
+        }
+    }
+    a.d[7]=n-rank;
+    return a;
+}
+int solve(istream&amp; in) {
+    int h,w,a,b; in &gt;&gt; h &gt;&gt; w &gt;&gt; a &gt;&gt; b;
+    Info x=read_axis(h,a,in), y=read_axis(w,b,in);
+    int t=x.d[7], u=y.d[7];
+    int D=t*y.total+(x.total-t)*u;
+    for (int i:{1,2,4}) D+=(x.d[i]-t)*(y.d[i]-u);
+    for (int i:{3,5,6}) D-=(x.d[i]-t)*(y.d[i]-u);
+    long long ans=1;
+    for (long long p=2;D&gt;0;D&gt;&gt;=1,p=p*p%MOD)
+        if (D&amp;1) ans=ans*p%MOD;
+    return int(ans);
+}
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout &lt;&lt; solve(cin) &lt;&lt; '\n';
+    return 0;
+}
+</code></pre></details>
+</details><p class="small">検証：初見ソルバー125秒で完全解・実装・検証が揃った。小盤面全列挙270,400件と重複あり乱択20,000件を文字通りの全到達盤面探索と照合し一致（親も再コンパイル・実行）。作問側別の線形空間分解による証明、実バイナリと元盤面上の独立rank比較1,650件・394,240生成長方形に一致。H=W=2000、A=B=100,000 の3ケースは0.029〜0.036秒。</p>
+<p class="small">既出調査：<a href="https://codeforces.com/problemset/problem/1672/G">CF1672G - Cross Xor</a> は行・列の和集合反転と部分指定盤面の完成数。3部分空間自体の分類は <a href="https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1935-14.pdf#page=2">Brennerの定理（関連研究）</a> や <a href="https://math.ucr.edu/home/baez/visual_insight/20160101%20-%20Free%20Modular%20Lattice%20on%203%20Generators.html">D4の3部分空間問題</a> と関連する。本問は同色帯の外積和のランクを直接扱い、日英検索で同一の競プロ問題は確認されなかった（一般的な数学の新規性を主張するものではない）。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
