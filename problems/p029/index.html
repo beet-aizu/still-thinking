@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>半分ずつ消す | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p029" data-seconds="124"><div class="meta"><a class="number permalink" href="#p029">#029</a><span>2026-12-16</span><span class="time">約 2m 04s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">半分ずつ消す</h2>
+<p><code>0</code> と <code>1</code> からなる長さ N の文字列 S があり、末尾は <code>1</code> です。</p><p>1回の操作では、偶数長の連続部分文字列を一つ選びます。その部分文字列の左から 1,3,5,… 番目がすべて <code>0</code> なら、それら奇数番目の文字を同時に消します。消去したあとは残った文字を詰めます。</p><p>すべての <code>0</code> を消すための最小操作回数を求めてください。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 300000</li><li>S は長さ N の二進文字列で、末尾は <code>1</code>。</li></ul><h3>入力</h3><pre>N
+S</pre><h3>出力</h3><p>必要な最小操作回数を整数で出力。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
+00001</pre></div><div class="sample"><h4>出力</h4><pre>3</pre></div></div><p>00001 → 001 → 01 → 1 とできます（最初は先頭4文字を選ぶ）。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
+010101</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>15
+001001001001001</pre></div><div class="sample"><h4>出力</h4><pre>4</pre></div></div>
+<p class="small timing-retest"><strong>独立計測2試行（同じ制約）。</strong> 初回約124秒（起動を含む計測、実作業開始から約120秒）。第2試行は核心確定約40秒、一般証明確定約53秒、実装・全例一致約70秒、検証完了124.476秒。初回の核心時刻は未記録なので min は検証完了時間で表示。第2試行のソルバーは事前に関連情報を認識していないと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>1 までの各ブロックを長さの対数（何回倍にすれば届くか）に置き換える。隣接ブロックの操作をできる限り重ねればよいが、長さが2の冪でない谷だけは両側への重ねすぎを禁止するため、連続した谷の印を2個ずつ救う追加操作が必要になる。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>答え</h3>
+<p>S を 1 の直後で区切る。各ブロックは 0 が何個か続き、最後に 1 が一つある。1 も含めた長さを a₁,…,aₘ とし、</p>
+<ul><li>hᵢ = ⌈log₂ aᵢ⌉、h₀ = hₘ₊₁ = 0。</li><li>aᵢ が 2 の冪でなく、かつ hᵢ₋₁ ≥ hᵢ ≤ hᵢ₊₁ なら i に印を付ける。</li></ul>
+<p>最小回数は次の和になる。</p>
+<p>1. 各 i について max(0, hᵢ − hᵢ₋₁)。 2. 印の連続した各極大区間について、長さを L として ⌈L/2⌉。</p>
+<p>たとえば 001 の 5 回反復では h=(2,2,2,2,2) で中央の 3 個に印が付く。答えは 2+⌈3/2⌉=4。</p>
+<h3>逆向きに考える</h3>
+<p>1 は一切消されない。操作を逆にすると、連続部分文字列を選び、その中の各文字の直前に 0 を 1 個ずつ挿入することになる。これは元の操作との厳密な逆対応である。したがって 1 を m 個並べた状態から S を作ればよい。逆操作中も各ブロックは最後の 1 によって区別でき、長さだけを考えればよい。</p>
+<p>ある逆操作で触るブロックの添字は連続する。長さ b のブロックが区間の内部なら、全ての文字を選ぶため長さが 2b になる。左端なら末尾から、右端なら先頭から任意の 1～b 文字を選べるため、長さを b+1 から 2b まで自由に増やせる。1 ブロックだけを選ぶ場合も同様。両端の選択は独立である。</p>
+<h3>回数の下界：各ブロックを hᵢ 回だけ触る形への正規化</h3>
+<p>任意の実現方法について、ブロック i を触る回数を tᵢ、隣り合う i と i+1 を同時に触る回数を xᵢ とおく。x₀=xₘ=0 とする。区間が k 個のブロックを触ると k−1 個の境界をまたぐので、全操作回数は</p>
+<pre>Σ tᵢ − Σ xᵢ</pre>
+<p>である。以下 εᵢ は aᵢ が 2 の冪なら 0、そうでなければ 1 とする。添字 i を固定し、t=tᵢ, p=xᵢ₋₁, q=xᵢ, h=hᵢ, ε=εᵢ と略記する。</p>
+<ul><li>1 から始めて毎回高々 2 倍なので t ≥ h。</li><li>p,q ≤ t。</li><li>両側の境界を同時にまたぐ回数は包除原理から少なくとも p+q−t。そのたびに必ず倍化し、他の操作でも縮まないので、この回数は ⌊log₂ aᵢ⌋=h−ε 以下。すなわち p+q ≤ t+h−ε。</li></ul>
+<p>ここでは数値上の制約だけを考える。全ブロックを順に処理して t を h に下げ、必要な分だけ p,q も下げる。下げ幅の合計が t−h 以下なら目的値は増えない。</p>
+<ul><li>p,q とも h 以上なら、まず両方を h にし、ε=1 なら片方をさらに 1 下げる。減らす量は p+q−2h+ε ≤ t−h。ε=1 のとき h≥2 なので負にはならない。</li><li>少なくとも片方が h 未満なら、もう片方だけ h を超えた分を切る。減らす量は高々 t−h で、処理後 p+q ≤ 2h−1。</li></ul>
+<p>いずれも処理後 p,q≤h かつ p+q≤2h−ε である。隣のブロックにとっても境界の値が下がるだけなので、既に満たしていた制約は壊れない。よって以下の整数制約での最小値は真の答えの下界である。</p>
+<pre>0 ≤ xᵢ ≤ min(hᵢ,hᵢ₊₁)
+εᵢ=1 なら xᵢ₋₁ と xᵢ の両方が hᵢ に等しくなることは禁止
+目的：Σ hᵢ − Σ xᵢ を最小化</pre>
+<h3>上界：制約を満たす任意の x は実現できる</h3>
+<p>左から右に、どの逆操作がどのブロックに触るかを決める。逆操作には作った順に通し番号を付け、この番号順で後から実行する。</p>
+<p>ブロック i では、前のブロックから継続した p 個の操作に、新しい h−p 個を追加する。この h 個のうち番号の小さい順に q 個だけ次へ継続し、残りはここで終了させる。一度終了した操作を再開しないので、各操作が触る範囲は連続する。生成した操作数は Σ(hᵢ−xᵢ₋₁) である。</p>
+<p>aᵢ が 2 の冪なら、このブロックを触る全 h 回で倍化する。冪でない場合、p&lt;h または q&lt;h が保証される。p&lt;h なら最後の操作はここで開始し、q&lt;h なら最後の操作はここで終了する。したがってこのブロックは最後の操作の端にあり、増やす量を選べる。先の h−1 回で長さを 2^(h−1) にしておき、最後に aᵢ−2^(h−1) 文字を選べばちょうど aᵢ になる。この文字数は 1 以上 2^(h−1) 以下である。</p>
+<p>各操作について、左端の末尾、内部全部、右端の先頭をつなげれば 1 本の合法な区間になる。単独ブロックでも自由に長さを選べる。よって全てのブロックの指定を同時に実現でき、上の下界は達成される。</p>
+<h3>境界をどれだけ減らすか</h3>
+<p>初期値を xᵢ = min(hᵢ,hᵢ₊₁) とする。このとき目的値は Σ max(0,hᵢ−hᵢ₋₁) であり、禁止条件に引っかかるのはちょうど印の付いた位置である。</p>
+<p>各印の左右のいずれかの境界を 1 減らす必要がある。1 回の減少で救える印は隣接する高々 2 個で、別の連続区間を同時に救うことはない。したがって長さ L の連続区間ごとに少なくとも ⌈L/2⌉ 必要。逆に左から 2 個ずつ組にして共有する境界を 1 減らし、最後に 1 個余ればその右境界を 1 減らせばよい。印の左右の境界の初期値は hᵢ≥2 なので減らすことができ、値を減らして新たな違反は起きない。これで冒頭の式が従う。</p>
+<h3>計算量</h3>
+<p>各ブロックの hᵢ は 1 を繰り返し 2 倍して求める。合計反復数は Σ hᵢ ≤ Σ(aᵢ−1) ≤ N。印の連続区間は左から走査し、区間内の奇数番目に来るたび 1 を加算する。全体で時間 O(N)、配列を使う実装で空間 O(N)。</p>
+<h3>検証</h3>
+<ul><li>main.cpp は C++17。check.cpp はビット列の第 0 ビットを先頭とし、実際の削除区間を全列挙して短い列から最小回数を求める独立な直接探索。長さ 1～22、末尾 1 の 4,194,303 列全てで一致。</li><li>test.py は標準入出力経由で例 3 件、N=1、N=300000 の 8 件を検証。最大ケースの一つ、001 の 100000 回反復は印が 99998 個で、正しくは 2+49999=50001。初回のテスト用期待値のみ 50002 から訂正した。解法と main.cpp の変更はない。</li><li>再現コマンド：g++ -std=c++17 -O2 main.cpp -o main &amp;&amp; g++ -std=c++17 -O2 check.cpp -o check &amp;&amp; ./check 22 &amp;&amp; python3 test.py</li></ul>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int solve(const string &amp;s) {
+    vector&lt;int&gt; h(1, 0);
+    vector&lt;bool&gt; flex(1, false);
+    int a = 0;
+    for (char ch : s) {
+        ++a;
+        if (ch == &#x27;1&#x27;) {
+            int k = 0;
+            while ((1 &lt;&lt; k) &lt; a) ++k;
+            h.push_back(k);
+            flex.push_back((1 &lt;&lt; k) != a);
+            a = 0;
+        }
+    }
+    h.push_back(0);
+    int ans = 0, run = 0;
+    for (int i = 1; i + 1 &lt; (int)h.size(); ++i) {
+        ans += max(0, h[i] - h[i - 1]);
+        if (flex[i] &amp;&amp; h[i] &lt;= h[i - 1] &amp;&amp; h[i] &lt;= h[i + 1]) {
+            ++run;
+            ans += run % 2;
+        } else {
+            run = 0;
+        }
+    }
+    return ans;
+}
+
+#ifndef EXHAUSTIVE
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n;
+    string s;
+    if (cin &gt;&gt; n &gt;&gt; s) cout &lt;&lt; solve(s) &lt;&lt; &#x27;\n&#x27;;
+}
+#endif
+</code></pre></details></details><p class="small">検証：初回は長さ22以下の全4,194,303文字列を直接探索と比較。第2試行は独立な行容量と回数の貪欲で O(N)、長さ16以下の全65,535文字列と最大4形状・全例が一致。親が両実装の例と独立比較を再照合。既出調査：<a href="https://codeforces.com/gym/106237/problem/C">CF Gym 106237 C</a> は長さが2冪と決まった全0区間削除で文字列の個数を数える別問題、<a href="https://codeforces.com/contest/2252/problem/B">CF 2252 B</a> は交互に0/1を単独削除する操作・目的が異なる。日英の検索で同一設定なし（網羅的な新規性保証ではない）。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
