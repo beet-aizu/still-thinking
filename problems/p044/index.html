@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>一枚だけ向こうへ | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p044" data-seconds="87" data-core-seconds="30.228"><div class="meta"><a class="number permalink" href="#p044">#044</a><span>2026-12-16</span><span class="time">約 1m 27s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">一枚だけ向こうへ</h2>
+<p>長さ N の 01 文字列 S,T がある。S に対し、次のどちらかを1回の操作として行える。</p><ul><li>一つの1と、そのすぐ右に連続する一つ以上の0を選び、1を選んだ0のすぐ右へ移す。</li><li>一つの0と、そのすぐ左に連続する一つ以上の1を選び、0を選んだ1のすぐ左へ移す。</li></ul>
+<p>選ぶ0や1の個数は操作ごとに決められる。例えば、<code>1000</code> は1回で <code>0100</code>、<code>0010</code>、<code>0001</code> のいずれにもできる。</p>
+<p>S を T にする最小の操作回数を求めよ。不可能ならば −1 を出力せよ。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 200000</li><li>S,T は長さ N の 01 文字列。</li><li>実行時間制限2秒、メモリ制限256 MiB。</li></ul>
+<h3>入力</h3><pre>N
+S
+T</pre><h3>出力</h3><p>最小操作回数を出力せよ。不可能ならば −1 を出力せよ。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
+111000
+011001</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><p><code>111000</code> → <code>110001</code> → <code>011001</code> とできる。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>7
+1000100
+0000101</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+0101
+1010</pre></div><div class="sample"><h4>出力</h4><pre>-1</pre></div></div>
+<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心・証明76.187秒、実装・全例92.536秒、検証完了111.910秒。第2試行：核心30.228秒、証明43.085秒、実装・全例62.256秒、検証完了87.184秒。 いずれも事前認識なしと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>すれ違う必要のある 1 と 0 を辺で結ぶと、1回の操作は一つの頂点で辺をまとめて覆うことに対応する。最小頂点被覆で選んだ 1 を右から、0 を左から動かせば本当に各文字1回で済む。答えは最大マッチングであり、辺が単調な区間なので貪欲に数えられる。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>必要なすれ違いだけを考える</h3><p>同じ文字同士は順序が変わらないため、それぞれ左から0始まりで番号をつける。1の個数が違えば不可能。i 番目の1より左にある0の個数を、S では L_i、T では R_i とする。1 は右にしか移動できないため L_i&gt;R_i なら不可能。</p>
+<p>それ以外の場合、必要なすれ違いは L_i ≤ j &lt; R_i で表される組 (i,j) だけである。1と0をそれぞれ頂点、必要なすれ違いを辺とした二部グラフを考える。操作ごとに主役の1文字がいくつかの相手とすれ違うので、操作の主役になった文字の集合は全辺を覆う。よって最小頂点被覆の大きさが下界。</p>
+<h3>被覆の各頂点を一度動かせば達成できる</h3><p>任意の頂点被覆を選ぶ。まず選んだ1を右から順に処理し、まだすれ違っていない未選択の0のうち、すれ違う必要のある最も遠い0まで進める。該当する0がなければ何もしない。</p><p>途中に別の1がいるなら、それも元の順序で右側にあり、Tでは目的の0より右側にあるはず。相手の0は未選択なので、その1は被覆に含まれ、既に処理されてすれ違ったはずで矛盾する。従って途中に1はおらず1回で進める。間の0は順序の保存からすべて必要なすれ違いである。</p><p>この時点で未選択の0に関係する辺は全部処理済み。次に選んだ0を左から順に、まだすれ違っていない必要な1のうち最も左にあるものまで動かす。同様に途中の0は、未選択なら既に処理済み、選択済みなら先に処理済みなので邪魔にならない。これで全ての必要なすれ違いが完了し、Tに到達する。最小頂点被覆の下界が達成でき、不可能判定の十分性も分かった。</p>
+<h3>最大マッチングを貪欲で求める</h3><p>二部グラフなので Kőnig の定理より答えは最大マッチングの大きさ。隣接先は区間 [L_i,R_i) で、その両端は i と共に単調非減少。i を昇順に見て、利用可能な最も小さい j を選べるならマッチさせる。</p><p>最適解で i が k&gt;j を使い、後続の h が j を使っていた場合は L_h≤j&lt;k&lt;R_i≤R_h のため交換できる。どちらかが未使用なら直接付け替えられる。こうして最適性を保って貪欲の選択を固定できる。候補番号を指すポインタは戻らないので、時間 O(N)、入力以外の補助メモリ O(1)。</p>
+<pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+int solve(const string&amp; s,const string&amp; t){
+    int i=0, j=0, rank=0, nextZero=0, ans=0;
+    const int n=s.size();
+    while (true){
+        while(i&lt;n &amp;&amp; s[i]==&#x27;0&#x27;) ++i;
+        while(j&lt;n &amp;&amp; t[j]==&#x27;0&#x27;) ++j;
+        if(i==n || j==n) return i==j ? ans : -1;
+        if(i&gt;j) return -1;
+        nextZero=max(nextZero,i-rank);
+        if(nextZero&lt;j-rank) ++ans, ++nextZero;
+        ++i; ++j; ++rank;
+    }
+}
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n; string s,t;
+    if(cin&gt;&gt;n&gt;&gt;s&gt;&gt;t) cout&lt;&lt;solve(s,t)&lt;&lt;&#x27;\n&#x27;;
+    return 0;
+}
+</code></pre>
+<p>初回ソルバーの独立逐語BFSは長さ1〜11の全5,592,404組、最大5形状で一致。第2試行は長さ1〜10の全1,398,100組、最大4形状で一致（各0.005秒未満）。 作問側でも全1,400,300組と最大7形状を確認。明示的な必要交換表は最大100億マスで、1マス1ビットでも約1.25GBになる。一方、帰着後の単純な空き列走査やビット集合も実測では通る。核心は高速化だけでなく帰着の正当性なので制約を維持した。</p>
+<p class="small">類題確認：<a href="https://codeforces.com/contest/2061/problem/F1">CF 2061F1 Kevin and Binary String</a> は両方向に極大ブロックを交換する別の操作。<a href="https://qoj.ac/download.php?id=10524&amp;type=statement">ICPC Tokyo 2014 Bit String Reordering</a> は隣接1対ずつの交換。いずれも本問とは操作が異なる。既出がないことの保証ではない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
