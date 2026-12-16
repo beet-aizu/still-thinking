@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>折ったあとの厚み | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p039" data-seconds="91" data-core-seconds="47.746"><div class="meta"><a class="number permalink" href="#p039">#039</a><span>2026-12-16</span><span class="time">約 1m 31s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">折ったあとの厚み</h2>
+<p>同じ大きさのマスが一列に並んだ紙テープがあります。はじめ、どのマスも紙一枚分の厚さです。</p>
+<p>一回の操作では、隣り合うマスの境目を一つ選び、短い側を長い側に折り返します。同じ長さならどちら側を折り返してもかまいません。折り目から同じ距離にある左右のマスが重なり、その厚さを足します。重ならなかったマスの厚さは変わりません。重なったマスを後から開くことはできません。</p>
+<p>目標は、左から順に厚さが H_1,…,H_N である長さ N のテープです。最初のテープの長さは H_1+…+H_N とします。目標にするために必要な最小の操作回数を求めてください。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 200000</li><li>H_i は1,2,3のいずれか。</li><li>実行時間制限2秒、メモリ制限256 MiB。</li></ul>
+<h3>入力</h3><pre>N
+H_1 ... H_N</pre><h3>出力</h3><p>最小の操作回数を出力してください。目標にできないなら -1 を出力してください。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+3 1 3</pre></div><div class="sample"><h4>出力</h4><pre>4</pre></div></div><p>厚さの列を (1,1,1,1,1,1,1) → (2,1,1,1,1,1) → (3,1,1,1,1) → (3,1,1,2) → (3,1,3) と変えられます。</p><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+2 3 2</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+1 3 1</pre></div><div class="sample"><h4>出力</h4><pre>-1</pre></div></div>
+<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心55.824秒、証明71.228秒、実装・全例一致88.766秒、検証完了144.678秒。第2試行：核心・証明47.746秒、実装・全例一致73.036秒、検証完了91.424秒。両試行とも事前認識なしと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>折る操作を逆に考えると、厚さ1は絶対に広げられない壁になる。1と1の間に厚いマスが残ると消せないため、到達できる厚さの列は単純な5区間の形に限られ、答えは高々4回。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>逆向きに広げる</h3><p>左端を右へ折った操作を逆にすると、左端 k マス H_1,…,H_k を A_k,…,A_1,B_1,…,B_k に置き換える（A_i,B_i は正の整数で A_i+B_i=H_i）。右側も対称。逆向きの折り幅 k は元の長さ以下なので必ず正しく折り直せる。</p>
+<p>厚さ1は二つの正整数に分けられない。そのため、一度1が現れると、以後の逆操作ではそこを越えてどちらの端からも広げられない。1の間に2や3があると取り除けないので、全て1へ戻せない。</p>
+<h3>1がある場合</h3><p>1の塊は一続きでなければならない。左右を独立に処理する。左側の厚い塊を最初に広げるとき、各分割は 2=1+1 または 3=1+2、2+1 なので必ず1を作る。塊を一部でも残せば新しい1と元の1の間に厚いマスが閉じ込められる。従って左の塊全体を広げる。</p>
+<p>展開後は2が左端に連続する形だけが許される。もし内側 B が2を含むなら、その2の左には対応する A_i=1、右には元の1があり不可能。よって B は全て1。A_k,…,A_1 は左端の2の連続と残りの1だけなので、展開前は 2*3* の形に限る（*は0回以上の繰返し）。逆にこの形であれば B 全部を1に分け、残った左端の2の塊だけをもう一度展開すればよい。</p>
+<p>左右対称に、到達可能な形は <code>2*3*1+3*2*</code>（+は1回以上）。費用は各側が空なら0、2だけなら1、3を含めば2。3を一度だけ分けても必ず2が残るのでこれらは最小。左右を加算すると高々4。</p>
+<h3>1がない場合</h3><p>全て2なら一度で広げられる。3がある場合、最初の展開を左からとする（右は対称）。展開した領域の両端 A_k,B_k は少なくとも一方が1なので、一つの端にしか2を残せない。内部に1を挟んだ2が残れば不可能であり、A または B のどちらかは全て1。他方は内側の1に隣接する端ではなく、新しい1の塊の外側にだけ2が並ぶ。従って展開前の対象は 2*3*、未展開の残りは1の右側の必要条件から 3*2* の部分列であり、全体は <code>2*3*2*</code> となる。</p>
+<p>この形に3があるなら、最後の3までを左から展開し A を全て1に分ければ、列は1の塊と2の塊になる。あと右から1回展開して終わり。3があるので1回では不可能、最小2回。</p>
+<h3>判定</h3><p>両端から連続する2を除く。全て消えれば答え1。次に両端から連続する3を除き、全て消えれば答え2。残った部分は全て1でなければ不可能。1が残れば上記の左右の費用を足す。全て1のときは0。時間 O(N)、入力配列を除く追加空間 O(1)。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+int solve(const vector&lt;int&gt;&amp; h){
+    int n=h.size(), l=0,r=n;
+    while(l&lt;r &amp;&amp; h[l]==2) ++l;
+    while(l&lt;r &amp;&amp; h[r-1]==2) --r;
+    if(l==r) return 1;
+    int a=l,b=r;
+    while(a&lt;b &amp;&amp; h[a]==3) ++a;
+    while(a&lt;b &amp;&amp; h[b-1]==3) --b;
+    if(a==b) return 2;
+    for(int i=a;i&lt;b;i++) if(h[i]!=1) return -1;
+    return (a&gt;l ? 2 : int(l&gt;0)) + (b&lt;r ? 2 : int(r&lt;n));
+}
+#ifndef TEST
+int main(){
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n; cin&gt;&gt;n;
+    vector&lt;int&gt; h(n);
+    for(int&amp; x:h) cin&gt;&gt;x;
+    cout&lt;&lt;solve(h)&lt;&lt;&#x27;\n&#x27;;
+}
+#endif
+</code></pre></details>
+<p class="small"><strong>検証：</strong> 直接の折り操作BFSとの比較、初回29,523件、第2試行88,572件の全3値列。最大3/4形状全一致、最長0.016秒未満。親側200追加入力でも両実装と逐語BFS一致。ラン圧縮・厚さ・幅枝刈り付きの4手探索は最大形状で7秒超（参照0.008秒）、3手以下だけでも N=10000 で5秒超。線形解は縮小しても実装が変わらないため原制約を維持。</p>
+<p class="small"><strong>既出調査：</strong> <a href="https://codeforces.com/contest/1965/problem/C">CF1965C Folding Strip</a> は重なる数字が等しい折り方で最小長を求める別問題。<a href="https://codeforces.com/contest/2077/problem/E">CF2077E</a> は折りとインク操作で元セルの色を変える。<a href="https://atcoder.jp/contests/awc0213/editorial/28819">AWC0213</a> は一度の折りでの不一致。<a href="https://erikdemaine.org/papers/Thickness_JDA/">Folding a Paper Strip to Minimize Thickness</a> は指定折り線と物理厚さの問題。本問の厚さ上限3で目標列への最小回数を求める同一課題は検索で確認できなかったが、保証ではない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
