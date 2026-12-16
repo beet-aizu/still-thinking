@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>つめて、ひらいて | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p033" data-seconds="125"><div class="meta"><a class="number permalink" href="#p033">#033</a><span>2026-12-16</span><span class="time">約 2m 05s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">つめて、ひらいて</h2>
+<p>数直線上の整数座標に石が N 個置かれています。一つの座標に置ける石は高々 1 個です。</p><p>1 回の操作では、連続する 4 個の整数座標を選びます。つぎのどちらかなら、その 4 座標の石の有無をすべて入れ替えます。</p><ul><li>両端だけに石があり、内側の 2 座標が空いている。</li><li>内側の 2 座標だけに石があり、両端が空いている。</li></ul><p>他の座標は変えません。操作を 0 回以上行って得られる石の位置の集合は何通りですか。998244353 で割った余りを求めてください。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 6000</li><li>−10¹² ≤ Xᵢ ≤ 10¹²</li><li>初めの座標 Xᵢ は互いに異なる整数。</li></ul><h3>入力</h3><pre>N
+X₁ X₂ … Xₙ</pre><h3>出力</h3><p>答えを 998244353 で割った余りを 1 行に出力。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+2 5 8</pre></div><div class="sample"><h4>出力</h4><pre>3</pre></div></div><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+4 5 6</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>7
+0 1 2 5 8 9 12</pre></div><div class="sample"><h4>出力</h4><pre>15</pre></div></div><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回は正しい核心・証明約79秒（暫定核心を訂正）、実装・全例一致約104秒、検証完了125.198秒。第2試行は正しい核心・証明約80秒、実装・全例一致約108秒、検証完了129.946秒。両試行とも過去情報を認識していないと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>左から i 番目の石の座標から 2i を引くと、操作は差1の隣接二値の交換に変わる。偶数列と奇数列の許されるマージ全体が連結することを示せば、到達可能な配置を二次元DPで数えられる。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>座標を補正する</h3><p>石を左から x₁,…,xₙ とし、uᵢ=xᵢ−2i と置く。石の座標が厳密に昇順である条件は uᵢ≤uᵢ₊₁+1 と同値。この条件を満たす列を合法と呼ぶ。</p>
+<p>選んだ2石の間隔が3なら1に、1なら3に変わる。補正値では差がちょうど1の隣接二値の交換である。逆に、そうした交換後に列が合法なら石は重ならず実際の操作ができる。</p>
+<p>初めの補正値のうち偶数を E₁,…,Eₚ、奇数を O₁,…,O_q と、初期順に並べる。同じ偶奇の要素は交換できないので各列内の順は不変。異偶奇でも差の絶対値が1でない組の順序は不変。この二つを保つマージを順序保存と呼ぶ。以下、順序保存かつ合法なマージ全体が初期配置から到達可能なことを示す。</p>
+<h3>すべての合法マージが連結する</h3>
+<p>二つの順序保存かつ合法なマージ P,Q を考える。P≠Q なら P で隣接し Q では逆順になっている対がある（すべての隣接対が Q で同じ順なら全順序が一致する）。必要に応じて E,O の名前を交換し、そのような Oⱼ Eᵢ 型の対を「逆対」と呼ぶ。どの逆対も差の絶対値1である。</p>
+<p>逆対の交換後に違反が起こるとすれば、その左右の境界で下降幅が2以上になる場合だけ。元の P が合法なので、左で詰まるなら三項 Eᵢ₋₁ Oⱼ Eᵢ の値が順に a+2,a+1,a、右で詰まるなら Oⱼ Eᵢ Oⱼ₊₁ の値が a+1,a,a−1 となる。</p>
+<ul><li>左詰まりでは Q でも Eᵢ₋₁,Eᵢ の間に O が必要。Oⱼ は Q で Eᵢ の後なので Oⱼ₋₁ がその間にある。P では Oⱼ₋₁ が Eᵢ₋₁ より前にあり、その直後には Eᵢ₋₁ またはそれ以前の E がある。したがってそこに、今より前の逆対が存在する。</li><li>右詰まりでは対称的に Q で Oⱼ,Oⱼ₊₁ の間に Eᵢ₊₁ が必要で、P では Eᵢ₊₁ の直前に Oⱼ₊₁ またはそれ以後の O があり、今より後の逆対がある。</li></ul>
+<p>全逆対が詰まると仮定する。先頭の逆対は左で、末尾は右で詰まれない。最初の左詰まりの逆対と、その一つ前の右詰まりの逆対を取る。前の対を Oⱼ Eᵢ とすると、右詰まりの議論より直後の逆対は Eᵢ₊₁ で終わる。後ろの対は左詰まりなので、その直前の2項は Eᵢ Oⱼ₊₁ でなければならない。すなわち P では Oⱼ Eᵢ Oⱼ₊₁ Eᵢ₊₁ が4項連続し、値は1ずつ下降する。</p>
+<p>しかし Q では Eᵢ が Oⱼ より前、Oⱼ₊₁ が Eᵢ₊₁ より後である。しかも Oⱼ と Eᵢ₊₁ の値の差は3なので順序保存により Oⱼ が先。つまり Q では Eᵢ,Oⱼ,Eᵢ₊₁,Oⱼ₊₁ の順であり、各列内順序から Oⱼ と Eᵢ₊₁ の間には E も O も入れない。下降幅3の隣接になり、Q の合法性に矛盾する。</p>
+<p>したがって合法に交換できる逆対が必ず存在し、それを交換すると Q との相対順の相違数が1減る。有限回で Q に到達する。こうして順序保存かつ合法なマージはすべて同じ連結成分に属することが証明できた。</p>
+<h3>数え上げ</h3>
+<p>各要素について、元の列でその要素より前にあった交換不能な反対列要素のうち、最後の番号を need とする。マージ時に need 個以上反対列要素を使用済みでなければ置けない。すべての要素でこれを課すと交換不能な組の順序が保たれる。上限を別途明示する必要はない（反対側の need が制限する）。</p>
+<p>DP の状態は (使用済み E 個数 i, 使用済み O 個数 j, 末尾の種類)。新しい要素を置くたびに need の下限と直前からの下降幅≤1 を判定する。証明から数え上げるマージはすべて到達可能であり、同じ補正値の列が同じマージを表すため重複もしない。元の座標は uᵢ+2i として一意に復元できる。</p>
+<p>ソート O(N log N)、need 計算とマージ DP は O(N²) 時間、行のローリングで O(N) 追加領域。座標値は64ビット。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using ll=long long;
+constexpr int MOD=998244353;
+struct Token {ll v; int pos, need;};
+int solve(vector&lt;ll&gt; x) {
+    sort(x.begin(),x.end());
+    vector&lt;Token&gt; a(1), b(1);
+    for(int i=0; i&lt;(int)x.size(); ++i) {
+        ll y=x[i]-2LL*i;
+        auto &amp;same=(y%2 ? b:a), &amp;opp=(y%2 ? a:b);
+        int k=(int)opp.size()-1;
+        while(k&gt;0 &amp;&amp; abs(y-opp[k].v)==1) --k;
+        same.push_back({y,i,k});
+    }
+    int m=(int)a.size()-1,n=(int)b.size()-1;
+    vector&lt;int&gt; u(n+1), w(n+1);
+    auto add=[](int x,int y){int z=x+y;return z&gt;=MOD ? z-MOD:z;};
+    for(int i=0;i&lt;=m;++i) for(int j=0;j&lt;=n;++j){
+        int s=0,t=0;
+        if(i &amp;&amp; j&gt;=a[i].need){
+            if(i==1&amp;&amp;!j) s=1;
+            if(i&gt;1 &amp;&amp; a[i-1].v&lt;=a[i].v+1) s=add(s,u[j]);
+            if(j &amp;&amp; b[j].v&lt;=a[i].v+1) s=add(s,w[j]);
+        }
+        if(j &amp;&amp; i&gt;=b[j].need){
+            if(j==1&amp;&amp;!i) t=1;
+            if(j&gt;1 &amp;&amp; b[j-1].v&lt;=b[j].v+1) t=add(t,w[j-1]);
+            if(i &amp;&amp; a[i].v&lt;=b[j].v+1) t=add(t,u[j-1]);
+        }
+        u[j]=s; w[j]=t;
+    }
+    return add(u[n],w[n]);
+}
+#ifndef TEST
+int main(){
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    int n; cin&gt;&gt;n; vector&lt;ll&gt; x(n); for(auto &amp;v:x)cin&gt;&gt;v;
+    cout&lt;&lt;solve(x)&lt;&lt;&#x27;\n&#x27;;
+}
+#endif
+</code></pre></details></details><p class="small">検証：作問側35,266件、独立第1試行16,383件（14座標の全非空配置）、独立第2試行32,767件（15座標の全非空配置）の逐語BFS、全3例と最大3形状以上で一致。</p><p class="small">既出・関連研究：局所操作自体は既知の物理モデル pair-hopping（<a href="https://arxiv.org/abs/2109.00548">Moudgalya ら、§6.1</a>）。<a href="https://arxiv.org/html/2606.06653v1#A3">2026年の関連論文</a> Appendix C.3 は最大成分の二文字置換と二項係数を扱う。本問は任意の疎配置から座標範囲によらず個別成分サイズを数える競技プログラミング版で、操作や特殊な場合の発想の新規性は主張しない。確認した日英文献・問題では同じ一般入力の多項式時間解法を確認できなかったが、網羅的保証ではない。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
