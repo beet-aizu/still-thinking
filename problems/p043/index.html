@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>両端が真ん中 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p043" data-seconds="169" data-core-seconds="57.575"><div class="meta"><a class="number permalink" href="#p043">#043</a><span>2026-12-16</span><span class="time">約 2m 49s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">両端が真ん中</h2>
+<p>1,2,…,N を並べ替えた数列 P があります。</p>
+<p>連続する偶数個の要素を小さい順に並べると、真ん中の値は二つあります。元の区間の両端の値が、この二つと一致する区間を数えたいです。二つの値の順序は問いません。</p>
+<p>長さ 2,4,…,2⌊N/2⌋ のそれぞれについて、そのような区間はいくつあるでしょうか。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 100000</li><li>P は 1,2,…,N の順列。</li><li>実行時間制限3秒、メモリ制限256 MiB。</li></ul>
+<h3>入力</h3><pre>N
+P_1 ... P_N</pre><h3>出力</h3><p>長さ2,4,…,2⌊N/2⌋ の順に、答えを空白区切りで出力してください。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+2 1 4 3</pre></div><div class="sample"><h4>出力</h4><pre>3 1</pre></div></div><p>長さ2の区間はどれも条件を満たします。長さ4では両端の2,3が中央二値と一致します。</p><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>8
+4 8 3 7 1 6 2 5</pre></div><div class="sample"><h4>出力</h4><pre>7 2 2 1</pre></div></div><h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
+1 2 3 4 5 6</pre></div><div class="sample"><h4>出力</h4><pre>5 0 0</pre></div></div>
+<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心79.011秒、証明104.105秒、実装・全例一致175.100秒、検証完了205.385秒。第2試行：核心約57.575秒、証明約83.575秒、実装・全例一致133.751秒、最大3形状までの検証完了168.606秒（同一実行の全5形状169.400秒）。いずれも事前認識なしと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>位置で半分に分けると、右端から見て合法な左端は、値を順に走査したスタックの末尾にまとまる。スタックのブロックを何度も再利用できるので、長さ分布を畳み込みで一気に数えられる。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>半分に分けて両端の条件を独立化</h3>
+<p>添字は0始まり。位置による分割統治を行い、節点の長さを n、左半分の長さを m とする。その節点では中央境界をまたぐ区間 [i,j] (i&lt;m≤j) だけを数える。x=P_i, y=P_j とし x&lt;y の場合を考える。反対向きは値順序を逆転して同様に数える。</p>
+<p>左端の内側 i+1,…,m−1 にある x より大きい最小値を s、右端の内側 m,…,j−1 にある y より小さい最大値を z とする（なければそれぞれ +∞,−∞）。内部に x と y の間の値がないことは z&lt;x&lt;y&lt;s と同値。加えて内部の x 未満の個数と y 超の個数が等しければ、両端はちょうど中央二値になる。</p>
+<p>左半分の内部要素について x 未満の個数から x 超の個数を引いた値を key[i]、右半分について y 超の個数から y 未満の個数を引いた値を key[j] とすれば、もう一つの条件は key[i]=key[j]。この条件で区間長が偶数なのも自動的に成立する。各 key は値の昇順に位置の Fenwick 木を使って O(n log n) で求められる。値順を逆にすればすべての key の符号が同時に反転するため、キーの等号判定はそのまま使える。</p>
+<h3>値を昇順に走査する</h3>
+<p>左端候補 x は、値 y の走査中に x&lt;y&lt;s を満たす間だけ有効である。左側の値を昇順に追加するとき、位置が新しい候補より左の古い候補はもう有効でなくなる（新しい値がその s になる）。位置が降順になるスタックからその候補を末尾から消し、新しい候補を積む。key 別のスタックを併せて更新する。</p>
+<p>右側についても、追加した位置がそれまでの右端候補より左なら、その右の候補を末尾から消す単調スタックを持つ。右端 j を処理するとき、j より左で処理済みの最大値 z が頂上にある（なければ −∞）。従って右端 y には、同じ key の左側スタックで値が z より大きい末尾の連続区間にある全候補が対応する。この末尾は二分探索できる。</p>
+<h3>区間長の分布をまとめて数える</h3>
+<p>左距離を a=m−1−i、右距離を b=j−m とすると区間長は a+b+2。x&lt;y の条件を満たす組では a,b の偶奇が同じなので、長さ2,4,…に対応する0始まりの出力添字は (a+b)/2=⌊a/2⌋+⌈b/2⌉。単純に各候補を列挙するのでは遅い。</p>
+<p>B=Θ(√(n log n)) と置く。予備走査で、各左候補を key スタックに積んだ直後の深さを B で割った余りの頻度を数え、最も頻度が小さい余り r を選ぶ。深さが r mod B の要素を末尾とする長さ B の完全ブロックを考える。この末尾がスタックにいる間、その下の要素は変化しないので、末尾の候補だけでブロックが一つに決まる。従って異なる完全ブロックの個数は高々 m/B。</p>
+<p>各右端の末尾区間を完全ブロックと高々2B個未満の余りに分ける。余りは直接数え、完全ブロックには右端を登録する。左距離 ⌊a/2⌋ と右距離 ⌈b/2⌉ を次数とした多項式を作って畳み込むと、ブロックに入る全組の長さ別個数が求まる。両側とも同じ key の距離は偶奇が揃っており、次数に重複はなく係数は0か1。積の各係数は n 以下の整数なので、法998244353の NTT 一つで正確に計算できる。必要な積だけ直接計算することもできる。</p>
+<p>1節点の時間は O(n log n+nB+(n/B)n log n)=O(n√(n log n))。各深さの合計は幾何級数なので全体も O(N√(N log N))。空間は登録した右候補も含め O(N+N²/B)。小区間は直接数える。第2試行は包含森の祖先パスを符号付きEuler列の区間和に置き換える別のブロック化を利用した。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+constexpr int MOD=998244353;
+int power(int a,int e){
+    int x=1;
+    while(e){ if(e&amp;1)x=(long long)x*a%MOD; a=(long long)a*a%MOD;e/=2; }
+    return x;
+}
+void ntt(vector&lt;int&gt;&amp; a){
+    int n=a.size();
+    static vector&lt;int&gt; roots={0,1};
+    while((int)roots.size()&lt;n){
+        int q=roots.size(); roots.resize(2*q);
+        int t=power(3,(MOD-1)/(2*q));
+        for(int i=q/2;i&lt;q;i++){
+            roots[2*i]=roots[i];roots[2*i+1]=(long long)t*roots[i]%MOD;
+        }
+    }
+    for(int i=1,j=0;i&lt;n;i++){
+        int h=n&gt;&gt;1;
+        while(j&amp;h) j^=h,h&gt;&gt;=1;
+        j^=h; if(i&lt;j)swap(a[i],a[j]);
+    }
+    for(int h=1;h&lt;n;h*=2)for(int i=0;i&lt;n;i+=2*h)for(int j=0;j&lt;h;j++){
+        int u=a[i+j],v=(long long)a[i+j+h]*roots[h+j]%MOD;
+        a[i+j]=u+v&gt;=MOD?u+v-MOD:u+v;
+        a[i+j+h]=u-v&lt;0?u-v+MOD:u-v;
+    }
+}
+struct Bucket {vector&lt;int&gt; a,b;};
+void addprod(const vector&lt;int&gt;&amp; a,const vector&lt;int&gt;&amp; b,vector&lt;int&gt;&amp; out){
+    auto [s,t]=minmax_element(a.begin(),a.end());
+    auto [u,v]=minmax_element(b.begin(),b.end());
+    int lim=*t-*s+*v-*u+1,n=1,lg=0;
+    while(n&lt;lim)n*=2,lg++;
+    if((long long)a.size()*b.size()&lt;=3LL*n*(lg+1)){
+        for(int j:b)for(int i:a)out[i+j]++;
+        return;
+    }
+    vector&lt;int&gt; x(n),y(n);
+    for(int i:a)x[i-*s]=1;
+    for(int j:b)y[j-*u]=1;
+    ntt(x);ntt(y);
+    for(int i=0;i&lt;n;i++)x[i]=(long long)x[i]*y[i]%MOD;
+    reverse(x.begin()+1,x.end());ntt(x);
+    int inv=power(n,MOD-2);
+    for(int i=0;i&lt;lim;i++)out[*s+*u+i]+=(long long)x[i]*inv%MOD;
+}
+void cross(const vector&lt;int&gt;&amp; ord,const vector&lt;int&gt;&amp; key,vector&lt;int&gt;&amp; out){
+    int n=ord.size(),m=n/2;
+    int B=max(1,(int)sqrt(2.*n*log2(n)));
+    vector&lt;int&gt; stk,depth(n+1),freq(B);
+    for(int i:ord)if(i&lt;m){
+        while(!stk.empty() &amp;&amp; stk.back()&lt;i){
+            --depth[key[stk.back()]];stk.pop_back();
+        }
+        stk.push_back(i);++freq[(++depth[key[i]])%B];
+    }
+    int offset=min_element(freq.begin(),freq.end())-freq.begin();
+    stk.clear();
+    vector&lt;int&gt; prev,where(n,-1);
+    vector&lt;vector&lt;pair&lt;int,int&gt;&gt;&gt; active(n+1);
+    vector&lt;Bucket&gt; buckets;
+    for(int rank=0;rank&lt;n;rank++){
+        int i=ord[rank];
+        auto&amp; a=active[key[i]];
+        if(i&lt;m){
+            while(!stk.empty() &amp;&amp; stk.back()&lt;i){
+                active[key[stk.back()]].pop_back();stk.pop_back();
+            }
+            stk.push_back(i);
+            a.emplace_back(rank,(m-1-i)/2);
+        }else{
+            while(!prev.empty() &amp;&amp; ord[prev.back()]&gt;i)prev.pop_back();
+            int z=prev.empty()?-1:prev.back();
+            prev.push_back(rank);
+            if(a.empty() || a.back().first&lt;=z) continue;
+            int j=(i-m+1)/2;
+            int lo=upper_bound(a.begin(),a.end(),make_pair(z,n))-a.begin();
+            int hi=a.size();
+            if(hi-lo&gt;=B){
+                int k=hi-(hi+B-offset)%B;
+                while(hi&gt;k) out[j+a[--hi].second]++;
+                while(hi-lo&gt;=B){
+                    int&amp; id=where[a[hi-1].first];
+                    if(id&lt;0){
+                        id=buckets.size();buckets.emplace_back();
+                        auto&amp; vec=buckets.back().a;vec.reserve(B);
+                        for(int p=hi-B;p&lt;hi;p++) vec.push_back(a[p].second);
+                    }
+                    buckets[id].b.push_back(j);
+                    hi-=B;
+                }
+            }
+            for(int k=lo;k&lt;hi;k++)out[j+a[k].second]++;
+        }
+    }
+    for(auto&amp; q:buckets)addprod(q.a,q.b,out);
+}
+void solve(const int* p,int n,vector&lt;int&gt;&amp; out){
+    if(n&lt;=1)return;
+    if(n&lt;=18){
+        for(int i=0;i&lt;n;i++)for(int j=i+1;j&lt;n;j+=2){
+            int a=min(p[i],p[j]),b=max(p[i],p[j]),bal=0;
+            for(int k=i+1;k&lt;j;k++)
+                bal+=p[k]&lt;a?1:p[k]&gt;b?-1:100;
+            if(!bal)++out[(j-i)/2];
+        }
+        return;
+    }
+    int m=n/2;
+    solve(p,m,out);solve(p+m,n-m,out);
+    vector&lt;int&gt; ord(n),key(n),bit[2]={vector&lt;int&gt;(n+1),vector&lt;int&gt;(n+1)};
+    iota(ord.begin(),ord.end(),0);
+    sort(ord.begin(),ord.end(),[&amp;](int i,int j){return p[i]&lt;p[j];});
+    for(int i:ord){
+        int d=i&lt;m?m-1-i:i-m;
+        auto&amp; f=bit[i&gt;=m];
+        int less=0;
+        for(int j=d;j;j-=j&amp;-j)less+=f[j];
+        for(int j=d+1;j&lt;=n;j+=j&amp;-j)f[j]++;
+        key[i]=m+(i&lt;m?1:-1)*(2*less-d);
+    }
+    cross(ord,key,out);
+    reverse(ord.begin(),ord.end());
+    cross(ord,key,out);
+}
+vector&lt;int&gt; run(vector&lt;int&gt; p){
+    vector&lt;int&gt; out(p.size()/2);
+    solve(p.data(),p.size(),out);return out;
+}
+#ifndef TEST
+int main(){
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    int n;cin&gt;&gt;n;vector&lt;int&gt; p(n);for(int&amp; x:p)cin&gt;&gt;x;
+    auto a=run(p);
+    for(int i=0;i&lt;n/2;i++)cout&lt;&lt;a[i]&lt;&lt;(i+1==n/2?&#x27;\n&#x27;:&#x27; &#x27;);
+}
+#endif
+</code></pre></details>
+<p class="small"><strong>検証：</strong> 初回6,016入力を直接ソート、第2試行3,512入力を平衡木で中央二値を保持して照合。最大N=100,000の3/5形状（最長0.63秒）。親側100乱択/交互形状を両解と直接ソートで照合。枝落ちを抑えた二次基準の -O3 native 乱択最大で7.503秒（TL3秒）、該当区間総数が10⁹近い形状も存在する。原制約維持。</p>
+<p class="small"><strong>既出調査：</strong> <a href="https://atcoder.jp/contests/arc101/tasks/arc101_b?lang=ja">ARC101 D Median of Medians</a> はすべての区間の中央値の中央値、<a href="https://leetcode.com/problems/count-subarrays-with-median-k/">Count Subarrays With Median K</a> は固定中央値をもつ区間数。本問は二つの中央値が区間の両端と一致する区間を長さ別に数える。同じ出題は日英検索で確認できなかったが、新規性保証ではない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
