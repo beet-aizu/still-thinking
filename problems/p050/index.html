@@ -16,7 +16,7 @@ UDUUUDU</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
 <p>1 階・2 階の往復を消すと <code>UUUDU</code>、3 階・4 階の往復を消すと <code>UDUUU</code> になります。いずれの場合も、後手が残りの往復を消して <code>UUU</code> にできます。削除はできても勝ち手はありません。</p>
 <h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>13
 UDUUUDDDUUUDU</pre></div><div class="sample"><h4>出力</h4><pre>6</pre></div></div>
-<p>勝ち手の区間は <code>[2,7], [3,8], [4,9], [5,10], [6,11], [7,12]</code> です。区間の表記は両端を含み、1 歩目から数えています。どの区間を消しても例 3 の <code>UDUUUDU</code> になりますが、六つを別々に数えます。</p><p>最初の1階・2階の往復か最後の3階・4階の往復を消せるが、どちらを選んでも後手が残りの往復を消せる。先手に勝てる手はない。</p>
+<p>勝ち手の区間は <code>[2,7], [3,8], [4,9], [5,10], [6,11], [7,12]</code> です。区間の表記は両端を含み、1 歩目から数えています。どの区間を消しても例 3 の <code>UDUUUDU</code> になりますが、六つを別々に数えます。</p>
 <p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心約16.633秒、証明28.771秒、実装・全例一致52.233秒、検証完了70.860秒。第2試行：核心・証明約28.586秒、実装・全例一致52.518秒、検証完了79.385秒。いずれも事前認識なしと申告。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>中央の2階・3階間を一度だけ通る局面は、上下の往復数を山とする2山Nim。複数回通過する局面でも、中央をまとめて消す一手で上下の山を等しくできる。したがって負け形は一種類の対称形だけになる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
