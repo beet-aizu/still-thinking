@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>異なる色に挟まれて | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p048" data-seconds="107" data-core-seconds="51.915"><div class="meta"><a class="number permalink" href="#p048">#048</a><span>2026-12-16</span><span class="time">約 1m 47s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">異なる色に挟まれて</h2>
-<p>一列に並ぶ N 個のランプの現在の色を表す文字列 S と、目標の色を表す文字列 T が与えられる。色は <code>0</code> と <code>1</code> の二つである。</p><p>S と T の色が異なる位置を、初めに、なるべく長い連続区間に分ける。その区間の個数を K とする。</p><p>1回の操作では、色が異なる二つのランプを選び、その<strong>間にある</strong>ランプの色をすべて反転する。ただし間には少なくとも一つのランプが必要で、選んだ二つ自身の色は変えない。</p><p>K 回以下の操作で色を T と一致させられるか判定せよ。</p>
+<p>一列に並ぶ N 個のランプの現在の色を表す文字列 S と、目標の色を表す文字列 T が与えられる。色は <code>0</code> と <code>1</code> の二つである。</p><p>最初の S と T を左から比べ、色が異なる位置に印を付ける。印の付いた位置だけからなる連続した塊の個数を K とする。例えば S=<code>00000</code>、T=<code>01011</code> なら、印が付くのは位置2,4,5なので、塊は位置2と位置4〜5の二つで K=2 である。K は最初に一度だけ求め、操作後に数え直すことはない。</p><p>1回の操作では、色が異なる二つのランプを選び、その<strong>間にある</strong>ランプの色をすべて反転する。ただし間には少なくとも一つのランプが必要で、選んだ二つ自身の色は変えない。</p><p>K 回以下の操作で色を T と一致させられるか判定せよ。</p>
 <h3>制約</h3><ul><li>1 ≤ N ≤ 200000</li><li>S,T は長さ N で、各文字は <code>0</code> または <code>1</code>。</li><li>実行時間制限2秒、メモリ制限256 MiB。</li></ul>
 <h3>入力</h3><pre>N
 S
 T</pre><h3>出力</h3><p>一致させられるなら <code>Yes</code>、そうでなければ <code>No</code> を出力せよ。</p>
 <h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
 01111
-00101</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div><p>初めに違うのは位置2,4なので K=2。位置1,4のランプを選ぶと <code>00011</code>、続いて位置2,5のランプを選ぶと <code>00101</code> になる。</p>
+00101</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div><p>初めに違うのは位置2,4。間に一致する位置3があるので、塊 [2,2] と [4,4] の二つ、K=2。位置1,4のランプを選ぶと <code>00011</code>、続いて位置2,5のランプを選ぶと <code>00101</code> になる。</p>
 <h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
 001000
 011010</pre></div><div class="sample"><h4>出力</h4><pre>No</pre></div></div><p>初めに違うのは位置2,5で K=2。3回なら、<code>001000</code> → <code>011000</code> → <code>010100</code> → <code>011010</code> と一致させられる。</p>
 <h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>8
 01100000
 00110100</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div>
-<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心約58.708秒、帰納法約65.708秒、実装・全例一致84.715秒、有限基底照合を含む証明完了106.816秒、検証完了107.048秒。第2試行：核心51.915秒、証明約64.721秒、実装・全例一致79.857秒、検証完了108.826秒（有限基底を再確認）。いずれも事前認識なしと申告。</p>
+<p class="small timing-retest"><strong>同一制約の独立2試行（Kの説明補足前の問題文）。</strong> 初回：核心約58.708秒、帰納法約65.708秒、実装・全例一致84.715秒、有限基底照合を含む証明完了106.816秒、検証完了107.048秒。第2試行：核心51.915秒、証明約64.721秒、実装・全例一致79.857秒、検証完了108.826秒（有限基底を再確認）。いずれも事前認識なしと申告。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>不一致の境界2本を一度に消す操作だけを考える。境界が6本以上なら、S 側にも T 側にも境界番号の差が2か3の合法対が存在することが必要十分。隣り合う3境界の両端は必ずどちらか一方で合法なので、三つの離れた三連を使った帰納法が成り立つ。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>境界を二つ消す問題にする</h3><p>一番左と一番右のランプは反転できない。S,T の端が違うなら No。以下では両端が一致しているとする。S と T の一致・不一致が切り替わる隣接辺を境界と呼ぶ。境界の数は m=2K。1操作は反転区間の両端の2辺だけで境界か否かを切り替えるので、K回以下で成功するには毎回2本の境界を消す必要がある。</p><p>境界 i を左から順に並べ、現在の左右のランプの色を (L_i,R_i) とする。i&lt;j を選んだ合法手の条件は L_i≠R_j。二つの境界を消し、その間の全項の両色を反転する。元のランプでこの操作を実行できる（境界が隣接していても間にランプが一つある）。m&lt;6 ならこの列の消去を直接全探索する。</p>
