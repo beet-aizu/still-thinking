@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>繰り上がるほうへ | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p031" data-seconds="135"><div class="meta"><a class="number permalink" href="#p031">#031</a><span>2026-12-16</span><span class="time">約 2m 15s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">繰り上がるほうへ</h2>
+<p>N 個の非負整数があります。1 回の操作では、異なる二つの位置と、両方の整数で 1 になっている二進法の桁を一つ選びます。その桁の位の値を、一方の整数から引いてもう一方に足します。どちらから引くかは自由に選べます。</p>
+<p>例えば 5（101₂）と 14（1110₂）には 4 の位に共通の 1 があります。5 から 4 を引いて 14 に 4 を足すと、1 と 18 になります。</p><p>どの桁についても、その桁が 1 になっている整数が高々一つになるまでの、最小の操作回数を求めてください。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 200000</li><li>0 ≤ Aᵢ ≤ 10¹⁸</li><li>入力は全て整数。</li></ul>
+<h3>入力</h3><pre>N
+A₁ A₂ … Aₙ</pre><h3>出力</h3><p>最小操作回数を 1 行に出力。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+0 2 5 8</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+1 5 14</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+3 3 17 17</pre></div><div class="sample"><h4>出力</h4><pre>4</pre></div></div><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回は核心約67秒、証明約72秒、実装・全例一致約103秒、検証完了140.825秒。第2試行は核心約53秒、証明約63秒、実装・全例一致約99秒、検証完了135.302秒。初期の過去情報認識は両試行ともなしとの申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>下の桁から処理する最適値は、任意の2の冪を一つ移しても高々1しか変わらない。だから操作順を下位からに限定してよく、受け手は数の大小ではなくビットを下から読んだ辞書順で上位半分を選べばよい。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>下の桁から処理する</h3><p>各操作では送り手の1ビットが消え、受け手で少なくとも1桁の繰り上がりが発生する。全体の1ビット数は減るので、操作がいつまでも続くことはない。操作ができない状態は終了条件と一致する。</p>
+<p>まず、下位の桁から順に処理するように限定した最小操作回数を F(A) と置く。この制限が最適性を損なわないことは後で証明する。最下位で1である整数（奇数）の添字集合を O とし、m=⌊|O|/2⌋ とする。今の桁の処理にはちょうど m 回必要で、O のどの m 個を受け手に選んでも残りから異なる送り手を選べる。受け手集合を R とすると、最下位を捨てた次の列は A′ᵢ=⌊Aᵢ/2⌋+1[i∈R]。よって次の漸化式を得る。</p>
+<pre>F(A) = m + min F(⌊A/2⌋+1_R)
+              R⊆O, |R|=m</pre>
+<p>次段の総和は R にかかわらず ⌊ΣAᵢ/2⌋ である。</p>
+<h3>交換補題</h3><p>他の整数の列 C を固定し、K を2の冪として A=(x+K,y,C)、B=(x,y+K,C) を考える。次の2性質を総和 S に関する同時帰納法で示す。</p>
+<ul><li>(L) |F(A)−F(B)|≤1。</li><li>(E) K=1 のとき、x と y の二進表記を下位の桁から比較して x の方が辞書順で大きいなら、F(A)≤F(B)。</li></ul>
+<p>S≤1 は明らか。次段は総和が ⌊S/2⌋ になるので、帰納法を使える。</p>
+<p><strong>K≥2：</strong> A,B の奇数添字は同じで m も同じ。任意の R を共通に選択すると、次段の差は K/2 の移動だけである。(L) により各選択で値の差は高々1。最小値についても同様。</p>
+<p>以下 K=1 とする。</p>
+<p><strong>x,y が同偶奇：</strong> x=2a,y=2b の場合、注目した2成分のうち A の第1、B の第2だけが奇数。その他の選択を揃え、この奇数を受け手にするかも揃える。受け手にしなければ次段はどちらも (a,b)、すれば (a+1,b) と (a,b+1)。x=2a+1,y=2b+1 の場合も、A の第2、B の第1だけが奇数で、受け手にすればどちらも (a+1,b+1)、しなければ (a+1,b) と (a,b+1)。いずれも (L) が従う。x が下位優先順で大なら a も b より大なので (E) も従う。</p>
+<p><strong>x,y が異なる偶奇：</strong> 注目2成分がともに奇数の列を U=(2a+1,2b+1,C)、ともに偶数の列を V=(2a,2b+2,C) と書く（必要なら座標を交換）。U は V より今の桁で1回多く操作する。V の受け手選択に第2成分を加えれば、U で同じ次段を作れる。したがって F(U)≤F(V)+1。</p>
+<p>逆に U の任意の受け手集合から V の受け手を次のように作る。</p>
+<ul><li>第2だけ選んだ場合、第2を外す。次段は一致。</li><li>第1だけ選んだ場合、第1を外す。次段の違いは1の移し替え。</li><li>両方選んだ場合、両方を外し、他の未選択の奇数添字を一つ選ぶ。</li><li>どちらも選んでいない場合、他の選択済みの奇数添字を一つ外す。</li></ul>
+<p>後二つも選択数から必要な添字が必ず存在し、次段の違いは1の移し替えだけになる。帰納法 (L) により次段の V の最適値が高々1しか悪化しない一方、今の桁は1回少ない。従って F(V)≤F(U)。差は高々1で (L) が得られる。x が下位優先順で y より大とはこの場合 x が奇数、y が偶数ということなので A=V,B=U であり、(E) も従う。</p>
+<h3>任意の操作順でも最適</h3><p>実際の操作は K=2ᵏ の移し替えである。(L) によりどんな1操作でも F は高々1しか減らず、終了状態では F=0。したがってどんな順でも少なくとも F(A) 回必要である。定義上、下位順で F(A) 回を達成できるのでこれが最適値。</p>
+<h3>受け手を貪欲に選ぶ</h3><p>漸化式では奇数の商 ⌊Aᵢ/2⌋ のうち半分を選んで1を加える。小さい商を選び、下位優先辞書順でより大きい商を選んでいなければ、(E) により交換しても答えは悪化しない。よって商の下位優先辞書順の上位 m 個を選べば最適。64ビットを反転した数の通常の降順に並べれば、この順を得られる。</p>
+<p>例2では最下位で 1 から 5 へ 1 を移して (0,6,14)、次に 6 から 14 へ 2 を移して (0,4,16)。この2手が最適。逆に一度に最長の繰り上がりを選ぶ貪欲は最初に5から14へ4を移し、(1,1,18) からさらに2手必要で失敗する。</p>
+<h3>計算量</h3><p>各段で商をビット反転キーで整列する実装は、総和 S について O(N log N log(S+1)) 時間、O(N) 空間。総和を求める必要はなく、中間の商は ⌊v/2⌋+1 までなので64ビットで十分。初期のビットを下位優先順に維持する安定分割またはマージでも高速化できる。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using u64=uint64_t;
+
+u64 rev(u64 x){
+    x=((x&amp;0x5555555555555555ull)&lt;&lt;1)|((x&gt;&gt;1)&amp;0x5555555555555555ull);
+    x=((x&amp;0x3333333333333333ull)&lt;&lt;2)|((x&gt;&gt;2)&amp;0x3333333333333333ull);
+    x=((x&amp;0x0f0f0f0f0f0f0f0full)&lt;&lt;4)|((x&gt;&gt;4)&amp;0x0f0f0f0f0f0f0f0full);
+    x=((x&amp;0x00ff00ff00ff00ffull)&lt;&lt;8)|((x&gt;&gt;8)&amp;0x00ff00ff00ff00ffull);
+    x=((x&amp;0x0000ffff0000ffffull)&lt;&lt;16)|((x&gt;&gt;16)&amp;0x0000ffff0000ffffull);
+    return (x&lt;&lt;32)|(x&gt;&gt;32);
+}
+long long solve(vector&lt;u64&gt; a){
+    long long ans=0;
+    vector&lt;pair&lt;u64,u64&gt;&gt; odd;
+    vector&lt;u64&gt; next;
+    next.reserve(a.size());odd.reserve(a.size());
+    while(!a.empty()){
+        odd.clear();next.clear();
+        for(u64 v:a){
+            u64 q=v&gt;&gt;1;
+            if(v&amp;1)odd.emplace_back(rev(q),q);
+            else if(q)next.push_back(q);
+        }
+        const size_t t=odd.size()/2;
+        ans+=t;
+        if(t)sort(odd.rbegin(),odd.rend());
+        for(size_t i=0;i&lt;odd.size();i++){
+            u64 q=odd[i].second+(i&lt;t);
+            if(q)next.push_back(q);
+        }
+        a.swap(next);
+    }
+    return ans;
+}
+int main(){
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    int n;
+    while(cin&gt;&gt;n){
+        vector&lt;u64&gt; a(n);
+        for(auto &amp;x:a)cin&gt;&gt;x;
+        cout&lt;&lt;solve(move(a))&lt;&lt;&#x27;\n&#x27;;
+    }
+}
+</code></pre></details></details>
+<p class="small">検証：作問側の逐語探索59,926件と最大6形状、独立第1試行6,131件・最大4形状、第2試行10,283件・最大3形状が一致。第2試行は128ビットで実操作を再構成する別実装とも一致。既出調査：<a href="https://codeforces.com/problemset/problem/1368/D">CF 1368D</a> は AND/OR により二乗和を最大化する問題、<a href="https://atcoder.jp/contests/abc129/tasks/abc129_e">ABC129 E</a> は繰り上がりが起こらない二数を数え上げる問題。本問とは操作・目的・証明が異なる。日英検索で同一設定は未発見（網羅的保証ではない）。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
