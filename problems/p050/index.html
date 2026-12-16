@@ -1,14 +1,22 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>四つの階の足あと | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p050" data-seconds="71" data-core-seconds="16.633"><div class="meta"><a class="number permalink" href="#p050">#050</a><span>2026-12-16</span><span class="time">約 1m 11s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">四つの階の足あと</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>四つの階の足あと | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p050" data-seconds="71" data-core-seconds="16.633"><div class="meta"><a class="number permalink" href="#p050">#050</a><span>2026-12-16</span><span class="time">約 1m 11s · Astra persistent（2試行の最短）</span></div>
+<p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p>
+<h2 class="problem-title">四つの階の足あと</h2>
 <p>1階から4階までの建物がある。ある人が1階から出発して、階段を使って4階まで移動した。移動の記録は長さ N の文字列 S であり、<code>U</code> は1階上へ、<code>D</code> は1階下へ移動したことを表す。</p><p>二人がこの記録を使って、次の操作を交互に行う。</p><ul><li>今の記録から、出発時と到着時の階が同じであるような、空でない連続した移動を選ぶ。その部分を削除して、削除前後に残った部分をつなぐ。</li></ul><p>操作できない人が負けである。二人が最善を尽くすとき、先手が勝てる最初の操作は何通りあるか。削除後の記録が同じでも、選ぶ区間が異なれば別の操作と数える。</p>
 <h3>制約</h3><ul><li>3 ≤ N ≤ 200000</li><li>S は長さ N の <code>U</code> と <code>D</code> からなる文字列。</li><li>記録通りに1階から移動すると、常に1階から4階の間にいて、最後に4階に到着する。</li></ul><h3>入力</h3><pre>N
 S</pre><h3>出力</h3><p>先手が勝てる最初の操作の個数を出力せよ。</p>
 <h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
-UDUUU</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><p>最初の2歩を削除しても、2歩目から3歩目までを削除しても、<code>UUU</code> となって後手は操作できない。</p>
-<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>13
-UDUUUDDDUUUDU</pre></div><div class="sample"><h4>出力</h4><pre>6</pre></div></div><p>勝てる削除区間は1始まりで [2,7]、[3,8]、[4,9]、[5,10]、[6,11]、[7,12] の六つ。どれも <code>UDUUUDU</code> となるが、区間が違うので別々に数える。</p>
+UDUUU</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
+<p>1〜2 歩目の <code>UD</code> を消しても、2〜3 歩目の <code>DU</code> を消しても、記録は <code>UUU</code> になります。その後に消せる部分はないので、どちらも勝ち手です。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>9
+UDUUUDDUU</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
+<p>勝ち手は次の二つです。<br>・2〜7 歩目は 2 階から 2 階へ戻る移動です。消すと <code>UUU</code> となり、後手は操作できません。<br>・7〜8 歩目も 3 階から 3 階へ戻る移動です。消すと <code>UDUUUDU</code> となります。後手に削除できる区間はありますが、どの手も最後の削除を先手に渡します。<br>他の六つの合法手では、後手がすぐ <code>UUU</code> にできます。</p>
 <h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>7
-UDUUUDU</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div><p>最初の1階・2階の往復か最後の3階・4階の往復を消せるが、どちらを選んでも後手が残りの往復を消せる。先手に勝てる手はない。</p>
+UDUUUDU</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
+<p>1 階・2 階の往復を消すと <code>UUUDU</code>、3 階・4 階の往復を消すと <code>UDUUU</code> になります。いずれの場合も、後手が残りの往復を消して <code>UUU</code> にできます。削除はできても勝ち手はありません。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>13
+UDUUUDDDUUUDU</pre></div><div class="sample"><h4>出力</h4><pre>6</pre></div></div>
+<p>勝ち手の区間は <code>[2,7], [3,8], [4,9], [5,10], [6,11], [7,12]</code> です。区間の表記は両端を含み、1 歩目から数えています。どの区間を消しても例 3 の <code>UDUUUDU</code> になりますが、六つを別々に数えます。</p><p>最初の1階・2階の往復か最後の3階・4階の往復を消せるが、どちらを選んでも後手が残りの往復を消せる。先手に勝てる手はない。</p>
 <p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心約16.633秒、証明28.771秒、実装・全例一致52.233秒、検証完了70.860秒。第2試行：核心・証明約28.586秒、実装・全例一致52.518秒、検証完了79.385秒。いずれも事前認識なしと申告。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>中央の2階・3階間を一度だけ通る局面は、上下の往復数を山とする2山Nim。複数回通過する局面でも、中央をまとめて消す一手で上下の山を等しくできる。したがって負け形は一種類の対称形だけになる。</p></details>
 <details><summary>解説（ネタバレ）</summary>

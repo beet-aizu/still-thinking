@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>最初はどのランプ | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p041" data-seconds="103" data-core-seconds="34.786"><div class="meta"><a class="number permalink" href="#p041">#041</a><span>2026-12-16</span><span class="time">約 1m 43s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">最初はどのランプ</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>最初はどのランプ | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p041" data-seconds="103" data-core-seconds="34.786"><div class="meta"><a class="number permalink" href="#p041">#041</a><span>2026-12-16</span><span class="time">約 1m 43s · Astra persistent（2試行の最短）</span></div>
+<p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p>
+<h2 class="problem-title">最初はどのランプ</h2>
 <p>木の各頂点に、点灯または消灯しているランプが一つずつあります。</p>
 <p>すべての頂点を一回ずつ、好きな順に訪れます。訪れた頂点のランプが点灯していれば、それを消して、隣接する全頂点のランプの状態を反転します。消灯していれば何もしません。訪問済みの頂点のランプも反転の対象になります。</p>
 <p>すべての訪問後の状態が指定の文字列 B になるような訪問順が、一つでも存在する初期状態は何通りあるでしょうか。998244353 で割った余りを求めてください。同じ初期状態は、該当する訪問順が複数あっても一通りと数えます。</p>
@@ -10,14 +12,25 @@ u_1 v_1
 ...
 u_{N-1} v_{N-1}</pre><p>各辺の頂点番号は1以上N以下。</p><h3>出力</h3><p>初期状態の個数を 998244353 で割った余りを出力してください。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
 00
-1 2</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><p>最初に両方が消灯している場合と、両方が点灯している場合の二通りです。</p><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+1 2</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
+<p>最初に <code>00</code> なら何も起こりません。最初に <code>11</code> なら、最初の訪問で自分を消し、隣も反転して消すので、直後に <code>00</code> になります。いずれも訪問順は 2 通りありますが、初期状態は 1 通りずつと数えます。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
 010
 1 2
-2 3</pre></div><div class="sample"><h4>出力</h4><pre>5</pre></div></div><h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+2 3</pre></div><div class="sample"><h4>出力</h4><pre>5</pre></div></div>
+<p>該当する初期状態は <code>001</code>、<code>011</code>、<code>100</code>、<code>110</code>、<code>111</code> です。例えば <code>001</code> から 1、2、3 の順に訪れると、最後の訪問で 3 が消灯し、訪問済みの 2 が点灯します。逆に 3 を最初に訪れると、残りをどちらの順で訪れても <code>010</code> にはなりません。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+0000
+1 2
+1 3
+1 4</pre></div><div class="sample"><h4>出力</h4><pre>8</pre></div></div>
+<p>点灯しているランプが 0、2、4 個の初期状態がすべて該当します。点灯中の頂点を訪ねると、中心なら 4 個、葉なら 2 個のランプの状態が変わるので、点灯数が奇数なら 0 個にはできません。<br>逆に点灯数が偶数なら、中心を最初に訪れ、残る三つの葉を順に訪れれば、葉は全消灯します。その時点でも点灯数は偶数なので、中心も消灯しています。<code>1 + 6 + 1 = 8</code> 通りです。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
 1001
 1 2
 2 3
 3 4</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
+<p>端の 1 と 4 が最後に点灯するには、それぞれを訪れた後で、隣の 2 と 3 が点灯中に訪問される必要があります。ここで 2、3 のうち先に訪れた方を考えます。後の方の訪問が、それを消灯から点灯に変えてしまい、もう消せません。よって中の二つをともに消灯させることはできません。</p>
 <p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心34.786秒、証明約53.143秒、実装・全例一致80.717秒、検証完了102.897秒。第2試行：核心35.913秒、証明約41.492秒、実装・全例一致68.166秒、検証完了114.849秒。いずれも事前認識なしと申告。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>訪問時刻そのものではなく、各辺の訪問前後関係と、各頂点が実際に点灯していたかだけを考えればよい。初期状態ごとにその条件を満たす境界の選択肢をすべて一つの集合にまとめると、訪問順の重複を数えずに済む。</p></details>
 <details><summary>解説（ネタバレ）</summary>

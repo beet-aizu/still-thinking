@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小さな市松を返す | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p042" data-seconds="87" data-core-seconds="28.727"><div class="meta"><a class="number permalink" href="#p042">#042</a><span>2026-12-16</span><span class="time">約 1m 27s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">小さな市松を返す</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小さな市松を返す | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p042" data-seconds="87" data-core-seconds="28.727"><div class="meta"><a class="number permalink" href="#p042">#042</a><span>2026-12-16</span><span class="time">約 1m 27s · Astra persistent（2試行の最短）</span></div>
+<p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p>
+<h2 class="problem-title">小さな市松を返す</h2>
 <p>3 行 N 列の盤面 A,B があります。各マスには0または1が書かれています。</p>
 <p>A で、連続する2行と連続する2列が作る正方形を選びます。正方形内で辺を共有するマスの数字がすべて異なるときに限り、選んだ4マスの数字をすべて反転できます（0は1に、1は0にする）。</p>
 <p>A を B にする最小の操作回数を求めてください。不可能ならば -1 を出力してください。</p>
@@ -10,25 +12,38 @@ A_2
 A_3
 B_1
 B_2
-B_3</pre><h3>出力</h3><p>最小の操作回数を出力してください。不可能なら -1。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+B_3</pre><h3>出力</h3><p>最小の操作回数を出力してください。不可能なら -1。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
+10
+01
+10
+01
+10
+10</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div>
+<p>上の 2 行の <code>10 / 01</code> が市松なので、4 マスを反転して <code>01 / 10</code> にできます。一番下の行は変わりません。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
+10
+00
+01
+01
+00
+10</pre></div><div class="sample"><h4>出力</h4><pre>-1</pre></div></div>
+<p>上か下のどちらの正方形を選んでも、真ん中の行に横に隣り合う <code>00</code> が含まれます。最初から一手も実行できません。各行・各列の 1 の個数が目標と同じでも、到達できるとは限りません。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
 1010
 0011
 0101
 0101
 0011
-1010</pre></div><div class="sample"><h4>出力</h4><pre>8</pre></div></div><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
-10
-00
-01
-01
-00
-10</pre></div><div class="sample"><h4>出力</h4><pre>-1</pre></div></div><h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
-10
-01
-10
-01
-10
-10</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><p>上の二行にある正方形を選べばよいです。</p>
+1010</pre></div><div class="sample"><h4>出力</h4><pre>8</pre></div></div>
+<p>正方形の左上のマスを（行、列）で表します。まず <code>(2,2)</code> を反転すると、真ん中の行は <code>0011</code> から <code>0101</code> になり、上の行と市松を作れるようになります。<br>8 手で達成する正方形の順は <code>(2,2), (1,1), (1,3), (1,2), (2,2), (2,1), (2,3), (1,2)</code> です。最初と目標で同じ数字のマスにも、途中で操作が必要です。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+000
+001
+110
+000
+100
+011</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
+<p>下の 2 行で、先に 2、3 列目の正方形を選ぶと <code>010 / 101</code> になります。その後、同じ 2 行の 1、2 列目を反転すると <code>100 / 011</code> になります。1、2 列目は初めは市松ではありません。</p><p>上の二行にある正方形を選べばよいです。</p>
 <p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心・証明約37.626秒、実装・全例一致66.632秒、検証完了132.743秒。第2試行：核心・証明約28.727秒、実装・全例一致56.047秒、検証完了87.044秒。いずれも事前認識なしと申告。盲検両解は木を構築する O(N log N) 版、以下は共通接頭辞を直接維持する作問側 O(N) 版。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>各列を記号に置き換え、接頭辞を打ち消しながら読むと木の上の道になる。市松を反転すると道の一点だけが一辺動くため、対応する点どうしの木距離の総和が最短回数になる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
@@ -108,5 +123,5 @@ int main(){
 }
 #endif
 </code></pre></details>
-<p class="small"><strong>検証：</strong> 2試行の直接BFS426,304対・622,266対、最大N100,000の4/5形状（25億手、50億手、不可能等）で一致。親側200追加盤面対でも両解と線形版が逐語BFSに一致。行列和だけの判定は例2に反例、切断の個数差だけの下限は例1（4でなく8）に反例。最短50億手の入力があるため逐次シミュレーションは不適。原制約維持。</p>
+<p class="small"><strong>検証：</strong> 2試行の直接BFS426,304対・622,266対、最大N100,000の4/5形状（25億手、50億手、不可能等）で一致。親側200追加盤面対でも両解と線形版が逐語BFSに一致。行列和だけの判定には入出力例2が反例となり、切断の個数差だけの下限には入出力例3（4でなく8）が反例となる。最短50億手の入力があるため逐次シミュレーションは不適。原制約維持。</p>
 <p class="small"><strong>既出調査：</strong> <a href="https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/minimal-interchanges-of-0-1matrices-and-disjoint-circuits-in-a-graph/E5DA6D6BAFCFB321758056DC7CBAA147">Minimal Interchanges of (0,1)-Matrices and Disjoint Circuits in a Graph</a> は行・列が非隣接でもよい交換の最小回数を扱う。<a href="https://arxiv.org/abs/2212.07706">Switching Checkerboards</a> は一方向の市松交換による到達性を研究。本問は3行・隣接・双方向の最短回数。同じ出題は日英検索で確認できなかったが保証ではない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

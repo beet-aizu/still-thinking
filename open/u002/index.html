@@ -5,9 +5,13 @@
 <h3>制約</h3><p>1 ≤ N ≤ 100000。P は 1,…,N の順列。</p><h3>入力</h3><pre>N
 P₁ … Pₙ</pre><h3>出力</h3><p>x を残せるなら x 文字目が1、残せないなら0となる長さ N の文字列。</p>
 <h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
-1 2 3 4 5</pre></div><div class="sample"><h4>出力</h4><pre>10101</pre></div></div><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>8
-2 3 6 8 5 4 1 7</pre></div><div class="sample"><h4>出力</h4><pre>11001111</pre></div></div><h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
-1 4 5 6 3 2</pre></div><div class="sample"><h4>出力</h4><pre>000000</pre></div></div>
+4 1 3 2 5</pre></div><div class="sample"><h4>出力</h4><pre>00001</pre></div></div><p>最初に取り除けるのは2と3です。上段では <code>2 3</code>、下段では <code>3 2</code> ですが、両方で隣り合っています。取り除くと上段が <code>1 4 5</code>、下段が <code>4 1 5</code> となり、新たに1と4を取り除けます。最後に残るのは5だけです。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
+2 3 4 6 1 5</pre></div><div class="sample"><h4>出力</h4><pre>110111</pre></div></div><p>最初に選べるのは2と3、または3と4です。前者を取り除くと1、4、5、6、後者を取り除くと1、2、5、6が残り、どちらもそこで止まります。札2と4を同じ手順で残すことはできませんが、それぞれ別の手順では残せるので、出力では両方を1とします。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+2 4 1 3</pre></div><div class="sample"><h4>出力</h4><pre>1111</pre></div></div><p>上段で隣り合う1と2、2と3、3と4は、いずれも下段では隣り合っていません。最初から操作できず、全ての札が残ります。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
+2 1</pre></div><div class="sample"><h4>出力</h4><pre>00</pre></div></div><p>二つの札は両段で隣り合っています。操作できる限り続けるので、何もしないまま終わることはできず、どちらの札も残りません。</p>
 <details><summary>部分結果・詰まった点</summary><p><strong>正確だが最悪二乗時間の判定法。</strong> x を保護して x を含まない共通隣接ペアだけを貪欲に消す方法で各 x を判定できる。候補ペアが重ならなければ、どちらを先に消しても2回後は同じ。重なる場合は両段で a,b,c（または c,b,a）が並び、{a,b} を消した後の c と {b,c} を消した後の a の名前を両段で統一して読み替えると同じ状態になる。対象 x はいずれのペアにも含まれないので、この読み替えで x は変わらない。従って他札の名前を忘れた終状態が一意である。停止状態に x を含む合法ペアがあれば残せず、なければ残せる。さらに、到達可能な状態に共通三連 a,b,c が現れたとき両端 a,c を結ぶグラフを考えると、ある一つの貪欲終状態の生存札を含む連結成分が、残せる札全体に一致するという特徴付けを得た。</p>
 <p><strong>未解決点。</strong> そのグラフに必要な三連を高速に列挙すること。独立再検証では 1≤N≤8 の全46,233順列について、全ての合法な削除順を考える探索と、保護付き貪欲法・共通三連グラフによる判定が一致した。試行で作った改善版も、2枚ずつのブロックを逆順に並べた最大サイズ入力で遅くなるケースがあり、掲載上限を扱える計算量の保証は得られていない。</p><p>既出の二列順列に関する問題（<a href="https://discuss.codechef.com/t/discard2-editorial/125848">DISCARD2</a> 等）は操作が異なる。同一の競プロ問題は確認できていない（新規性の保証ではない）。</p></details>
 <p class="small">Astra persistent が14分02秒で制約内の一般解に至らなかった。小規模の厳密判定と特徴付けは得られているが、効率解は未確立。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

@@ -1,19 +1,36 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>異なる色に挟まれて | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p048" data-seconds="107" data-core-seconds="51.915"><div class="meta"><a class="number permalink" href="#p048">#048</a><span>2026-12-16</span><span class="time">約 1m 47s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">異なる色に挟まれて</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>異なる色に挟まれて | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p048" data-seconds="107" data-core-seconds="51.915"><div class="meta"><a class="number permalink" href="#p048">#048</a><span>2026-12-16</span><span class="time">約 1m 47s · Astra persistent（2試行の最短）</span></div>
+<p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p>
+<h2 class="problem-title">異なる色に挟まれて</h2>
 <p>一列に並ぶ N 個のランプの現在の色を表す文字列 S と、目標の色を表す文字列 T が与えられる。色は <code>0</code> と <code>1</code> の二つである。</p><p>最初の S と T を左から比べ、色が異なる位置に印を付ける。印の付いた位置だけからなる連続した塊の個数を K とする。例えば S=<code>00000</code>、T=<code>01011</code> なら、印が付くのは位置2,4,5なので、塊は位置2と位置4〜5の二つで K=2 である。K は最初に一度だけ求め、操作後に数え直すことはない。</p><p>1回の操作では、色が異なる二つのランプを選び、その<strong>間にある</strong>ランプの色をすべて反転する。ただし間には少なくとも一つのランプが必要で、選んだ二つ自身の色は変えない。</p><p>K 回以下の操作で色を T と一致させられるか判定せよ。</p>
 <h3>制約</h3><ul><li>1 ≤ N ≤ 200000</li><li>S,T は長さ N で、各文字は <code>0</code> または <code>1</code>。</li><li>実行時間制限2秒、メモリ制限256 MiB。</li></ul>
 <h3>入力</h3><pre>N
 S
 T</pre><h3>出力</h3><p>一致させられるなら <code>Yes</code>、そうでなければ <code>No</code> を出力せよ。</p>
-<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+0011
+0101</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div>
+<p>違うのは 2、3 番目で、隣り合うので一つの塊です。<code>K=1</code> です。色の異なる 1 番目と 4 番目を選び、内側の二つだけを反転すれば <code>0101</code> になります。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
 01111
-00101</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div><p>初めに違うのは位置2,4。間に一致する位置3があるので、塊 [2,2] と [4,4] の二つ、K=2。位置1,4のランプを選ぶと <code>00011</code>、続いて位置2,5のランプを選ぶと <code>00101</code> になる。</p>
-<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
+00101</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div>
+<p>不一致の塊は位置 2 と位置 4 の二つで、<code>K=2</code> です。最初に位置 1、4 を選んで <code>00011</code>、次に位置 2、5 を選んで <code>00101</code> にします。初めから一致していた位置 3 は 2 回反転するので、最後には元に戻ります。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
 001000
-011010</pre></div><div class="sample"><h4>出力</h4><pre>No</pre></div></div><p>初めに違うのは位置2,5で K=2。3回なら、<code>001000</code> → <code>011000</code> → <code>010100</code> → <code>011010</code> と一致させられる。</p>
-<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>8
-01100000
-00110100</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div>
+011010</pre></div><div class="sample"><h4>出力</h4><pre>No</pre></div></div>
+<p>不一致の塊は位置 2 と位置 5 で、<code>K=2</code> です。初手で選べる両端は <code>(1,3), (3,5), (3,6)</code> のみです。<code>(1,3)</code> なら位置 5 だけが違ったままですが、その両隣の色が同じなので 1 回では直せません。それ以外の初手では離れた二つの塊が残り、反転があと 1 回では足りません。<br>両端を <code>(1,3), (2,5), (2,6)</code> の順に選ぶと 3 回で一致しますが、最初に決まった K を超えます。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>8
+00100001
+01110101</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div>
+<p>不一致は位置 2、4、6 にあり、それぞれ別の塊なので <code>K=3</code> です。両端を <code>(1,3), (3,6), (4,7)</code> の順に選ぶと、<code>00100001 → 01100001 → 01111001 → 01110101</code> と変わります。</p>
+<h3>入出力例 5</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>8
+00000001
+01010101</pre></div><div class="sample"><h4>出力</h4><pre>No</pre></div></div>
+<p>例 4 と同じく、不一致は位置 2、4、6 の三つの塊で、<code>K=3</code> です。今回は、最初に選ぶ一方の端が必ず位置 8 になります。もう一方を 1〜6 のどれにしても、最初の操作の後に不一致の塊がまだ三つあります。あと 2 回の反転ではすべてを消せません。</p>
+<h3>入出力例 6</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+011
+011</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div>
+<p>違う位置がないので <code>K=0</code> です。0 回の操作で条件を満たします。</p>
 <p class="small timing-retest"><strong>同一制約の独立2試行（Kの説明補足前の問題文）。</strong> 初回：核心約58.708秒、帰納法約65.708秒、実装・全例一致84.715秒、有限基底照合を含む証明完了106.816秒、検証完了107.048秒。第2試行：核心51.915秒、証明約64.721秒、実装・全例一致79.857秒、検証完了108.826秒（有限基底を再確認）。いずれも事前認識なしと申告。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>不一致の境界2本を一度に消す操作だけを考える。境界が6本以上なら、S 側にも T 側にも境界番号の差が2か3の合法対が存在することが必要十分。隣り合う3境界の両端は必ずどちらか一方で合法なので、三つの離れた三連を使った帰納法が成り立つ。</p></details>
 <details><summary>解説（ネタバレ）</summary>

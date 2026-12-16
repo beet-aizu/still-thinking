@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小さい組の代表 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p047" data-seconds="82" data-core-seconds="17.531"><div class="meta"><a class="number permalink" href="#p047">#047</a><span>2026-12-16</span><span class="time">約 1m 22s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">小さい組の代表</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小さい組の代表 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p047" data-seconds="82" data-core-seconds="17.531"><div class="meta"><a class="number permalink" href="#p047">#047</a><span>2026-12-16</span><span class="time">約 1m 22s · Astra persistent（2試行の最短）</span></div>
+<p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p>
+<h2 class="problem-title">小さい組の代表</h2>
 <p>N 人が、N−1 本のひもで木の形につながっている。はじめは一人ずつの組に分かれ、自分が自分の組の代表である。</p><p>まだ選ばれていないひもを一様ランダムに一本選ぶ。その両端の人が属する二つの組を一つにし、人数の少なかった組の代表を新しい組の代表にする。人数が同じなら、二人の代表のどちらかをそれぞれ確率1/2で選ぶ。この選択はそれまでの乱択と独立である。</p><p>すべてのひもを選んだとき、人1が代表である確率を求めよ。</p>
 <h3>制約</h3><ul><li>1 ≤ N ≤ 400</li><li>ひもは1から N までの番号の人を頂点とする木の辺である。</li><li>実行時間制限2秒、メモリ制限256 MiB。</li></ul>
 <h3>入力</h3><pre>N
@@ -7,22 +9,28 @@ u_1 v_1
 ...
 u_{N-1} v_{N-1}</pre><p>u_i,v_i はひも i の両端の人の番号。</p>
 <h3>出力</h3><p>求める確率を既約分数 p/q とするとき、p q<sup>−1</sup> を 998244353 で割った余りを出力せよ。与えられた制約のもとで q は 998244353 の倍数にならない。</p>
-<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
+1 2</pre></div><div class="sample"><h4>出力</h4><pre>499122177</pre></div></div>
+<p>唯一のひもで一人ずつの組を合わせるので、人 1 が代表になる確率は 1/2 です。法 998244353 では 2 倍して 1 になる余りを出力します。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
 1 2
 1 3
-3 4</pre></div><div class="sample"><h4>出力</h4><pre>582309206</pre></div></div><p>人1が代表になれるのは、ひも (1,3) を最後に選んだときだけである。この場合、組 {1,2} の代表になり、さらに最後の同人数の選択でも残る確率は1/4である。よって答えの確率は1/12である。</p>
-<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
-1 2
-1 3
-2 4
-2 5
-1 6</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
+3 4</pre></div><div class="sample"><h4>出力</h4><pre>582309206</pre></div></div>
+<p>人 1 が代表になれるのは、ひも (1,3) が最後のときだけです。そうなる確率は 1/3。人 1 が組 {1,2} の代表になる確率と、最後に組 {3,4} と合併しても代表に選ばれる確率は、ともに 1/2 です。よって成功確率は <code>1/3 × 1/2 × 1/2 = 1/12</code> です。</p>
 <h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
 1 2
 1 3
 2 4
 2 5
 3 6</pre></div><div class="sample"><h4>出力</h4><pre>149736653</pre></div></div>
+<p>最後のひもが (1,2) のときだけ、人 1 がいる側の人数は相手側より多くありません。その確率は 1/5 です。<br>このとき、人 1 がいる組 {1,3,6} では、先に (3,6) が選ばれる場合だけ、ひとりの人 1 が二人の組と合併して代表になれます。組内の順番の確率が 1/2、最後の同人数の選択でも残る確率が 1/2 なので、全体では 1/20 です。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
+1 2
+1 3
+2 4
+2 5
+1 6</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
+<p>例 3 と比べて、(3,6) が (1,6) に変わっています。最後に (1,2) が選ばれても、組 {1,3,6} を作るときは、人 1 を含む二人組に残りの一人が合流するため、その一人が代表になります。ほかのひもを最後に選ぶと、人 1 のいる側が大きくなります。</p>
 <p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心30.088秒、証明37.498秒、実装・全例一致61.849秒、検証完了87.643秒。第2試行：核心17.531秒、証明31.901秒、実装・全例一致57.243秒、検証完了81.600秒。いずれも事前認識なしと申告。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>最後の辺から逆に考えると、残したい側は半分以下でなければならない。捨てる側の部分木は全部一本の祖先鎖上にあるので、残る人数ごとに候補は高々一つ。このため、メモ化もせず素直に再帰するだけで間に合う。</p></details>
 <details><summary>解説（ネタバレ）</summary>
