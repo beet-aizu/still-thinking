@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>次の道を指す | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p036" data-seconds="164" data-core-seconds="39.953"><div class="meta"><a class="number permalink" href="#p036">#036</a><span>2026-12-16</span><span class="time">約 2m 44s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">次の道を指す</h2>
+<p>N 頂点の木があります。各頂点には、隣接する頂点を一つずつ並べたリストと、その先頭を指す針があります。</p>
+<p>駒は今いる頂点の針が指す隣接頂点へ一歩進みます。そのとき、出発した頂点の針だけをリストの次の要素へ進めます。末尾の次は先頭です。</p>
+<p>Q 個の質問があります。各質問では、はじめにすべての針を先頭に戻し、駒を頂点 S に置きます。駒が K 歩進むとどの頂点にいるか答えてください。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 30000、1 ≤ Q ≤ 30000</li><li>1 ≤ S ≤ N、0 ≤ K ≤ 10⁹</li><li>各頂点のリストはその頂点の隣接頂点を重複なく並べたもの。無向辺の集合は木。</li><li>実行時間制限 3 秒、メモリ制限 256 MiB。</li></ul>
+<h3>入力</h3><pre>N Q
+D_1 V_{1,1} ... V_{1,D_1}
+...
+D_N V_{N,1} ... V_{N,D_N}
+S_1 K_1
+...
+S_Q K_Q</pre><p>頂点は1から N。Dᵤ は頂点 u のリストの長さ、Vᵤ,ⱼ は j 番目の頂点です。</p>
+<h3>出力</h3><p>各質問の答えを、入力順に一行ずつ出力してください。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6 8
+1 2
+3 3 1 4
+1 2
+2 5 2
+2 4 6
+1 5
+1 0
+1 3
+1 4
+1 8
+6 4
+3 8
+4 10
+6 16</pre></div><div class="sample"><h4>出力</h4><pre>1
+2
+1
+4
+6
+4
+6
+4</pre></div></div><p>頂点1から出発する場合、最初の4歩は 1 → 2 → 3 → 2 → 1 です。</p><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 4
+1 2
+2 1 3
+2 2 4
+1 3
+1 2
+1 3
+4 2
+4 3</pre></div><div class="sample"><h4>出力</h4><pre>1
+2
+2
+1</pre></div></div>
+<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心58.030秒、証明83.030秒、実装・全例一致123.756秒、検証完了163.721秒。第2試行：核心39.953秒、証明68.953秒、実装・全例一致116.243秒、検証完了207.839秒。いずれも事前認識なしと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>駒の一周は、木を一筆で往復する同じ巡回列から、まだ使えない辺を抜いたもの。出発点を隣へ移すと、辺が使えるようになる周の番号は巡回列の二つの区間だけで ±1 変化する。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>全ての出発点で同じ巡回順を使う</h3>
+<p>各無向辺を二つの有向辺に分ける。u→v の直後を、v のリストで u の循環的な次の隣接先 w への有向辺 v→w と定める。これは木の全 2N−2 有向辺を一度ずつたどる一つの閉路である。実際、任意の頂点を根として、各部分木を隣接リストの循環順に往復する深さ優先探索に等しい。根の先頭の辺から読み始めればよい。</p>
+<h3>辺が初めて使える周の番号</h3>
+<p>出発点 S を根とし、根の針が一周して駒が根に戻るまでを1周とする。周番号は0始まり。根以外の頂点 u に親 p から初めて入ったとき、u の針は先頭なので、p より前に並ぶ子だけを順に往復して p へ戻る。次からは p の直後から循環順に全ての子を往復する。子へ入れば必ず戻ることは部分木の高さに関する帰納で示せる。</p>
+<p>根直下の各辺の初出周 d は0。その他の辺 u–v（v は u の子）では、親辺 p–u の初出周を dₚ とすると d(u,v)=dₚ+[v が u のリストで p より後]。両方向の有向辺に同じ d を付ける。帰納により周 t には d≤t の辺を両向きに一度ずつ使い、順序は固定巡回列の該当部分列になる。</p>
+<p>最初の m 周の歩数は T(m)=Σ max(0,m−d)（全有向辺の和）。T(t)≤K&lt;T(t+1) を二分探索する。根の先頭から巡回順に d≤t の辺だけを数え、0始まりの K−T(t) 番目の辺の始点が答え。d&lt;N なので K≥T(N) では全列の周期2N−2を使えばよい。</p>
+<h3>根の移動は区間加算だけ</h3>
+<p>根を隣接頂点 s→v に移す。辺 s–v の d は0のまま。s 側で s のリストの v より後にある子の枝とその全子孫の d に +1、v 側で v のリストの s より後にある子の枝とその全子孫の d に −1 する。他の頂点では親子関係が変わらないため、変化はそのまま子孫へ伝わる。リストの連続する枝は巡回列の連続区間（循環を許す）なので、2回の区間加算で済む。巡回列に沿って根を動かし、各頂点で質問を初回だけ処理する。</p>
+<h3>平方分割</h3>
+<p>巡回列を幅 B のブロックに分ける。同じ頂点で接する辺の d の差は高々1なので、巡回列の隣接値の差も高々1。従ってブロックの値域は B−1 以下。根移動の途中も変化は ±1 に限られるため値域は B+1 以下である。</p>
+<p>ブロック全体の加算は遅延値で持ち、端の部分加算だけ度数表を O(B) で再構築する。最小値を基準とした度数の累積個数と累積和があれば、T(m) へのブロック寄与と d≤t の個数は O(1) で求まる。答えの辺はブロックごとの個数で飛ばして該当箇所を直接走査する。計算量は O(N(B+N/B)+Q(B+(N/B)log N)+N log N)、空間 O(N+Q)。B=Θ(√N) が目安。T は64ビットを使う。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+constexpr int B=200, M=60005;
+int m,d[M],src[M];
+struct Block{
+ int l,r,z,mn,mx,sum;
+ int cnt[B+5],pre[B+5];
+ void build(){
+   mn=mx=d[l];
+   for(int j=l+1;j&lt;r;j++) mn=min(mn,d[j]),mx=max(mx,d[j]);
+   int h=mx-mn+1;
+   assert(h&lt;=B+3);
+   fill(cnt,cnt+h+1,0);
+   for(int j=l;j&lt;r;j++) cnt[d[j]-mn+1]++;
+   pre[0]=0;
+   for(int j=1;j&lt;=h;j++){
+     pre[j]=pre[j-1]+cnt[j]*(j-1+mn);
+     cnt[j]+=cnt[j-1];
+   }
+   sum=pre[h];
+ }
+ int cost(int t)const{
+   int x=t-z;
+   if(x&lt;=mn)return 0;
+   if(x&gt;mx)return x*(r-l)-sum;
+   return x*cnt[x-mn]-pre[x-mn];
+ }
+ int num(int t)const{
+   int x=t-z;
+   return x&lt;mn?0:x&gt;=mx?r-l:cnt[x-mn+1];
+ }
+} a[M/B+2];
+int nb;
+void change(int l,int r,int w){
+ while(l&lt;r){
+   Block &amp;b=a[l/B];
+   int e=min(r,b.r);
+   if(l==b.l &amp;&amp; e==b.r) b.z+=w;
+   else{
+     for(int j=l;j&lt;e;j++)d[j]+=w;
+     b.build();
+   }
+   l=e;
+ }
+}
+long long cost(int t){
+ long long s=0;
+ for(int i=0;i&lt;nb;i++)s+=a[i].cost(t);
+ return s;
+}
+int solve(int start,long long k,int n){
+ long long c=cost(n);
+ if(c&lt;=k)return src[(start+k-c)%m];
+ int lo=0,hi=n;
+ long long cl=0;
+ while(hi-lo&gt;1){
+   int t=(lo+hi)/2;
+   long long v=cost(t);
+   if(v&lt;=k)lo=t,cl=v;
+   else hi=t;
+ }
+ k-=cl;
+ for(int l=start;;){
+   Block &amp;b=a[l/B];
+   int cnt=b.num(lo);
+   if(l==b.l &amp;&amp; k&gt;=cnt) k-=cnt;
+   else for(int j=l;j&lt;b.r;j++) if(d[j]+b.z&lt;=lo &amp;&amp; k--==0)return src[j];
+   l=b.r==m?0:b.r;
+ }
+}
+int main(){
+ ios::sync_with_stdio(false);cin.tie(nullptr);
+ int n,q;if(!(cin&gt;&gt;n&gt;&gt;q))return 0;
+ m=2*n-2;
+ vector&lt;int&gt; off(n+1),u(m),v(m),rev(m),edge(m),pos(m),par(n,-1);
+ map&lt;pair&lt;int,int&gt;,int&gt; id;
+ int ptr=0;
+ for(int i=0;i&lt;n;i++){
+   int deg;cin&gt;&gt;deg;
+   for(int j=0;j&lt;deg;j++){
+     u[ptr]=i;cin&gt;&gt;v[ptr];--v[ptr];
+     id[{i,v[ptr]}]=ptr;
+     ptr++;
+   }
+   off[i+1]=ptr;
+ }
+ for(int j=0;j&lt;m;j++)rev[j]=id.at({v[j],u[j]});
+ vector&lt;vector&lt;pair&lt;int,int&gt;&gt;&gt; qs(n);
+ vector&lt;int&gt;ans(q);
+ for(int i=0;i&lt;q;i++){
+   int s,k;cin&gt;&gt;s&gt;&gt;k;
+   qs[s-1].push_back({k,i});
+ }
+ for(int i=0,e=0;i&lt;m;i++){
+   int f=rev[e],s=u[e],t=v[e];
+   edge[i]=e;pos[e]=i;src[i]=s+1;
+   if(e!=par[s]){
+     par[t]=f;
+     d[i]=s==0?0:d[pos[rev[par[s]]]]+(e&gt;par[s]);
+   }else d[i]=d[pos[f]];
+   e=f+1==off[t+1]?off[t]:f+1;
+ }
+ nb=(m+B-1)/B;
+ for(int i=0;i&lt;nb;i++){
+   a[i].l=i*B;a[i].r=min(m,(i+1)*B);a[i].build();
+ }
+ auto suffix=[&amp;](int e,int w){
+    int end=off[u[e]+1];
+    if(e+1==end)return;
+    int l=pos[e+1],r=pos[rev[end-1]]+1;
+    if(l&lt;r)change(l,r,w);
+    else change(l,m,w),change(0,r,w);
+ };
+ for(int e:edge){
+   int s=u[e];
+   for(auto [k,i]:qs[s])ans[i]=solve(pos[off[s]],k,n);
+   qs[s].clear();
+   suffix(e,1);suffix(rev[e],-1);
+ }
+ for(int x:ans)cout&lt;&lt;x&lt;&lt;&#x27;\n&#x27;;
+}
+</code></pre></details>
+<p class="small"><strong>検証：</strong> 独立2試行の直接比較393,374件・212,000件、最大制約3形状ずつ（最大0.485秒）。親側でも100木・6,000質問を両実装と逐語シミュレーションで照合。既存の根ごと O(N) 再構築を用いた比較実装は N=Q=30,000 の毛虫型で O3 native 5.295秒、本解は0.638秒（同一出力）。制約は変更していない。</p>
+<p class="small"><strong>既出調査：</strong> 操作そのものは既知の rotor-router walk（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7446282/">Range and Speed of Rotor Walks on Trees</a>、<a href="https://epubs.siam.org/doi/abs/10.1137/100814299">Rotor Walks on General Trees</a>）。本問では全針をリセットする複数の任意出発点・歩数の照会が目的で、根の移動で区間加算に帰着する点を問う。日英で同一の出題は確認できなかったが、新規性を保証するものではない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
