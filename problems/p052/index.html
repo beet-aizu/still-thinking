@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>近い点、遠い点 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p052" data-seconds="99" data-core-seconds="27.534" data-core-trials="1"><div class="meta"><a class="number permalink" href="#p052">#052</a><span>2026-12-16</span><span class="time">約 1m 39s · Astra persistent（1試行）</span></div><h2 class="problem-title">近い点、遠い点</h2>
+<p>数直線上に、座標が相異なる N 個の点があります。座標はすべて整数で、最も左の点は 0 です。</p><p>各点について、他の点のうち最も近い点までの距離と、最も遠い点までの距離を調べました。この二つの距離を一組とし、N 組を順不同で記録しました。</p><p>記録と一致する座標の集合は何通りありますか。答えを 998244353 で割った余りを求めてください。同じ記録が複数あっても、座標の集合が同じなら一通りと数えます。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 4000</li><li>1 ≤ A<sub>i</sub> ≤ B<sub>i</sub> ≤ 10⁹</li><li>入力はすべて整数。</li><li>実行時間2秒、メモリ256 MiB。</li></ul><h3>入力</h3><pre>N
+A_1 B_1
+...
+A_N B_N</pre><p>A<sub>i</sub> はある点から最も近い点までの距離、B<sub>i</sub> はその点から最も遠い点までの距離を表します。どの座標で記録したかは与えられません。</p><h3>出力</h3><p>条件を満たす座標の集合の個数を 998244353 で割った余り。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+1 2
+1 3
+2 3</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><p>座標の集合は {0,1,3} と {0,2,3} です。最初の集合では座標0,1,3の記録がそれぞれ (1,3),(1,2),(2,3) になります。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+2 2
+1 3
+1 3</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div><p>両端は距離3だけ離れています。残りの点は座標1または2に置くしかなく、どちらも最近距離は1です。記録 (2,2) を満たせません。例1とAだけ・Bだけをそれぞれ並べた多重集合は同じですが、組として異なります。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>7
+1 4
+1 5
+1 6
+1 7
+1 7
+1 8
+1 8</pre></div><div class="sample"><h4>出力</h4><pre>4</pre></div></div><p>集合は {0,1,2,3,4,7,8}、{0,1,2,4,5,7,8}、{0,1,3,4,6,7,8}、{0,1,4,5,6,7,8} の四つです。一つの配置とその左右反転だけに限りません。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
+7 7
+7 7</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><p>二点は距離7離れ、左端は0なので {0,7} だけです。同じ記録の交換は別の座標集合になりません。</p>
+<p class="small timing-retest">1回の新規独立試行：核心約27.534秒、証明約51.145秒、実装・全例一致72.369秒、検証完了98.963秒。開始時の過去情報認識なしと申告。計測後に例の説明と例4を追加。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>最遠距離が分かると各点の座標は左右対称な二択に絞れます。両端から内側に向かって置くと、最近距離をまだ満たしていない可能性があるのは左右の最新点だけ。しかも一方は常に最新の深さなので、二つの端点を記憶するつもりの DP が一添字と二ビットに縮みます。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>最遠距離は折り返した座標</h3><p>D=max B<sub>i</sub> は座標の最大値です。両端 0,D に置く点は必ず二つあり、D−B を深さ x とすると、その点の可能な座標は x または D−x。従って 2x&gt;D、同じ深さが3点以上、中央に2点以上、深さ0がちょうど2点でない記録は不可能です。</p>
+<h3>最近距離は隣だけで決まる</h3><p>深さが小さい順に、両端から中央に向けて配置していきます。片側で最後に置いた点を前線と呼びます。新しい点を同じ側に置くと、古い前線の内側の隣が確定するので、その点の最近距離を確かめられます。</p><p>記録の A が外側の隣との距離で達成済みなら、内側の隣との距離 g は A 以上でよいです。そうでなければ g=A が必要です。外側の隣がない最初の端点では未達成とします。新しい点に関しても g がその点の A 未満なら不可能、等しければ達成済み、より大きければ未達成とするだけです。</p>
+<h3>前線を片方だけ添字で持つ</h3><p>同じ深さの記録を一層とし、深さ順、次に A 順に並べます。一つなら左右どちらかに、二つなら両側に一つずつ置く。二つの A が異なるときだけ割当が2通りです。中央点は同じ座標になるため一方に固定して一度だけ数えます。</p><p>最新層の先頭の記録が置かれた側を「主」、もう一方を「副」と呼びます。主の添字 p は層で決まっています。dp[q][m] を副の添字 q、最短距離達成済みかどうかを左右それぞれ表す2ビット m の配置数とします。主を延ばせば副はそのまま、副を延ばせば主・副の呼称を交換。二点の A が等しいときは呼称の入れ替えで二重に数えないよう固定します。実際の各座標集合から割当は一意に復元でき、同じ状態に合流した経路もそれぞれ別の部分配置なので個数を加えることができます。</p><p>最後は両前線の間隔 g=D−x[p]−x[q] を用いて双方の最近距離を検査します。最初に両端の A が異なるなら左右割当2通り、同じなら1通りです。各層の状態は高々4N、遷移は定数個。全体で O(N²) 時間、配列を二層にすれば O(N) 空間です。</p>
+<h3>C++17</h3><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+constexpr int MOD=998244353;
+void add(int&amp; a,int b){a+=b;if(a&gt;=MOD)a-=MOD;}
+int solve(vector&lt;pair&lt;int,int&gt;&gt; r){
+    int n=r.size(),D=0;
+    for(auto [a,b]:r) D=max(D,b);
+    for(auto&amp; [a,b]:r){int x=D-b;b=a;a=x;}
+    sort(r.begin(),r.end());
+    vector&lt;int&gt; x(n),a(n);
+    for(int i=0;i&lt;n;i++){
+        tie(x[i],a[i])=r[i];
+        if(2*x[i]&gt;D || (i&gt;=2 &amp;&amp; x[i]==x[i-2]) ||
+           (i &amp;&amp; 2*x[i]==D &amp;&amp; x[i-1]==x[i])) return 0;
+    }
+    if(x[1]!=0) return 0;
+    vector&lt;array&lt;int,4&gt;&gt; dp(n),nd(n);
+    dp[1][0]=1+(a[0]!=a[1]);
+    auto ok=[&amp;](int i,int bit,int g){
+        return (g==a[i]) || (bit &amp;&amp; g&gt;a[i]);
+    };
+    auto nextbit=[&amp;](int i,int bit,int j){
+        int g=x[j]-x[i];
+        if(!ok(i,bit,g) || g&lt;a[j]) return -1;
+        return int(g==a[j]);
+    };
+    int p=0;
+    for(int j=2;j&lt;n;){
+        bool two=(j+1&lt;n &amp;&amp; x[j]==x[j+1]);
+        int nxt=j+1+two;
+        fill(nd.begin(),nd.begin()+nxt,array&lt;int,4&gt;{});
+        for(int q=0;q&lt;j;q++) for(int m=0;m&lt;4;m++){
+            int w=dp[q][m];
+            if(!w)continue;
+            int s=m&amp;1,t=m&gt;&gt;1;
+            int u=nextbit(p,s,j),v=nextbit(q,t,j);
+            if(!two){
+                if(u&gt;=0) add(nd[q][u+2*t],w);
+                if(v&gt;=0 &amp;&amp; 2*x[j]!=D) add(nd[p][v+2*s],w);
+            }else{
+                int v2=nextbit(q,t,j+1),u2=nextbit(p,s,j+1);
+                if(u&gt;=0 &amp;&amp; v2&gt;=0) add(nd[j+1][u+2*v2],w);
+                if(a[j]!=a[j+1] &amp;&amp; v&gt;=0 &amp;&amp; u2&gt;=0) add(nd[j+1][v+2*u2],w);
+            }
+        }
+        dp.swap(nd);
+        p=j;j=nxt;
+    }
+    int ans=0;
+    for(int q=0;q&lt;n;q++)for(int m=0;m&lt;4;m++){
+        int g=D-x[p]-x[q];
+        if(ok(p,m&amp;1,g) &amp;&amp; ok(q,m&gt;&gt;1,g)) add(ans,dp[q][m]);
+    }
+    return ans;
+}
+#ifndef TEST_BATCH
+int main(){
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    int n;cin&gt;&gt;n;
+    vector&lt;pair&lt;int,int&gt;&gt; r(n);
+    for(auto&amp; [a,b]:r)cin&gt;&gt;a&gt;&gt;b;
+    cout&lt;&lt;solve(r)&lt;&lt;&#x27;\n&#x27;;
+}
+#endif
+</code></pre>
+<p class="small"><strong>検証：</strong> 独立ソルバーは小さい座標集合からの有効7,027件と不成立25,110件（合計32,137件）を直接照合。N=4000の密配置・独立選択多数・片側中心の3形状、最大0.050秒。親は D≤12 の座標全列挙から抜粋した700件（不正な最近距離の変形を含む）を再検算。全掲載例も一致。</p>
+<p class="small"><strong>既出調査：</strong> <a href="https://archive.dimacs.rutgers.edu/TechnicalReports/abstracts/2002/2002-37.html">Turnpike problem</a> は対距離の多重集合から配置を復元する。本問の情報は各点の最近・最遠距離のペアのみで、端からの未知の左右割当と最近距離の等号判定が中心。自作 #023 の固定木上の遠距離観測や #033 の固定二列マージとも異なる。日英検索で同一問題を確認できなかったが、新規性を保証しない。</p>
+</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
