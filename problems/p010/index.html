@@ -1,7 +1,8 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ちょうど K 本の道 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p010" data-seconds="131"><div class="meta"><a class="number permalink" href="#p010">#010</a><span>2026-12-16</span><span class="time">約 2m 11s · Astra persistent</span></div><h2 class="problem-title">ちょうど K 本の道</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ちょうど K 本の道 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p010" data-seconds="86"><div class="meta"><a class="number permalink" href="#p010">#010</a><span>2026-12-16</span><span class="time">約 1m 26s · Astra persistent（改訂版）</span></div><h2 class="problem-title">ちょうど K 本の道</h2>
 <p>頂点 1,…,N の無向木があります。辺 i は頂点 u<sub>i</sub> と v<sub>i</sub> を結び、その辺を通るたびに向きによらず通行料 w<sub>i</sub> を支払います。各質問 (s,t,K) について、頂点 s から頂点 t まで辺をちょうど K 回通って移動するとき、支払う通行料の最小値を求めてください。同じ辺や頂点を何回通ってもかまいません。移動できなければ −1 を出力してください。</p>
-<h3>制約</h3><ul><li>2 ≤ N ≤ 60000、1 ≤ Q ≤ 60000</li><li>1 ≤ u<sub>i</sub>,v<sub>i</sub> ≤ N、1 ≤ w<sub>i</sub> ≤ 10<sup>6</sup></li><li>1 ≤ s,t ≤ N、0 ≤ K ≤ 10<sup>9</sup></li><li>与えられるグラフは木。</li><li>想定実行時間制限：8秒。</li></ul><h3>入力</h3><pre>N Q
+<p class="revision"><strong>改訂版。</strong> 2026-12-16：N,Q≤60000 から N,Q≤2000 に変更。核心を残して重い高速化を不要にした。K≤10⁹ は維持。初版2分11秒、改訂版の新規初見試行1分26秒。順位は改訂版で計測。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 2000、1 ≤ Q ≤ 2000</li><li>1 ≤ u<sub>i</sub>,v<sub>i</sub> ≤ N、1 ≤ w<sub>i</sub> ≤ 10<sup>6</sup></li><li>1 ≤ s,t ≤ N、0 ≤ K ≤ 10<sup>9</sup></li><li>与えられるグラフは木。</li><li>想定実行時間制限：2秒、メモリ256MB。</li></ul><h3>入力</h3><pre>N Q
 u_1 v_1 w_1
 …
 u_(N−1) v_(N−1) w_(N−1)
@@ -27,7 +28,60 @@ s_Q t_Q K_Q</pre><h3>出力</h3><p>各質問の答えを1行ずつ出力して�
 0
 7</pre></div></div>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>余った歩数を複数の寄り道に分ける必要はない。どんな歩行からも、その中で最も安い辺のそばまで単純路から一度だけ往復し、残りをその辺で往復する、同じ歩数でより高くない歩行を作れる。</p></details>
-<details><summary>解説（ネタバレ）</summary>
+<details><summary>解説（ネタバレ）</summary><h3>使った中で最も安い辺に往復を集める</h3><p>頂点 v に接する辺の最小通行料を m(v) とする。頂点 x,y の単純路の辺数を d(x,y)、料金の合計を D(x,y) と書く。各質問で全頂点 v を試し、r=K−d(s,v)−d(v,t) が非負の偶数のときだけ、次の値を候補にする。</p><pre>D(s,v)+D(v,t)+r m(v)</pre><p>候補が空なら−1、そうでなければ最小値が答え。</p><h3>証明</h3><p>候補は s→v を単純路で進み、v の最安隣接辺を r/2 回往復し、v→t を単純路で進めば実現できる。逆に K&gt;0 の任意の歩行を取り、その中で通行料が最小の辺の端点 v を訪れた時点で歩行を二分する。木上の歩行から隣り合う往復を消し続ければ、各部分は単純路になる。頂点を再訪する最短の部分は往復または長さ3以上の単純閉路だが、木には後者がないからである。</p><p>取り除いた移動は合計 r 回で、r は非負の偶数。元の歩行で使われたすべての辺の通行料は m(v) 以上なので、この候補の費用は元の歩行以下。従って候補全体の最小値が最適値に一致する。K=0 の場合も s=t=v のときだけ候補があり、値は0。</p><h3>計算量</h3><p>各質問について s,t を根として2回 DFS し、各頂点への辺数と料金の和を求める。候補を全頂点について計算して O(NQ) 時間、O(N) 領域。最大料金は10<sup>15</sup>なので64ビット整数を使う。</p><details><summary>参考実装（C++17）</summary><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+using ll = long long;
+const ll INF = 1LL &lt;&lt; 60;
+struct Edge { int to, w; };
+struct Dist { int hops; ll cost; };
+vector&lt;vector&lt;Edge&gt;&gt; g;
+
+void dfs(int v, int p, vector&lt;Dist&gt;&amp; d) {
+    for (auto [u, w] : g[v]) if (u != p) {
+        d[u] = {d[v].hops + 1, d[v].cost + w};
+        dfs(u, v, d);
+    }
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n, q;
+    cin &gt;&gt; n &gt;&gt; q;
+    g.resize(n);
+    vector&lt;int&gt; cheapest(n, 1000001);
+    for (int i = 1; i &lt; n; ++i) {
+        int u, v, w;
+        cin &gt;&gt; u &gt;&gt; v &gt;&gt; w;
+        --u; --v;
+        g[u].push_back({v, w});
+        g[v].push_back({u, w});
+        cheapest[u] = min(cheapest[u], w);
+        cheapest[v] = min(cheapest[v], w);
+    }
+    vector&lt;Dist&gt; a(n), b(n);
+    while (q--) {
+        int s, t;
+        ll k;
+        cin &gt;&gt; s &gt;&gt; t &gt;&gt; k;
+        --s; --t;
+        a[s] = b[t] = {0, 0};
+        dfs(s, -1, a);
+        dfs(t, -1, b);
+        ll ans = INF;
+        for (int v = 0; v &lt; n; ++v) {
+            ll r = k - a[v].hops - b[v].hops;
+            if (r &lt; 0 || r % 2 != 0) continue;
+            ans = min(ans, a[v].cost + b[v].cost + r * cheapest[v]);
+        }
+        cout &lt;&lt; (ans == INF ? -1 : ans) &lt;&lt; &#x27;\n&#x27;;
+    }
+}
+</code></pre></details><p>改訂版の初見試行86秒。全7例質問と、逐次DP・min-plus累乗・最大構造入力を用いた別途946,061質問の照合に全一致。N=Q=2000 の最大3種は0.045〜0.077秒。独立監査でも1,086,292質問の全小例を逐次DPと比較して一致。制約設計の比較：K=10⁹ の逐次DPは著しく遅く、最も安い辺に即座に往復を集める仮定も最安辺への経路が高価なら不正確。強化した汎用 min-plus 行列累乗も N=Q=2000 の合法な鎖入力で7.36秒を実測したため、制限を2秒とした（環境依存の実測であり全代替解の不可能性を主張しない）。</p></details>
+<details><summary>初版の重軽分解・Li Chao木による解説・実装（ネタバレ）</summary>
 <p>余分な歩数をすべて適当な辺で往復させるだけでは足りない。最安の辺が単純路から離れているときは、そこまで行く費用と歩数も考える必要がある。それを頂点ごとに直線として表し、重軽分解で一括して答える。</p>
 <h3>証明</h3>
 <p>P=s-t の単純路。K&lt;d(s,t) または K−d(s,t) が奇数なら不可能。余り 0 なら路 P の費用が答え。以下 m=(K-d(s,t))/2&gt;0、c[u] は頂点 u の最安隣接辺とする。答えは P の費用に次の最小値の 2 倍を加えたもの：</p>

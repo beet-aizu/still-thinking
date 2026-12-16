@@ -32,6 +32,7 @@ def main():
     ap = ArgumentParser(description=__doc__)
     ap.add_argument('root', type=Path, nargs='?', default=Path(__file__).resolve().parents[1])
     ap.add_argument('--compiler', default='g++')
+    ap.add_argument('--stress', action='store_true', help='also compare the published constraint-audit cases')
     ap.add_argument('--problem', action='append', help='limit to pNNN (repeatable)')
     args = ap.parse_args()
     pages = sorted((args.root/'problems').glob('p*/index.html'))
@@ -47,6 +48,9 @@ def main():
             assert cases, f'{page}: no samples'
             count_samples = len(cases)
             cases += REGRESSIONS.get(page.parent.name, [])
+            if args.stress:
+                for f in sorted((args.root/'tests'/'constraint-audit'/page.parent.name).glob('*.in')):
+                    cases.append((f.read_text(),f.with_suffix('.ans').read_text()))
             sources = [unescape(c) for c in CODE.findall(s) if '#include' in unescape(c)]
             assert sources, f'{page}: C++17 reference missing'
             for number, code in enumerate(sources, 1):
