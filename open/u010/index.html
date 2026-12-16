@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ペアの中点を並べる | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><p class="muted">「未完答」は、Astra がこの試行で掲載の入力上限に対応する完全解を得られなかったという意味です。上限は探索時の設定です。人類にとって未解決であること、難易度、上限を満たす解法の存在は保証しません。</p><article class="problem" id="u010"><div class="meta"><a class="number permalink" href="#u010">#u010</a><span>2026-12-17</span><span class="time">実用解候補あり・最悪時の評価未確定</span></div><h2 class="problem-title">ペアの中点を並べる</h2>
+<p>平面上に、座標の異なる 2N 個の点があります。この点を N 組のペアに分け、それぞれのペアを結ぶ線分の中点に印を付けます。</p><p>すべての印が一本の直線上に並ぶようなペアの分け方はありますか。いくつかの印が同じ位置に重なってもかまいません。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 30000</li><li>−10⁶ ≤ xᵢ,yᵢ ≤ 10⁶。</li><li>各点の座標は整数。相異なる二点が同じ座標を持つことはありません。</li><li>実行時間制限8秒、メモリ512 MiB。</li></ul><h3>入力</h3><pre>N
+x_1 y_1
+x_2 y_2
+...
+x_{2N} y_{2N}</pre><h3>出力</h3><p>条件を満たすペアの分け方があれば <code>Yes</code>、なければ <code>No</code>。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
+-1 -2
+1 2
+1 -2
+-1 2</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div><p>点1,2と点3,4をそれぞれペアにすると、二つの中点はどちらも原点です。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+-3 0
+3 1
+-2 4
+2 -1
+-1 -2
+1 2</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div><p>(1,2)、(3,4)、(5,6) の中点は (0,1/2)、(0,3/2)、(0,0) であり、すべて直線 x=0 上にあります。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+1 0
+2 0
+4 0
+8 0
+16 0
+0 1</pre></div><div class="sample"><h4>出力</h4><pre>No</pre></div></div><p>点6を含むペアの中点は y=1/2 にあり、残る二つの中点は y=0 にあります。1,2,4,8,16 から異なる二数を選んだ和はすべて異なるので、y=0 の二つの中点は異なります。この二つを通る直線は y=0 なので、3個すべてを通れません。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+5 1
+-5 -1
+2 2
+0 -4
+6 -1
+-2 -3
+-1 6
+-5 0</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div><p>(1,2)、(3,4)、(5,6)、(7,8) の中点は (0,0)、(1,−1)、(2,−2)、(−3,3) で、すべて直線 x+y=0 上にあります。</p>
+<details><summary>解法候補・詰まった点（ネタバレ）</summary>
+<p><strong>射影の対称性。</strong> m=2N、位置ベクトルの総和 S とし、整数座標 Pᵢ=mpᵢ−S を考えます。中点の平均は元の点集合の重心なので、求める直線は重心を通ります。法線 w に対して w·Pᵢ の多重集合が符号反転で変わらないことが必要十分です。正負の同じ絶対値をペアにし、零点は個数が偶数なので互いにペアにできます。</p>
+<p>重心を中心とする点対称の点をペアごとすべて消去してよいです。空になれば Yes。残った非零点を一つ固定し、相手との和に垂直な方向を調べれば O(N) 個の候補に絞れます。しかし全候補で射影をソートすると二次以上の時間がかかります。</p>
+<p><strong>奇数次モーメント。</strong> 射影が対称なら任意の奇数 d で H_d(u,v)=Σᵢ(uPᵢₓ+vPᵢᵧ)<sup>d</sup>=0 です。x 軸への射影が非対称なら H_d(1,0)≠0 となる奇数 d が必ずあります。正解方向はこの斉次多項式の高々 d 個の根です。原始整数法線の座標の絶対値は4M以下（M=10⁶）なので、32M² より大きい素数で異なる候補方向は混同されません。H_d(1,0) が零でない剰余の素数を選び、絞った候補を整数射影のソートで厳密に再検査します。乱択は計算時間だけに影響します。</p>
+<p><strong>次数の上界。</strong> a=2Sₓ/m とします。x 座標の反転差が非零なら、最小の非零モーメント次数 d は補間から2m−1以下です。a=A/B が非整数で既約なら、(t+(A−t))<sup>31</sup> の展開のうち t の次数16以上の項を集めた多項式により、Bxᵢ と A−Bxᵢ の剰余類を B<sup>16</sup> で分離できます。31次まで全て同じなら B<sup>16</sup> が m を割ることになり、m≤60000 に矛盾します。</p>
+<p>a が整数なら F(z)=Σ(z<sup>xᵢ</sup>−z<sup>a−xᵢ</sup>) を非零の整数係数ローラン多項式とします。低次モーメントの消滅とTaylor剰余評価から |F(e<sup>it</sup>)|≤2m min(1,(2eM|t|/d)<sup>d</sup>)。一方、整数係数多項式の円周上の対数絶対値の平均は非負です（因数 z−r の平均は log max(1,|r|)）。積分して 0≤log(2m)−d²/(2πeM)。従って今回の制約では d≤15001。幾何問題から解析学の評価が現れます。</p>
+<p><strong>未確定点：</strong> D=min(2m−1,15001) として期待 O(mD log m) 時間・O(m+D) 空間の厳密判定が得られました。実測は高速ですが、有限次数上限15001は8秒制限に対して粗すぎます。より強い次数評価や一括射影照合の高速化を得られていないので、完答一覧には入れていません。</p>
+<p><strong>検証：</strong> 直接全列挙と乱択33,826件、最大60,000点の5形状は0.0024〜0.0817秒。非対称格子では候補36,615方向、次数3、低次が消える Prouhet 型データでは候補59,997方向・次数15まで確認。親側の独立な完全ペアリング列挙304件（4例を含む）も一致。実測は最悪時保証ではありません。</p>
+<p class="small">既出調査：<a href="https://discuss.codechef.com/t/conhulk-editorial/96622">CodeChef CONHULK</a> は全点対の中点集合の凸包、<a href="https://atcoder.jp/contests/agc039/tasks/agc039_e">AGC039 E</a> は円周上の点のペアリングに対する連結性の条件であり、本問と異なります。同一設定は日英検索で確認できませんでしたが、新規性の保証ではありません。</p>
+</details><p class="small">独立 Astra persistent は厳密判定を得ましたが、最悪時の速度評価を保留。環境切断を含むため探索時間をランキングには入れません。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
