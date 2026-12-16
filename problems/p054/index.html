@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>最初と最後の町 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p054" data-seconds="198" data-core-seconds="83.617" data-core-trials="2"><div class="meta"><a class="number permalink" href="#p054">#054</a><span>2026-12-17</span><span class="time">約 3m 18s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">最初と最後の町</h2>
+<p>N 個の町に、赤い道からなる木と青い道からなる木があります。どちらの木も頂点集合は {1,2,…,N} です。同じ二つの町を、両方の色の道が結ぶこともあります。</p>
+<p>すべての町を一つずつ、好きな順に訪れます。どの時点でも、次の両方を満たさなければなりません。</p><ul><li>訪れた町どうしは、訪れた町だけを通って赤い道で行き来できる。</li><li>まだ訪れていない町どうしは、まだ訪れていない町だけを通って青い道で行き来できる。</li></ul><p>町が一つもない場合にも、その側の条件は満たされているとします。訪れる順番は、道に沿う必要はありません。</p>
+<p>最初に訪れる町と最後に訪れる町の組として、何通りがあり得ますか。最初と最後を入れ替えた組は区別します。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 200000</li><li>1 ≤ Aᵢ,Bᵢ,Cᵢ,Dᵢ ≤ N</li><li>入力はすべて整数。</li><li>赤い道、青い道はそれぞれ木をなす。</li><li>実行時間2秒、メモリ256 MiB。</li></ul>
+<h3>入力</h3><pre>N
+A_1 B_1
+...
+A_(N-1) B_(N-1)
+C_1 D_1
+...
+C_(N-1) D_(N-1)</pre><p>赤い道が町 Aᵢ と町 Bᵢ を、青い道が町 Cᵢ と町 Dᵢ を結んでいます。道はすべて双方向です。</p><h3>出力</h3><p>可能な組の個数。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
+1 2
+1 2</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><p>(1,2) と (2,1) の両方が可能です。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+1 2
+1 3
+2 4
+1 3
+2 3
+2 4</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><p>1,3,2,4 または 4,2,1,3 の順に訪れることができます。最初に訪れる町は青い木の端の1か4に限られ、その後の順はどちらの場合も一通りです。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
+1 2
+1 3
+1 4
+1 5
+2 1
+2 3
+2 4
+2 5</pre></div><div class="sample"><h4>出力</h4><pre>13</pre></div></div><p>赤い道の中心の町1を最初の二つに、青い道の中心の町2を最後の二つに入れることが必要十分です。最初には2以外の四つ、最後には1以外の四つを選べます。同じ町を両方に選ぶ三通りを除くと 4×4−3=13 通り。例えば 1,3,4,5,2 と 1,5,3,4,2 は同じ組として数えます。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
+1 2
+1 3
+2 4
+3 5
+1 6
+4 3
+3 6
+5 2
+2 6
+1 6</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div><p>最初の候補は青い木の端の1,4,5です。1からだと次に赤い道でつながる2,3,6のどれを選んでも未訪問の青い木を分断します。4からだと次は2に限られますが町5が孤立します。5から始めて次に3を訪れると町4が孤立します。</p>
+<p class="small timing-retest"><strong>同一版の新規独立2試行。</strong> 初回：核心160.802秒、証明195.060秒、実装と全例一致229.455秒、検証完了261.056秒。第2試行：核心83.617秒、証明121.367秒、実装と全例一致174.134秒、検証完了197.608秒。いずれも過去情報認識なしと申告。初回の O(N log N) 解とは異なる第2試行の線形解を掲載。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>両方の木で内部にある町を取り除くと、始点側の赤い枝と終点側の青い枝が残る全頂点を覆う必要があります。この枝の選択に二通りあるなら、両木で同じ二分割を作る次数2の頂点に限られ、その一か所で残りの選択が決まるため、全始終点を調べる代わりに高々2回だけ閉路を検査すれば足ります。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>始終点を固定したとき</h3><p>始点 s から赤木の辺を外向きに、終点 t に向けて青木の辺を内向きにします。訪問順に要求されるのは、赤木では親が子より先、青木では子が親より先となることです。つまり二つの有向木の合併に閉路がないことが必要十分。始点は青木の葉、終点は赤木の葉でなければなりません。</p>
+<h3>両木の内部点で枝を絞る</h3><p>両木で次数が2以上の頂点 v を除き、s を含む赤木の成分を R、t を含む青木の成分を B とします。v 以外の点 w が R にも B にも含まれないなら、赤い辺で v→w、青い辺で w→v の道があるため閉路ができます。したがって R∪B は v 以外のすべての町を覆う必要があります。</p><p>R は B の枝以外の青隣接点をすべて含む必要があり、逆に B は R の枝以外の赤隣接点をすべて含みます。さらに |R|+|B|≥N−1。任意の赤隣接点 a を選ぶと、R が a の枝なら別の赤隣接点から B が決まります。そうでなければ B は a を含む枝になり、B 側でない青隣接点から R が決まります。この二通りだけを、上記の必要条件で検査します。</p><p>二組残るなら両方の R は異なり、両方の B も異なります。サイズの不等式を二組分足すと 2(N−1) 以上。一方で各色の異なる成分の総和は N−1 以下です。全て等号になり、両木で次数2です。真の解があるなら R,B は補集合で、その二分割は両木で同じです。</p>
+<h3>一つの二分割ですべて決まる</h3><p>二組残る頂点 p があれば一つだけ選び、その枝の両候補を試します。真の解があるとすると Rₚ と Bₚ が互いに補集合。別の二候補頂点 v が Rₚ に含まれるなら、青木で v から t へ向かう道は p を通ります。Rₚ に入らなければ赤木で v から s への道が p を通ります。どちらの場合も v の枝候補の一方が一意に決まります。二候補頂点がなければ一場合です。</p><p>各場合で、すべての R に含まれる青葉の集合 X と、すべての B に含まれる赤葉の集合 Y を求めます。必要条件から得た始終点候補は X×Y のうち異なる点の組です。必要条件の偽陽性は次の閉路判定で排除します。</p>
+<h3>代表一組だけ閉路判定</h3><p>X は空でなければ赤木で連結です。各 R は赤木の連結部分であり、その共通部分も連結。除外する青内部点のうち赤内部点は既に自分自身の枝条件で除かれ、残る除外点は赤葉なので連結性を壊しません。Y も青木で連結です。</p><p>X 内の点は青葉です。終点 t でない限り青の入辺を持たず、赤の親は始点 s への道が X 内にあるので X 内です。t が X に入る場合も t は赤葉であり、青側は根のため出辺がなく、閉路を通れません。従って X を含む有向閉路はありません。Y については向きを逆にすれば同様です。</p><p>s を X 内で動かしても変わるのは X 内の赤辺だけで、t を Y 内で動かしても Y 内の青辺だけです。どの組でも閉路はそれらの外にしか存在できず、存在の有無は変わりません。よって異なる点の一組を選んで閉路がなければ |X|×|Y|−|X∩Y| を加算します。一つの p の二場合は始点の枝で区別されるので重複しません。</p>
+<h3>実装と計算量</h3><p>各木を仮に根付きにして DFS 入り時刻を取ります。枝は部分木の区間かその補集合。指定の点がどの枝に入るかは子の入り時刻を二分探索し、既に決まった枝への所属は定数時間で判定できます。共通部分は区間加算の差分配列で得ます。</p><p>枝検索は頂点ごとに高々3回で、その計算量は O(log(1+次数))。全頂点の次数の総和は O(N) なので合計も O(N) です。隣接点の検査、差分配列、最大2回のトポロジカルソートも線形で、時間・空間ともに O(N)。答えは64ビット整数で扱います。</p>
+<h3>C++17</h3><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using vi=vector&lt;int&gt;;
+struct Tree{
+ int n;
+ vector&lt;vi&gt; g,child;
+ vi tin,tout,pa,seq;
+ Tree(int n):n(n),g(n),child(n),tin(n),tout(n),pa(n,-1){}
+ void add(int x,int y){g[x].push_back(y);g[y].push_back(x);}
+ void init(){
+   vi st={0};
+   while(!st.empty()){
+     int v=st.back();st.pop_back();
+     tin[v]=seq.size();seq.push_back(v);
+     if(pa[v]&gt;=0)child[pa[v]].push_back(v);
+     for(int u:g[v])if(u!=pa[v])pa[u]=v,st.push_back(u);
+   }
+   for(int i=n-1;i&gt;=0;--i){
+     int v=seq[i];tout[v]=child[v].empty()?i+1:tout[child[v].back()];
+   }
+ }
+ bool sub(int v,int u)const{return tin[v]&lt;=tin[u]&amp;&amp;tin[u]&lt;tout[v];}
+ int branch(int v,int w)const{
+   if(!sub(v,w))return pa[v];
+   auto &amp;a=child[v];
+   return *prev(upper_bound(a.begin(),a.end(),w,[&amp;](int i,int j){return tin[i]&lt;tin[j];}));
+ }
+ bool has(int v,int u,int w)const{return u==pa[v]?!sub(v,w):sub(u,w);}
+ int size(int v,int u)const{return u==pa[v]?n-(tout[v]-tin[v]):tout[u]-tin[u];}
+ void banOutside(vi&amp;d,int v,int u)const{
+   if(u==pa[v]) ++d[tin[v]],--d[tout[v]];
+   else ++d[0],--d[tin[u]],++d[tout[u]];
+ }
+ vi roots(vi&amp;d,const Tree&amp;opp)const{
+   vi out;int k=0;
+   for(int v:seq){
+     k+=d[tin[v]];
+     if(!k&amp;&amp;opp.g[v].size()==1)out.push_back(v);
+   }
+   return out;
+ }
+ vi parent(int root)const{
+   vi par(n,-1),q={root};
+   for(int i=0;i&lt;n;++i){
+     int v=q[i];for(int u:g[v])if(u!=par[v])par[u]=v,q.push_back(u);
+   }
+   return par;
+ }
+};
+bool dag(const Tree&amp;r,const Tree&amp;b,int x,int y){
+ int n=r.n;
+ vi pr=r.parent(x),pb=b.parent(y),deg(n),q;
+ for(int v=0;v&lt;n;++v)deg[v]=(x!=v)+int(b.g[v].size())-(y!=v);
+ for(int v=0;v&lt;n;++v)if(!deg[v])q.push_back(v);
+ for(size_t i=0;i&lt;q.size();++i){
+   int v=q[i];
+   for(int u:r.g[v])if(u!=pr[v]&amp;&amp;!--deg[u])q.push_back(u);
+   if(pb[v]!=-1&amp;&amp;!--deg[pb[v]])q.push_back(pb[v]);
+ }
+ return int(q.size())==n;
+}
+long long solve(Tree&amp;r,Tree&amp;b){
+ int n=r.n;r.init();b.init();
+ using P=pair&lt;int,int&gt;;
+ vector&lt;vector&lt;P&gt;&gt; opt(n);
+ int p=-1;
+ for(int v=0;v&lt;n;++v){
+   auto &amp;a=r.g[v],&amp;c=b.g[v];if(min(a.size(),c.size())&lt;2)continue;
+   auto test=[&amp;](int u,int w){
+     if(r.size(v,u)+b.size(v,w)&lt;n-1)return;
+     for(int t:a)if(t!=u&amp;&amp;!b.has(v,w,t))return;
+     for(int t:c)if(t!=w&amp;&amp;!r.has(v,u,t))return;
+     if(opt[v].empty()||opt[v][0]!=P(u,w))opt[v].emplace_back(u,w);
+   };
+   // a[0] is either the red parent, or belongs to the blue parent branch.
+   test(a[0],b.branch(v,a[1]));
+   int w=b.branch(v,a[0]);
+   test(r.branch(v,c[c[0]==w]),w);
+   if(opt[v].empty())return 0;
+   if(opt[v].size()==2)p=v;
+ }
+ long long ans=0;
+ for(int h=0;h&lt;1+(p&gt;=0);++h){
+   vi dr(n+1),db(n+1);
+   bool ok=true;
+   for(int v=0;v&lt;n;++v)if(!opt[v].empty()){
+     int i=0;
+     if(v==p)i=h;
+     else if(opt[v].size()==2){
+       bool left=r.has(p,opt[p][h].first,v);
+       auto match=[&amp;](P z){return left?b.has(v,z.second,p):r.has(v,z.first,p);};
+       if(!match(opt[v][0]))i=1;
+       if(!match(opt[v][i])){ok=false;break;}
+     }
+     r.banOutside(dr,v,opt[v][i].first);
+     b.banOutside(db,v,opt[v][i].second);
+   }
+   if(!ok)continue;
+   vi X=r.roots(dr,b),Y=b.roots(db,r);
+   if(X.empty()||Y.empty())continue;
+   int x=X[0],y=Y[0];
+   if(x==y){
+     if(X.size()&gt;1)x=X[1];
+     else if(Y.size()&gt;1)y=Y[1];
+     else continue;
+   }
+   if(dag(r,b,x,y)){
+     long long count=1LL*X.size()*Y.size();
+     vi check(n);for(int u:X)check[u]=1;
+     for(int u:Y)count-=check[u];
+     ans+=count;
+   }
+ }
+ return ans;
+}
+#ifndef TESTING
+int main(){
+ ios::sync_with_stdio(false);cin.tie(nullptr);
+ int n;cin&gt;&gt;n;Tree r(n),b(n);
+ for(auto t:{&amp;r,&amp;b})for(int i=1,x,y;i&lt;n;++i){cin&gt;&gt;x&gt;&gt;y;t-&gt;add(x-1,y-1);}
+ cout&lt;&lt;solve(r,b)&lt;&lt;&#x27;\n&#x27;;
+}
+#endif
+</code></pre>
+<p class="small"><strong>検証：</strong> 初回21,491組・最大4形状、第2試行は N≤6 全ラベル付き木の順序対と N=7〜12 の追加12,000件、合計1,707,507件の直接部分集合比較、最大3形状。第2解の実測最長0.159秒、約68,296 KiB。親の独立部分集合検算250件と二実装の乱択300件も一致。全4例照合済み。</p>
+<p class="small"><strong>既出調査：</strong> <a href="https://atcoder.jp/contests/abc251/tasks/abc251_f">ABC251 F Two Spanning Trees</a> は単一グラフから条件付きの二全域木を構成する問題。こちらは既に二木が与えられ、その異なる根の組の全可否を数える。一般的な st-numbering は一つのグラフで前後近傍を選ぶ設定で、本問の二木の枝被覆条件とは異なる。日英で同一問題を確認できず、新規性の完全保証はしない。</p>
+</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
