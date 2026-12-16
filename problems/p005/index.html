@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小さい方から回す | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p005" data-seconds="173"><div class="meta"><a class="number permalink" href="#p005">#005</a><span>2026-12-16</span><span class="time">約 2m 53s · Astra persistent</span></div><h2 class="problem-title">小さい方から回す</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小さい方から回す | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p005" data-seconds="143"><div class="meta"><a class="number permalink" href="#p005">#005</a><span>2026-12-16</span><span class="time">約 2m 23s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">小さい方から回す</h2>
 <p>番号 1,…,N の位置がこの順に輪をなし、各位置に整数が1個ずつ置かれています。初めの並びと目標の並びはともに 1,…,N の順列です。</p>
 <p>1回の操作では、含まれる整数の集合がちょうど {1,…,k} である連続した k 個の位置 (2 ≤ k ≤ N、位置 N と 1 の境界をまたいでもよい) を選び、その k 個の整数を任意の個数だけ巡回シフトできます。その区間以外の整数は動きません。</p>
 <p>目標の並びにするための最小操作回数を求めてください。不可能なら −1 を出力してください。位置番号は固定で、輪全体の巡回シフトも1回の操作です。</p>
@@ -23,6 +23,7 @@ B_1 … B_N</pre><p>初めの順列 A、目標の順列 B は位置 1,…,N の�
 <h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
 1 2 3 4 5
 1 2 3 4 5</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
+<p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約173秒、2回目約143秒（核心発見約56秒、一般証明確定約73秒、実装・全例一致約95秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（143秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>全体より小さい操作のうち最大サイズのものに着目すると、全体回転を座標系の回転として除いたとき、小さい操作はすべて同じ弧の中で行われる。その弧を切らない位置を選べば、全体回転は最初と最後にだけ置けばよい。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>線形区間での全体回転は最初と最後だけでよい</h3>
