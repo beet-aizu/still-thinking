@@ -2239,6 +2239,117 @@ int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;string s,t;if(cin&
 <p class="small">検証：初見ソルバー約130秒で完全解・証明・検証完了。N≤10の全1,398,100組を文字通りの操作BFSと比較一致。作問側と親は独立に有限状態証明を再構築して全状態が一致し、実C++の1,398,100組比較も再実行。作問側はさらに抽象境界列1,118,480語を直接二境界削除で検証。N=100000の2種類、各31回実測中央値約2ms。</p>
 <p class="small">既出調査：<a href="https://codeforces.com/problemset/problem/1458/D">CF1458D</a> は0と1の個数が等しい区間の反転で辞書最小を求める。<a href="https://codeforces.com/contest/2293/problem/E">CF2293E</a> は無条件の区間反転の組数を数える。いずれも現在の両端一致という合法条件・最小距離とは異なる。日英検索で同一の問題は確認されなかった（新規性の保証ではない）。</p>
 </article>
+<article class="problem" id="p019" data-seconds="344"><div class="meta"><a class="number permalink" href="#p019">#019</a><span>2026-12-16</span><span class="time">約 5m 44s · Astra persistent</span></div><h2 class="problem-title">外側が違うとき</h2>
+<p>二つの長さ N の二進文字列 S,T があります。現在の S の連続する四文字を選び、その一文字目と四文字目が異なれば、中央の二文字を交換できます。S を T に変える最小操作回数を求め、不可能なら −1 を出力してください。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 2000</li><li>S,T は長さ N の二進文字列。</li></ul><h3>入力</h3><pre>N
+S
+T</pre><h3>出力</h3><p>最小操作回数。不可能なら −1。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>6
+000111
+001011</pre><pre>1</pre></div>
+<h3>入出力例 2</h3><div class="examples"><pre>6
+000111
+010101</pre><pre>-1</pre></div>
+<h3>入出力例 3</h3><div class="examples"><pre>8
+01010101
+00101011</pre><pre>3</pre></div>
+<details><summary>解説（ネタバレ）</summary>
+<p>左から順に目標の文字を確定する。文字を後ろから持ってくるための条件もまた、一つ先の文字を確定する再帰として扱える。最短性は文字列の状態グラフにおけるゲート性を示すことで証明できる。再帰の計算量には有限状態帰納法を用いる。</p>
+<h3>1. 再帰による構成</h3>
+<p>0-index とする。<code>force(i,v)</code> は位置 i より左を変えずに位置 i を v にする操作。すでに一致なら0手で終わり。異なるなら位置 i を変更できる最左の交換は (i,i+1) である。それには i&gt;0, i+2&lt;N が必要で、交換直前に s[i+1]=v、s[i+2]=1−s[i−1] が必要十分。従って</p>
+<pre>force(i+1,v)
+force(i+2,1−s[i−1])
+swap(s[i],s[i+1])</pre>
+<p>の順に実行する。後ろへの再帰は左側の確定した文字を変えない。いずれかの再帰で不可能と判定したら失敗。全体で i=0,1,…,N−1 順に force(i,T[i]) を呼び、交換回数を数える。</p>
+<h3>2. ゲート性と最短性</h3>
+<p>合法な文字列を頂点、非自明な交換を辺とする無向グラフを考える。連結グラフ内の部分集合 H が<strong>ゲート付き</strong>とは、任意の頂点 x に対して H の中に一つの入口 g があり、任意の y∈H について dist(x,y)=dist(x,g)+dist(g,y) が成立することをいう。特に H は連結で強い凸性を持つ。ゲートは一意。ゲート付き集合の中にさらにゲート付き集合があれば、前者へのゲート、後者へのゲートの合成で到達できる。</p>
+<p>任意の固定接頭辞によって誘導されるグラフの各連結成分では、更に接頭辞を指定して得られる非空な部分集合がゲート付きになることを、未確定文字の長さについて帰納法で示す。</p>
+<p>接頭辞を位置 i の直前まで固定した状態を考え、次のビット s[i] の0/1によりグラフを二側に分割する。各側の内部の連結成分は、より長い接頭辞のグラフなので帰納法の仮定が使える。両側を結ぶ辺があるとすれば、それは中央 (i,i+1) の交換だけ。従って各側の交差可能な頂点は、さらに次の二ビット s[i+1]=1−s[i], s[i+2]=1−s[i−1] を固定した集合である（交換位置が存在しなければ交差辺なし）。その集合は各側の連結成分で非空ならゲート付き、よって連結。</p>
+<p>交差交換は、一方の交差可能集合と反対側の交差可能集合との間で、ビット i,i+1 だけを変える全単射である。また両集合の内部で接頭辞を変えない辺は位置 i+3 以降の交換だけで、最左の外側条件に使用する位置 i+2 は交差前後で同じ。従って対応する二集合は誘導グラフとして同型。特に各側の一つの連結成分は、高々一つの反対側の成分と結合する。</p>
+<p>この二成分の結合を考える。同じ側の頂点間の最短路で他方に出て戻る部分は、他方のゲート付き交差集合の内部の路へ置き換え、同型性を使って元の側へ戻せる。交差二回を節約できるため、同じ側の最短路は側の内部に収まる。異なる側へ行くなら最短路はただ一回交差すればよい。自分の側の交差集合へのゲートを g とすると、どの交差点 z を選んでも dist(x,z)=dist(x,g)+dist(g,z)。対応する他方の交差集合への1手で移動してから、g の対応点から z の対応点へ同型な距離で進めるので、g で交差した経路はどの交差点で交差した最短路よりも長くならない。従って、自分と反対側の全頂点への共通の入口は g の対応点であり、両側の成分はそれぞれ結合後もゲート付きである。</p>
+<p>さらに接頭辞を指定する部分集合については、側内における帰納仮定と側自体のゲート性を合成すれば成立。未確定位置が0個なら自明、交差がない場合は片側だけで成立するので帰納法が完了する。</p>
+<p>以上から、<code>force(i,v)</code> は、現在の固定接頭辞内の連結成分から目標ビットを固定した部分集合へのゲートを求めている。既に一致ならその位置がゲート。異なるなら、交差集合の指定は「次の二ビットを順に固定」なので、ゲートの合成により二回の再帰で自分の側の入口に着く。そこで一手交換した点が反対側への入口となる。交差集合が空の場合は再帰が失敗して正しく到達不能を返す。これを左から合成し、最後の一頂点 T への最短距離を得る。</p>
+<h3>3. 再帰の計算量</h3>
+<p>一つの force の呼び出しが指数的に増えないことを示す。各位置 k について、処理を一段だけ切り離す。左の境界ビット a=s[k−1]、現在ビット b=s[k]、左側から来るイベント列 w を持つ。イベントのアルファベットは <code>0,1</code>（現在のビットを指定値にする）、<code>c,d</code>（次のビットを0/1にする）、<code>B</code>（左境界だけトグル）、<code>L</code>（左境界と現在をトグル、左側で行う交換）である。</p>
+<p>初めの非自明な force は w の長さ1の digit 要求から始まる。位置 k のイベントを順に処理すると、左への影響を再現しながら、次の位置 k+1 へのイベント列へ変換できる。B は a をトグル、L は a,b をトグルし次段では左境界だけのトグル B を出力。c/d は次段での digit 0/1 になる。digit が b に一致するなら何もしない。異なるなら b をトグルして、次段へ b の指定、1−a の一つ次指定（c/d）、最後の交換 L を順に出力する。これは再帰の二要求と交換を丁度射影したものである。次段の初期左境界は変換前の b、初期ビットは0/1どちらも許す。</p>
+<p>全ての初期状態から、上の変換で到達する状態 (a,b,w) が52個で閉じる。全状態の w の長さは高々10、digit による非自明な処理は高々2。この有限閉包を下記のコードで完全検査する。任意の初期後続ビットを分岐に含め、入力長ではなく状態集合を探索しているので、どの再帰深さでもこの上界が成立する。失敗時は実際のイベント列を途中で打ち切るだけである。</p>
+<details><summary>計算量証明の有限閉包検査（Python 3）</summary><pre><code>#!/usr/bin/env python3
+# digit q: force current bit q.
+# c/d: force next bit 0/1.
+# B: toggle only left boundary. L: toggle boundary and current bit.
+# sweep eliminates current position.
+def sweep(a,b,w):
+    out=[]
+    count=0
+    for x in w:
+        if x=="B":
+            a ^= 1
+        elif x=="L":
+            a ^= 1
+            b ^= 1
+            out.append("B")
+        elif x in "cd":
+            out.append(str("cd".index(x)))
+        elif int(x)!=b:
+            b ^= 1
+            count += 1
+            out.extend((str(b),"cd"[1-a],"L"))
+    return "".join(out),count
+
+initial={(a,b,str(1-b)) for a in range(2) for b in range(2)}
+seen=set(initial)
+todo=list(initial)
+max_swaps=max_word=0
+while todo:
+    a,b,w=todo.pop()
+    v,count=sweep(a,b,w)
+    assert len(w)&lt;=10 and count&lt;=2
+    max_word=max(max_word,len(w))
+    max_swaps=max(max_swaps,count)
+    for c in range(2):
+        u=(b,c,v)
+        if u not in seen:
+            seen.add(u)
+            assert len(seen)&lt;=52
+            todo.append(u)
+assert len(seen)==52 and max_word==10 and max_swaps==2
+print(len(seen),max_word,max_swaps)
+
+</code></pre></details>
+<p>実行結果は <code>52 10 2</code>。一つの最上位 force で各位置の非自明な再帰要求は高々2回なので O(N)、最上位の要求は N 個で全体 O(N²)。再帰スタックの深さは O(N)、文字列を一つ保持するため O(N) 領域。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;utility&gt;
+using namespace std;
+
+string s;
+long long moves=0;
+bool force_bit(int i, char v) {
+    if (s[i] == v) return true;
+    if (i == 0 || i + 2 &gt;= int(s.size())) return false;
+    char outside = char('0' + '1' - s[i-1]);
+    if (!force_bit(i+1,v) || !force_bit(i+2,outside)) return false;
+    swap(s[i],s[i+1]);
+    ++moves;
+    return true;
+}
+long long solve(string a, const string&amp; b) {
+    s=move(a); moves=0;
+    for (int i=0;i&lt;int(s.size());++i)
+        if (!force_bit(i,b[i])) return -1;
+    return moves;
+}
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n; string a,b;
+    if (cin&gt;&gt;n&gt;&gt;a&gt;&gt;b) cout&lt;&lt;solve(a,b)&lt;&lt;'\n';
+}
+</code></pre></details>
+<h3>別解</h3><p>差分ビット W<sub>i</sub>=S<sub>i</sub> xor S<sub>i+1</sub> で操作を <code>010↔111</code> という一つの書換に変換できる。作問側はこれを4位相の木上の歩行に写像し、書換が一つの辺の所属を連続二時刻分だけ変える性質から、終点一致が到達条件、全時刻での木上距離の和の半分が最短距離であるとの別解を得た。</p>
+</details>
+<p class="small">検証：初見ソルバー344秒で完全解と検証が揃った。N=1..12 の全22,369,620組を原文通りの文字列BFSと照合、全一致。親も同じC++を再実行し、BFS・52状態証書・最大ケースを再確認。作問側の独立位相木解法は5,592,404組の文字列BFSに一致し、実C++との692ケース（N=2000を含む）でも一致。N=2000の666,000操作が必要な入力で約5.2ms（ソルバー実測）。</p>
+<p class="small">既出調査：<a href="https://codeforces.com/contest/2254/problem/C2">CF2254C2</a> は <code>001↔100</code> の三文字局所操作で最小手数を求めるが、操作と到達条件が異なる。日英の競プロ・書換系検索で同一の問題は確認されなかった（新規性を保証するものではない）。</p>
+</article>
 <!-- PROBLEMS_END -->
 </section><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a> · AI-generated, independently tested.</footer></main><script>
 (() => {
