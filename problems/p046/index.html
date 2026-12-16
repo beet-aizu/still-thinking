@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>次数が一番の町から | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p046" data-seconds="104" data-core-seconds="33.966"><div class="meta"><a class="number permalink" href="#p046">#046</a><span>2026-12-16</span><span class="time">約 1m 44s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">次数が一番の町から</h2>
+<p>N 個の町が N−1 本の道で結ばれ、木をなしている。各道は赤または青である。町の次数は、その町につながっている、まだ取り除かれていない道の本数とする。</p>
+<p>現在の次数が最大の町を一つ選び、その町につながる赤い道を一本取り除ける。青い道は取り除けない。次数が最大の町が複数あるときは、どれを選んでもよい。</p><p>赤い道をすべて取り除けるか判定せよ。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 200000</li><li>入力されるグラフは木。</li><li>最初の最大次数と、赤い道をすべて取り除いたグラフの最大次数との差は高々2。</li><li>実行時間制限2秒、メモリ制限256 MiB。</li></ul><h3>入力</h3><pre>N
+u_1 v_1 c_1
+...
+u_{N-1} v_{N-1} c_{N-1}</pre><p>各道の両端を u_i,v_i で表し、町の番号は1以上 N 以下。c_i は赤なら <code>R</code>、青なら <code>B</code> である。</p><h3>出力</h3><p>赤い道をすべて取り除けるなら <code>Yes</code>、できないなら <code>No</code> を出力せよ。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
+1 2 R
+1 3 B
+1 4 R
+2 5 R
+3 6 B</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div><p>道 (1,4),(2,5),(1,2) の順に取り除ける。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
+1 2 R
+1 3 B
+1 4 B
+2 5 R</pre></div><div class="sample"><h4>出力</h4><pre>No</pre></div></div>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
+1 2 R
+1 3 R
+1 4 B
+1 5 B</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div>
+<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心・証明33.966秒、実装・全例一致69.613秒、検証完了103.979秒。第2試行：核心37.034秒、証明49.996秒、実装・全例一致76.877秒、検証完了137.090秒。いずれも事前認識なしと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>削除の全順序を決めなくてよい。赤辺に「最大次数の段」と「削除を担当する端点」を付ける。各段で頂点の担当辺がその頂点の最初の削除になればよく、木の上ではこの局所的な順序制約が必ず両立する。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>三段の静的な割当へ</h3><p>初期の最大次数を D、青辺だけの最大次数を B とする。最大次数は減ることしかなく、B を下回らない。最大次数 D−t での操作を第 t 段 (0≤t≤D−B≤2) と呼ぶ。各赤辺に削除する段と、操作で選ぶ町（担当頂点）を割り当てる。担当頂点から相手へ辺を向ける。</p><p>頂点 u の初期次数を d(u)、第 t 段より前に消える接続辺の本数を h_t(u) とする。条件は二つ。</p><ol><li>すべての頂点 u と段 t で d(u)−h_t(u) ≤ D−t。</li><li>頂点 u が各段で担当する辺は高々1本。それを持つなら条件1が等号で成立する。</li></ol><p>実際の操作からこの条件を満たす割当が得られる。同じ段に接続辺を一本消した時点で次数は最大次数より小さくなるので、担当辺はその頂点では最初でなければならない。</p>
+<h3>局所条件は十分でもある</h3><p>条件を満たす割当があれば段を順に処理する。各段の有向グラフは森なので閉路がない。逆トポロジカル順（辺 u→v なら v を先）に頂点を訪れ、出辺があれば削除する。頂点 u がその出辺を消すとき、入辺の担当頂点は後から訪れるので、その段での接続辺はまだ一本も消えていない。よって次数は D−t と等しい。他のすべての頂点の次数は D−t 以下のままなので、これは合法な削除である。全段を処理すればすべての赤辺がなくなる。</p>
+<h3>木DPの状態を有限にする</h3><p>青辺は初期次数と B を数えるためにだけ使い、赤い森の各成分を根付き木とする。子から親へ、親辺のラベル（段と担当端点の6通り）のうち可能なものの集合を返す。各頂点では子辺を一つずつ合成し、第0段の接続辺数 a、第1段の接続辺数 b、および自分が担当する段の3ビット集合 f を保持する。f の重複は許さない。</p><p>初期の不足 x=D−d(u) とすると、各段開始時の不足は x,x+a,x+a+b。段 t の比較は「不足が t 以上、担当する場合は t と等しい」だけでよい。x と a を3で、b を2で飽和させても判定できる。b の飽和により x+a=0 かつ本当の b&gt;2 の場合に第2段で見かけ上等しくなる可能性があるが、その状態はすでに第1段の条件 x+a≥1 に反するため無効。状態数は4×3×8=96で、頂点の次数自体を小さく仮定していない。</p><p>子の部分木を合成後、親辺ラベルを各候補で仮追加し、局所条件を満たすものを親へ返す。根は親辺なしで条件を判定する。すべての成分が可能なら Yes。各辺につき定数個の状態を調べるため、時間・空間 O(N)。第2試行では a を2で、上2段合計を3で飽和させる DP も得られた。</p>
+<pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+struct E { int a,b; char c; };
+int nxt[96][6];
+void init(){
+    for(int s=0;s&lt;96;s++) for(int j=0;j&lt;6;j++){
+        int t=j/2, z=(j&amp;1)&lt;&lt;t, f=s&amp;7, a=s/24,b=s/8%3;
+        a=min(3,a+(t==0)); b=min(2,b+(t==1));
+        nxt[s][j]=(f&amp;z)? -1 : (24*a+8*b+(f|z));
+    }
+}
+bool solve(int n,const vector&lt;E&gt;&amp; es){
+    vector&lt;vector&lt;int&gt;&gt; g(n);
+    vector&lt;int&gt;d(n),blue(n);
+    for(auto [u,v,c]:es){
+        ++d[u]; ++d[v];
+        if(c==&#x27;R&#x27;){g[u].push_back(v);g[v].push_back(u);}
+        else {++blue[u]; ++blue[v];}
+    }
+    int D=*max_element(d.begin(),d.end()), B=*max_element(blue.begin(),blue.end());
+    int L=D-B+1;
+    vector&lt;int&gt; p(n,-2), order, dp(n);
+    order.reserve(n);
+    for(int r=0;r&lt;n;r++) if(p[r]==-2){
+        int i=order.size(); order.push_back(r); p[r]=-1;
+        for(;i&lt;(int)order.size();++i){
+            int u=order[i];for(int v:g[u]) if(p[v]==-2){
+                p[v]=u;order.push_back(v);
+            }
+        }
+    }
+    // valid[initial deficit capped at 3][local summary].
+    bool valid[4][96]={};
+    for(int x=0;x&lt;4;x++) for(int s=0;s&lt;96;s++){
+        int rem[3]={x,x+s/24,x+s/24+s/8%3};
+        bool ok=true;
+        for(int t=0;t&lt;L;t++)
+            if(rem[t]&lt;t || ((s&gt;&gt;t&amp;1) &amp;&amp; rem[t]!=t)) ok=false;
+        valid[x][s]=ok;
+    }
+    for(int k=n-1;k&gt;=0;--k){
+        int u=order[k], x=min(D-d[u],3);
+        int buf[2][96], *cur=buf[0],*out=buf[1],cnt=1;
+        cur[0]=0;
+        for(int v:g[u]) if(v!=p[u]){
+            bool seen[96]={};int nc=0;
+            for(int i=0;i&lt;cnt;i++) for(int mask=dp[v];mask;mask&amp;=mask-1){
+                int ns=nxt[cur[i]][__builtin_ctz(mask)];
+                if(ns&gt;=0&amp;&amp;!seen[ns]) {seen[ns]=1;out[nc++]=ns;}
+            }
+            if(!nc)return false;
+            swap(cur,out);cnt=nc;
+        }
+        if(p[u]==-1){
+            bool ok=false;for(int i=0;i&lt;cnt;i++) ok|=valid[x][cur[i]];
+            if(!ok)return false;
+        }else{
+            // parent label 2*t+1 means parent owns the edge.
+            int m=0;
+            for(int i=0;i&lt;cnt;i++)for(int j=0;j&lt;2*L;j++){
+                int ns=nxt[cur[i]][j^1];
+                if(ns&gt;=0 &amp;&amp; valid[x][ns])m|=1&lt;&lt;j;
+            }
+            if(!m)return false;
+            dp[u]=m;
+        }
+    }
+    return true;
+}
+#ifndef TEST
+int main(){
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    init(); int n;cin&gt;&gt;n;
+    vector&lt;E&gt; es(n-1);
+    for(auto &amp;[a,b,c]:es) {cin&gt;&gt;a&gt;&gt;b&gt;&gt;c;--a;--b;}
+    cout&lt;&lt;(solve(n,es)?&quot;Yes&quot;:&quot;No&quot;)&lt;&lt;&#x27;\n&#x27;;
+}
+#endif
+</code></pre>
+<p>両盲検とも N≤6 の全ラベル付き木・全彩色の合法41,540件を逐語DFSと比較、最大3形状に合格（第1試行最大0.063秒、第2試行最大0.102秒）。作問側で625,045件と最大7形状、別途223ランダム小規模の逐語DFSでも両解が一致。最大次数差2は段数を限定するための約束で、一般のグラフへの高速解がないことを主張するものではない。次数100,001の入力も確認済み。</p>
+<p class="small">類題確認：<a href="https://atcoder.jp/contests/arc233/tasks/arc233_c">ARC233 C Equal Degree Deletion</a> は現在次数が等しい両端の辺を消せる部分木の計数。本問は片端が全体最大であり、青い辺は残したまま固定赤辺の全削除の可否を判定するので別の規則・問いである。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
