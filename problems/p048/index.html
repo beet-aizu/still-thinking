@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>異なる色に挟まれて | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p048" data-seconds="107" data-core-seconds="51.915"><div class="meta"><a class="number permalink" href="#p048">#048</a><span>2026-12-16</span><span class="time">約 1m 47s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">異なる色に挟まれて</h2>
+<p>一列に並ぶ N 個のランプの現在の色を表す文字列 S と、目標の色を表す文字列 T が与えられる。色は <code>0</code> と <code>1</code> の二つである。</p><p>S と T の色が異なる位置を、初めに、なるべく長い連続区間に分ける。その区間の個数を K とする。</p><p>1回の操作では、色が異なる二つのランプを選び、その<strong>間にある</strong>ランプの色をすべて反転する。ただし間には少なくとも一つのランプが必要で、選んだ二つ自身の色は変えない。</p><p>K 回以下の操作で色を T と一致させられるか判定せよ。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 200000</li><li>S,T は長さ N で、各文字は <code>0</code> または <code>1</code>。</li><li>実行時間制限2秒、メモリ制限256 MiB。</li></ul>
+<h3>入力</h3><pre>N
+S
+T</pre><h3>出力</h3><p>一致させられるなら <code>Yes</code>、そうでなければ <code>No</code> を出力せよ。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
+01111
+00101</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div><p>初めに違うのは位置2,4なので K=2。位置1,4のランプを選ぶと <code>00011</code>、続いて位置2,5のランプを選ぶと <code>00101</code> になる。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
+001000
+011010</pre></div><div class="sample"><h4>出力</h4><pre>No</pre></div></div><p>初めに違うのは位置2,5で K=2。3回なら、<code>001000</code> → <code>011000</code> → <code>010100</code> → <code>011010</code> と一致させられる。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>8
+01100000
+00110100</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div>
+<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心約58.708秒、帰納法約65.708秒、実装・全例一致84.715秒、有限基底照合を含む証明完了106.816秒、検証完了107.048秒。第2試行：核心51.915秒、証明約64.721秒、実装・全例一致79.857秒、検証完了108.826秒（有限基底を再確認）。いずれも事前認識なしと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>不一致の境界2本を一度に消す操作だけを考える。境界が6本以上なら、S 側にも T 側にも境界番号の差が2か3の合法対が存在することが必要十分。隣り合う3境界の両端は必ずどちらか一方で合法なので、三つの離れた三連を使った帰納法が成り立つ。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>境界を二つ消す問題にする</h3><p>一番左と一番右のランプは反転できない。S,T の端が違うなら No。以下では両端が一致しているとする。S と T の一致・不一致が切り替わる隣接辺を境界と呼ぶ。境界の数は m=2K。1操作は反転区間の両端の2辺だけで境界か否かを切り替えるので、K回以下で成功するには毎回2本の境界を消す必要がある。</p><p>境界 i を左から順に並べ、現在の左右のランプの色を (L_i,R_i) とする。i&lt;j を選んだ合法手の条件は L_i≠R_j。二つの境界を消し、その間の全項の両色を反転する。元のランプでこの操作を実行できる（境界が隣接していても間にランプが一つある）。m&lt;6 ならこの列の消去を直接全探索する。</p>
+<h3>境界が6本以上なら両側の合法対だけを見る</h3><p>境界番号の差 j−i が2または3で L_i≠R_j を満たす対がある列を「活性」と呼ぶ。m≥6 では S 側と T 側がともに活性であることが必要十分である。</p><p>必要性：活性でなければ L_i=R_{i+2}、存在するなら L_i=R_{i+3}=L_{i+1}。よって L_1,…,L_{m−2} と R_3,…,R_m はすべて同色になる。合法対になり得るのは (1,2) と (m−1,m) だけ。これらを消しても間の項の色は変わらず、他の合法対は生まれない。少なくとも2項残ってしまう。操作は可逆なので T 側でも同じ必要性がある。</p>
+<h3>十分性：三つの三連と有限基底</h3><p>m=6,8 は後述の有限基底で証明する。m≥10 とする。最初の9項を3項ずつ三つのブロックに分ける。各ブロックの両端の境界は番号差が2なので、その合法性は S 側と T 側の間でちょうど反転する。合法な側をブロックの色と呼ぶ。</p><ul><li>両色があれば、2個ある側のブロックを一つ選び、その側から両端の境界を消す。他の2ブロックには変更が届かないため、残った列は両側とも活性。</li><li>全部同色なら、逆側で活性を示す合法対を一つ選ぶ。その対の区間は高々4項なので、三つのブロックすべてに触れることはできない。触れないブロックを一つ消せば、逆側の合法対と、元の側の別ブロックが残る。</li></ul><p>どちらの場合も m−2 の境界の問題が両側活性のまま残る。帰納法で成功する。T 側から実行した操作は最後に逆向きに行えばよい。</p>
+<p>有限基底 m=6,8 は、各境界の色の組が4通りなので、全4<sup>6</sup>+4<sup>8</sup>=69,632列を厳密に確認できる。物理的な入力として現れない組も含め、全4文字列を対象とする。0始まり i 番目の境界の T 側の色は、S 側の左を i mod 2、右を (i+1) mod 2 で XOR して得られる。不一致が境界を越すごとに反転するため。以下の再現コードで全合法削除を直接再帰し、活性の判定と一致することを機械的に証明する。m=6,8 はそれぞれ64列だけ消去不能となる。この有限照合と一般の帰納が合わさって全 N の証明となる。</p>
+<pre><code>from functools import cache
+from itertools import product
+@cache
+def possible(a):
+    if not a:return True
+    return any((a[i]&gt;&gt;1)!=(a[j]&amp;1) and possible(a[:i]+tuple(v^3 for v in a[i+1:j])+a[j+1:])
+      for i in range(len(a)) for j in range(i+1,len(a)))
+def active(a):
+    return any((a[i]&gt;&gt;1)!=(a[i+d]&amp;1) for d in (2,3) for i in range(len(a)-d))
+for m in (6,8):
+    rejected=0
+    for a in product(range(4),repeat=m):
+        b=tuple(v ^ ((i%2)*2+(i+1)%2) for i,v in enumerate(a))
+        x=possible(a)
+        assert x==(active(a) and active(b))
+        rejected+=not x
+    print(m,rejected)
+</code></pre>
+<h3>実装</h3><p>最初に境界列を作り、m&lt;6 なら全探索、そうでなければ S,T それぞれの合法対（差2か3）を線形に走査する。時間・空間 O(N)。第2試行は消去不能な列の定数・交互パターンが連続8項の窓で一致するという別の帰納法を得た。</p>
+<pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using P=pair&lt;int,int&gt;;
+bool small(const vector&lt;P&gt;&amp; a){
+    int m=a.size();
+    if(m==0)return true;
+    for(int i=0;i&lt;m;i++)for(int j=i+1;j&lt;m;j++){
+        if(a[i].first==a[j].second)continue;
+        vector&lt;P&gt; b;
+        for(int k=0;k&lt;m;k++)if(k!=i&amp;&amp;k!=j){
+            int flip=i&lt;k&amp;&amp;k&lt;j;
+            b.emplace_back(a[k].first^flip,a[k].second^flip);
+        }
+        if(small(b))return true;
+    }
+    return false;
+}
+bool active(const vector&lt;P&gt;&amp; a){
+    int m=a.size();
+    for(int d:{2,3})for(int i=0;i+d&lt;m;i++)
+        if(a[i].first!=a[i+d].second)return true;
+    return false;
+}
+bool solve(const string&amp; s,const string&amp; t){
+    if(s.front()!=t.front()||s.back()!=t.back())return false;
+    vector&lt;P&gt; a,b;
+    for(int i=0;i+1&lt;(int)s.size();i++){
+        if((s[i]!=t[i])!=(s[i+1]!=t[i+1])){
+            a.emplace_back(s[i]-&#x27;0&#x27;,s[i+1]-&#x27;0&#x27;);
+            b.emplace_back(t[i]-&#x27;0&#x27;,t[i+1]-&#x27;0&#x27;);
+        }
+    }
+    if(a.size()&lt;6)return small(a);
+    return active(a)&amp;&amp;active(b);
+}
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n;string s,t;cin&gt;&gt;n&gt;&gt;s&gt;&gt;t;
+    cout&lt;&lt;(solve(s,t)?&quot;Yes&quot;:&quot;No&quot;)&lt;&lt;&#x27;\n&#x27;;
+    return 0;
+}
+</code></pre>
+<p>初回は直接BFS全1,398,100組・最大4形状、第2試行は直接BFS全5,592,404組・最大3形状（0.008秒未満）で一致。別途156ランプ列対で両解と直接BFSを照合し、有限基底も独立Pythonで再確認。作問側2,626,900組と最大6形状を確認。</p>
+<p class="small">類題確認：<a href="https://codeforces.com/gym/106298/problem/G">Yet Yet Another Binary String Problem</a> は隣の2文字が異なるとき中央の1文字だけ反転する。同じ差分の見方があるが、本問は任意の長さの内部区間を反転できる。<a href="https://atcoder.jp/contests/arc080/tasks/arc080_d">ARC080 F Prime Flip</a> は素数長という固定条件での反転で、現在の外側の色に依存しない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
