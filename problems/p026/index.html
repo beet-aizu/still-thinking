@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>三度の切り捨て | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p026" data-seconds="465"><div class="meta"><a class="number permalink" href="#p026">#026</a><span>2026-12-16</span><span class="time">約 7m 45s · Astra persistent</span></div><h2 class="problem-title">三度の切り捨て</h2>
+<p>整数 X が書かれています。1回の操作では、書かれた数をまず A の倍数へ、次に B の倍数へ、最後に C の倍数へ切り捨てます。切り捨てとは、その時点の数以下で最大の倍数に置き換えることです。</p><p>書かれた数がそれ以上変わらなくなるまでに、数を変える操作は何回ありますか？</p>
+<h3>制約</h3><ul><li>1 ≤ A,B &lt; C ≤ 10<sup>9</sup></li><li>0 ≤ X ≤ 10<sup>18</sup></li><li>入力は整数</li></ul><h3>入力</h3><pre>A B C X</pre><h3>出力</h3><p>回数を整数で出力。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>7 8 9 27</pre><pre>2</pre></div><h3>入出力例 2</h3><div class="examples"><pre>8 7 9 27</pre><pre>3</pre></div><h3>入出力例 3</h3><div class="examples"><pre>6 10 15 89</pre><pre>2</pre></div>
+<details><summary>解説（ネタバレ）</summary>
+<p>1回の操作量を数える代わりに、「C の倍数を1段下がるか2段下がるか」を考える。2段下がる箇所の連続区間の長さだけで答えが決まるので、それを剰余の規則性を利用して高速に処理する。</p>
+<h3>1. C の倍数と固定点</h3>
+<p>最初の1回を直接実行して nC にし、変化した場合だけ答えに1を加える。固定点は A,B,C の共通倍数。P=lcm(A/gcd(A,C), B/gcd(B,C)) とおけば PC は固定点間隔。切り捨て写像は単調で、PC だけ平行移動しても挙動は同じだから、n を P で割った余り N に置き換えてよい。最終的に0へ止まる。</p>
+<p>1≤i≤N の iC からは、固定点は存在せず、各切り捨ての減少量が A,B,C 未満、かつ A,B&lt;C であることから i の減少量は1か2。r=iC mod A、s=(1−i)C mod B（非負剰余）とする。A に切り捨てた iC−r が、(i−1)C 以上で最小の B の倍数 (i−1)C+s より小さいときに限って、B への切り捨て後は (i−1)C より小さくなる。従って</p>
+<pre>2段降下 ⇔ r+s &gt; C</pre>
+<p>となる。2段降下でない i を「白」と呼び、白い番兵0,N+1も置く。</p>
+<h3>2. 白の偶奇変化だけを数える</h3>
+<p>連続する白の距離を D とする。間の D−1 個の2段降下区間では、上側の白で1段降下した後、2段ずつ進み、節約数は floor(D/2)（上の番兵から出る場合も、実際の最初は N からなので同じ）。下側の0は固定点であり飛び越さない。全白の隣接距離の和は N+1。白を昇順に並べた偶奇列における変化回数を d とすると、奇数距離の個数がちょうど d なので、操作回数は</p><pre>最初の1回の変化分 + N − (N+1−d)/2</pre>
+<p>。ここで偶奇列の要約を「空、または先頭の偶奇・末尾の偶奇・変化数」とすれば、二つの列の連結を O(1) で求められる。同じ列を一定の偶奇シフトで何度も連結することも O(1)。白の挿入削除は直前直後の白だけを見れば d を更新できる。64ビット単位で非空の語を階層化したビット集合により、前後の白の探索と更新を O(log<sub>64</sub> N) で行う。</p>
+<h3>3. C が小さい場合：剰余の位相掃引</h3>
+<p>q=A/gcd(A,C) とする。幅 q の行に i=1,…,N を分割すると、r は各行で同じ。完全な行の末尾 i が q の倍数では r=0 なので必ず白であり、直前の白を番兵として各行の変化数を加算できる。</p>
+<p>第 t 行の s は初行の s に位相 z=−tqC mod B を足したもの。完全行数 floor(N/q) は P/q（位相の周期）未満なので、現れる位相は全て異なる。z=0,…,B−1 を掃引し、各列の黒か白かが変わる位置だけ更新する。固定した r について、黒の条件は (s+z) mod B ≥ C−r+1 なので円周上の一区間、反転は高々2回。実際に占める行の位相に出会った時だけ d を加える。端数行は直接調べる。q,B&lt;C なので時間 O(C log<sub>64</sub>C)、領域 O(C)。実装は C≤10<sup>7</sup> の場合にこれを使う。</p>
+<h3>4. C が大きい場合：二つの剰余が同時にゆっくり進むようにする</h3>
+<p>こちらは C&gt;10<sup>7</sup>、N&lt;10<sup>11</sup>。m=ceil(N<sup>1/3</sup>) とおき、j=0,…,m² について</p><pre>((jC mod A)/A, (−jC mod B)/B)</pre>
+<p>を単位正方形内の点と考える。1辺 m に分割した m² 個の箱に m²+1 点を入れると、鳩の巣原理により同じ箱に入る2点がある。その差 q（1≤q≤m²）に対し、符号付き剰余 u=qC mod A、v=−qC mod B を原点に近い方に取れば |u|&lt;A/m、|v|&lt;B/m。幅 q で列を区切れば、各列で次の行へ進む際に r,s が u,v だけ移る。</p>
+<p>実装では可能な q を列挙し、z=max(|u|B,|v|A)、H=min(32768,ceil(AB/z))（z=0 なら32768）として q+floor(N/H) の小さい選択肢を取る。上記の q では H≥m（制約内 m≤4642）だからその値は高々2m²。近似しているのは区画のサイズの選択に使う剰余差だけであり、答えの判定はすべて厳密な整数演算。</p>
+<p>幅 q の行を H 行ずつバッチにし、幅方向も最大32768列に分割する。H の定義から (H−1)|u|&lt;A、(H−1)|v|&lt;B なので、同じ列の r,s はそれぞれバッチ内で高々1回しか剰余の折り返しがない。折り返しの前後で r+s−C は整数の一次関数（傾き u+v）。最大3つの一次区間で、黒白の変化点は各区間に高々1回、区間境界で高々2回、つまり各列高々5回。端点での条件判定と整数除算で、変化する行を直接計算する。</p>
+<p>変化を行番号でバケットに入れて、各区画の白集合を更新し偶奇列を要約する。q≤32768 なら変化のない連続行を一括連結し、幅が大きい場合は各行の要約を横に連結してから縦に連結する。後者の行別処理の総数は O(N/32768) である。</p>
+<p>列を処理する回数は q ceil(floor(N/q)/H)≤q+N/H≤2m²+1。よって制約内では約4310万列以下、反転イベントは各列高々5回。q と H の探索も O(m²)、最後の端数は q 未満。時間 O((N<sup>2/3</sup>+N/32768) log<sub>64</sub>N)（この制約内で N/32768≤N<sup>2/3</sup>）、区画とバケットの領域は O(32768)。小さい C での位相掃引と切り替えて使う。小規模 N は単純走査でもよい。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using i64 = long long;
+using U = unsigned long long;
+
+// A hierarchy of nonempty 64-bit words. Strict predecessor/successor.
+struct Ordered {
+    vector&lt;vector&lt;U&gt;&gt; s;
+    explicit Ordered(int n) {
+        do { n=(n+63)/64; s.emplace_back(n); } while (n&gt;1);
+    }
+    void clear() { for (auto &amp;v:s) fill(v.begin(),v.end(),0); }
+    bool has(int i) const { return (s[0][i&gt;&gt;6]&gt;&gt;(i&amp;63))&amp;1; }
+    void put(int i) {
+        for(auto &amp;v:s) {
+            U &amp;x=v[i&gt;&gt;6], old=x;
+            x |= 1ULL&lt;&lt;(i&amp;63);
+            if(old) break;
+            i&gt;&gt;=6;
+        }
+    }
+    void del(int i) {
+        for(auto &amp;v:s) {
+            U &amp;x=v[i&gt;&gt;6];
+            x &amp;= ~(1ULL&lt;&lt;(i&amp;63));
+            if(x) break;
+            i&gt;&gt;=6;
+        }
+    }
+    int near(int i,bool right,int l=0) const {
+        int u=i&gt;&gt;6;
+        U x=s[l][u];
+        if(right) x &amp;= (~0ULL&lt;&lt;(i&amp;63))&lt;&lt;1;
+        else x &amp;= (1ULL&lt;&lt;(i&amp;63))-1;
+        if(!x) {
+            if(l+1==(int)s.size()) return -1;
+            u=near(u,right,l+1);
+            if(u&lt;0) return -1;
+            x=s[l][u];
+        }
+        return 64*u+(right?__builtin_ctzll(x):63-__builtin_clzll(x));
+    }
+};
+
+// Run-length encoding is not needed: only first/last parity and changes.
+struct Piece {
+    int f=-1, l=-1;
+    i64 d=0;
+    void join(const Piece &amp;v,int offset=0,i64 copies=1,int stride=0) {
+        if(v.f&lt;0 || copies==0) return;
+        int a=v.f^offset,b=v.l^offset;
+        if(f&lt;0) f=a;
+        else d+=l^a;
+        d+=v.d*copies + (copies-1)*(a^b^stride);
+        l=b^((copies-1)&amp;stride);
+    }
+    void point(int i) { join({i&amp;1,i&amp;1,0}); }
+};
+struct Flags {
+    Ordered st;
+    int first=-1,last=-1,d=0;
+    explicit Flags(int n):st(n) {}
+    void clear() { st.clear(); first=last=-1; d=0; }
+    void append(int i) {
+        st.put(i);
+        if(last&gt;=0) d+=(last^i)&amp;1;
+        else first=i;
+        last=i;
+    }
+    void toggle(int i) {
+        int p=st.near(i,false), r=st.near(i,true);
+        int delta= (p&gt;=0?((p^i)&amp;1):0) + (r&gt;=0?((r^i)&amp;1):0)
+                 - (p&gt;=0&amp;&amp;r&gt;=0?((p^r)&amp;1):0);
+        if(st.has(i)) {
+            st.del(i); d-=delta;
+            if(p&lt;0) first=r;
+            if(r&lt;0) last=p;
+        } else {
+            st.put(i); d+=delta;
+            if(p&lt;0) first=i;
+            if(r&lt;0) last=i;
+        }
+    }
+    Piece view() const { return first&lt;0?Piece{}:Piece{first&amp;1,last&amp;1,d}; }
+};
+
+struct Problem {
+    int A,B,C;
+    i64 N; // 0 &lt;= N &lt; lcm(A/gcd(A,C),B/gcd(B,C))
+    int ax() const { return C%A; }
+    int by() const { return (B-C%B)%B; }
+    static void step(int &amp;r,int a,int m) { r+=a; if(r&gt;=m) r-=m; }
+
+    i64 finish(Piece w,i64 start) const {
+        if(start&lt;=N) {
+            int r=start*C%A, s=(start-1)*by()%B, a=ax(),b=by();
+            for(i64 n=start;n&lt;=N;++n) {
+                if(r+s&lt;=C) w.point(n&amp;1);
+                step(r,a,A); step(s,b,B);
+            }
+        }
+        w.point((N+1)&amp;1);
+        return N-(N+1-w.d)/2;
+    }
+
+    // Sweep the phase of the second residue over an entire period.
+    i64 exact() const {
+        int q=A/gcd(A,C);
+        i64 T=N/q;
+        if(!T) return finish({0,0,0},1);
+        unsigned mark=1U&lt;&lt;31;
+        vector&lt;unsigned&gt; head(B), nxt(2*q+2);
+        int b=by(),a=ax(), shift=i64(q)*b%B;
+        for(int z=0;T&gt;0;--T) { head[z]|=mark; step(z,shift,B); }
+        Flags good(q+1);
+        good.append(0);
+        int r=a, s=0;
+        for(int i=1;i&lt;=q;++i) {
+            int lo=C-r+1;
+            // At phase B-1, the second residue is (s-1) mod B.
+            if((s?s-1:B-1)&lt;lo) good.append(i);
+            if(lo&lt;B) {
+                int x=lo-s; if(x&lt;0) x+=B;
+                int y=s?B-s:0;
+                auto add=[&amp;](int t,int e) {
+                    nxt[e]=head[t] &amp; ~mark;
+                    head[t]=(head[t]&amp;mark)|e;
+                };
+                add(x,2*i); add(y,2*i+1);
+            }
+            step(r,a,A); step(s,b,B);
+        }
+        i64 sum=0;
+        for(unsigned h:head) {
+            for(unsigned e=h&amp;~mark;e;e=nxt[e]) good.toggle(e/2);
+            if(h&amp;mark) sum+=good.d;
+        }
+        i64 len=N/q*q;
+        return finish({0,int(len&amp;1),sum},len+1);
+    }
+
+    // Search over block widths; the cost bound follows from pigeonholing.
+    static constexpr int W=32768;
+    struct Choice { int q,h,dr,ds; };
+    Choice choose() const {
+        int m=1;
+        while(i64(m)*m*m&lt;N) ++m;
+        int a=ax(),b=by(), r=0,s=0;
+        i64 best=LLONG_MAX,minshift=LLONG_MAX;
+        Choice ans{};
+        for(int q=1;q&lt;=m*m &amp;&amp; q&lt;=N &amp;&amp; q&lt;best;++q) {
+            step(r,a,A); step(s,b,B);
+            int u=r&gt;A/2?r-A:r,v=s&gt;B/2?s-B:s;
+            i64 z=max(i64(abs(u))*B,i64(abs(v))*A);
+            if(z&gt;=minshift) continue;
+            minshift=z;
+            int h=z?int(min&lt;i64&gt;(W,(i64(A)*B+z-1)/z)):W;
+            i64 cost=i64(q)+N/h;
+            if(cost&lt;best) { best=cost; ans={q,h,u,v}; }
+        }
+        return ans;
+    }
+
+    i64 approx() const {
+        auto [q,H,u,v]=choose();
+        i64 T=N/q;
+        int a=ax(), b=by(), w=min(q,W);
+        i64 slope=i64(u)+v;
+        Flags good(w);
+        Ordered when(H);
+        vector&lt;int&gt; head(H,-1), nxt(5*w), pos(5*w);
+        vector&lt;Piece&gt; row(q&gt;W?H:0);
+        Piece whole{0,0,0};
+        for(i64 t=0;t&lt;T;t+=H) {
+            int h=min&lt;i64&gt;(H,T-t);
+            if(q&gt;W) fill(row.begin(),row.begin()+h,Piece{});
+            i64 start=t*q+1;
+            int r=start*C%A,s=(start-1)*b%B;
+            for(int left=0;left&lt;q;left+=W) {
+                int width=min(W,q-left), ne=0;
+                good.clear();
+                auto add=[&amp;](int k,int i) {
+                    if(head[k]&lt;0) when.put(k);
+                    pos[ne]=i; nxt[ne]=head[k]; head[k]=ne++;
+                };
+                auto wrap=[&amp;](int x,int d,int m)-&gt;int {
+                    i64 end=x+i64(h-1)*d;
+                    if(end&lt;0) return x/(-d)+1;
+                    if(end&gt;=m) return (m-1-x)/d+1;
+                    return h;
+                };
+                for(int i=0;i&lt;width;++i) {
+                    i64 base=r+s-C;
+                    bool prev=base&gt;0;
+                    if(!prev) good.append(i);
+                    int x=wrap(r,u,A),y=wrap(s,v,B);
+                    int dx=u&gt;0?-A:A,dy=v&gt;0?-B:B;
+                    if(x&gt;y) { swap(x,y); swap(dx,dy); }
+                    auto part=[&amp;](int l,int e) {
+                        if(l&gt;=e) return;
+                        bool top=base+slope*l&gt;0;
+                        bool end=base+slope*(e-1)&gt;0;
+                        if(top!=prev) add(l,i);
+                        if(top!=end) {
+                            int k=slope&gt;0?(-base)/slope+1:(base-1)/(-slope)+1;
+                            add(k,i);
+                        }
+                        prev=end;
+                    };
+                    part(0,x);
+                    base+=dx; part(x,y);
+                    base+=dy; part(y,h);
+                    step(r,a,A); step(s,b,B);
+                }
+                int k=0;
+                while(k&lt;h) {
+                    int e=when.near(k,true);
+                    if(e&lt;0) e=h;
+                    Piece cur=good.view();
+                    if(q&lt;=W) whole.join(cur,(start+i64(k)*q)&amp;1,e-k,q&amp;1);
+                    else for(int j=k;j&lt;e;++j) row[j].join(cur,left&amp;1);
+                    k=e;
+                    if(k&lt;h) {
+                        for(int id=head[k];id&gt;=0;id=nxt[id]) good.toggle(pos[id]);
+                        head[k]=-1; when.del(k);
+                    }
+                }
+            }
+            if(q&gt;W) for(int j=0;j&lt;h;++j) whole.join(row[j],(start+i64(j)*q)&amp;1);
+        }
+        return finish(whole,T*q+1);
+    }
+};
+
+i64 solve(int A,int B,int C,i64 X,int mode=0) {
+    i64 n=X/A*A/B*B/C;
+    int first=n*C!=X;
+    int g=gcd(A,C), h=gcd(B,C);
+    n%=lcm&lt;i64&gt;(A/g,B/h);
+    if(!n || A-g+B-h&lt;=C) return first+n;
+    Problem p{A,B,C,n};
+    if(mode==1) return first+p.exact();
+    if(mode==2) return first+p.approx();
+    if(n&lt;=100000) return first+p.finish({0,0,0},1);
+    if(C&lt;=10000000) return first+p.exact();
+    return first+p.approx();
+}
+
+#ifndef TESTING
+int main() {
+    int A,B,C; i64 X;
+    if(cin&gt;&gt;A&gt;&gt;B&gt;&gt;C&gt;&gt;X) cout&lt;&lt;solve(A,B,C,X)&lt;&lt;'\n';
+}
+#endif
+</code></pre></details></details>
+<p class="small">検証：盲検ソルバー465秒で完全解・実装・検証が揃った。C=2..24、1≤A,B&lt;C、X=0..576 の2,494,948入力で文字通りの逐次計算と両高速分岐を強制して一致。さらに最大2200万段の逐次比較を含む5,112入力で一致（親も再コンパイル・実行）。作問側別Pythonの1,396入力も実バイナリと一致。分岐境界・最大制約を含む8ケースの実測0.00057〜1.00522秒、最大RSS120,076 KiB。</p>
+<p class="small">既出調査：<a href="https://codeforces.com/gym/106430/problems">CF Gym 106430 の丸め問題</a> は倍数への近い丸めと選択する操作の最短化。標準的な floor sum・剰余和の計算も関連するが、こちらは固定の3回の切り捨てを繰り返し、降下量の連続部分の偶奇を数える。日英検索で同一の競プロ問題は確認されなかった（新規性の保証ではない）。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
