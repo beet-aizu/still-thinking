@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>景品をもらった日 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><p class="muted">「未完答」は、Astra がこの試行で掲載の入力上限に対応する完全解を得られなかったという意味です。上限は探索時の設定です。人類にとって未解決であること、難易度、上限を満たす解法の存在は保証しません。</p><article class="problem" id="u006"><div class="meta"><a class="number permalink" href="#u006">#u006</a><span>2026-12-17</span><span class="time">未完答（計測中断あり）</span></div><h2 class="problem-title">景品をもらった日</h2>
+<p>ポイントが 1,2,…,N 点のカードが一枚ずつあります。毎日一枚、好きな順番で使い切ります。</p>
+<p>はじめの持ち点は0点です。カードを使うとその点数が持ち点に加わります。加えた直後に持ち点が N+1 点以上なら、必ず景品を一つもらい、持ち点から N+1 点を引きます。残った点は翌日に持ち越します。</p>
+<p>長さ N の文字列 S が与えられます。i 日目に景品をもらうかどうかが、すべての日について Sᵢ の指定通りになるようにできますか。指定は、もらうなら <code>1</code>、もらわないなら <code>0</code> です。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 6000</li><li>N は整数。</li><li>S は 0,1 からなる長さ N の文字列。</li><li>実行時間制限2秒、メモリ制限256 MiB。</li></ul><h3>入力</h3><pre>N
+S</pre><h3>出力</h3><p>指定通りにできるなら <code>Yes</code>、できないなら <code>No</code>。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+0101</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div><p>1,4,2,3 点の順に使うと、各日の終わりの持ち点は順に 1,0,2,0 点です。ちょうど5点になった日にも景品をもらいます。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+0110</pre></div><div class="sample"><h4>出力</h4><pre>No</pre></div></div><p>景品二つには10点必要ですが、最初の三枚の合計は大きくても 4+3+2=9 点です。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>7
+0011100</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div><p>2,4,5,6,7,1,3 点の順に使います。二日目までに貯めた6点を使いながら三日連続で景品をもらい、五日目の終わりの持ち点は0点になります。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>9
+000111100</pre></div><div class="sample"><h4>出力</h4><pre>No</pre></div></div><p>三日目の終わりの持ち点は高々9点です。その後の四枚をすべて大きくしても、9+(9+8+7+6)=39点なので、四日連続で景品をもらうには足りません。</p>
+<details><summary>部分結果・詰まった点</summary>
+<p><strong>必要条件と緩和の完全判定。</strong> M=N+1、T(k)=k(k+1)/2、E=T(N) mod M とします。景品をもらう日はちょうど ⌊N/2⌋ 日でなければなりません。i 日目末の持ち点を Rᵢ とすると、R₀=0、Rₙ=E、0≤Rᵢ≤N で、i 日目のカード点数 xᵢ=M Sᵢ+Rᵢ−Rᵢ₋₁ です。</p>
+<p>任意の日の集合 A について、カード合計 x(A) は少なくとも T(|A|)。持ち点の箱制約のみから計算した x(A) の最大値は</p>
+<pre>U(A) = M·Σ_{i∈A} Sᵢ
+       + N·|{i&lt;N : i∈A, i+1∉A}|
+       + E·[N∈A]</pre>
+<p>なので、全 A に対する U(A)≥T(|A|) が必要です。選択日数ごとの U の最小値を、左から日を選ぶか選ばないかのDPで O(N²) 時間・O(N) 空間で求められます。連続区間だけではなく複数の離れた区間を含む集合も検査します。</p>
+<p><strong>この条件は、順列より弱い整数緩和に対しては十分です。</strong> 点数の代わりに整数列 x を許し、小さい方から任意の k 個の和が T(k) 以上、全体の和が T(N) であることを要求します。各 j=1,…,N について容量 j で供給し、各日 i へ容量1の辺を張るフローネットワークを作ります。各日から翌日へ容量N、終点へ容量 M Sᵢ+E[i=N] の辺を張ります。日集合 A に対応する最小カットの容量は T(N)−T(|A|)+U(A)。条件が成立すれば最大流最小カット定理と整数性により、流量T(N)を実現する整数緩和解を得ます。しかし各日の点数が相異なるとは限りません。</p>
+<p><strong>未解決点：</strong> この緩和を常に 1,…,N の順列へ変換できるか。例えば N=10、S=0011010011 に対し x=(9,1,5,7,9,2,4,6,9,3) は整数緩和解です。1〜7 の位置をこのまま固定すると、残る1,5,9日目の値はすべて9に強制され、8,9,10へ置き換えられません。一方、元問題には (1,2,9,10,3,8,4,5,6,7) という正しい順番があります。これは任意の固定位置から小さいカードを順に確定する方法への反例で、必要条件が十分でないという反例ではありません。</p>
+<p><strong>有限検証：</strong> N≤10 の全順列直接走査と、N≤22 の全8,388,606個の報酬列を対象にした必要条件判定と構成探索で、成立する列の個数が長さごとに一致（Yes の累計447,306）。構成探索は各 Yes の順列を実際に求めており、必要条件が成立する列をすべて確認したことになります。親側でも N≤8 の全510列で直接全順列と必要条件プログラムが一致。ただし構成探索は指数時間で、制約内の一般解とはいえません。</p>
+<p class="small">既出調査：<a href="https://discuss.codechef.com/t/consperm-editorial/121659">CodeChef CONSPERM</a> など、順列の累積和を N+1 で割った余りを利用する問題はありますが、指定日の繰上がりをすべて実現できるかという本問と同一の設定は日英検索で確認できませんでした。完全な新規性の保証ではありません。</p>
+</details><p class="small">作問時にも一般解は未確立、独立 Astra persistent は緩和の証明まで進んだが完全解に至らなかった。途中の環境切断を含むため探索時間のランキングには入れない。あくまで今回のAI試行における未完答であり、数学的に人類未解決であることを意味しない。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
