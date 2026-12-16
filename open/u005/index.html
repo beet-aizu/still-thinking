@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>二倍ずつの札 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><p class="muted">「未完答」は、Astra がこの試行で掲載の入力上限に対応する完全解を得られなかったという意味です。上限は探索時の設定です。人類にとって未解決であること、難易度、上限を満たす解法の存在は保証しません。</p><article class="problem" id="u005"><div class="meta"><a class="number permalink" href="#u005">#u005</a><span>2026-12-16</span><span class="time">高速化未完答（環境切断あり）</span></div><h2 class="problem-title">二倍ずつの札</h2>
+<p>0 から N−1 までの番号が付いた N 枚の札があります。札 i には整数 Cᵢ × 2ⁱ が書かれています。</p><p>好きな札を選び、書かれた整数の合計を作ります。各札は高々 1 回選べます。1 枚も選ばなければ合計は 0 です。</p><p>作れる異なる合計は何通りありますか。998244353 で割った余りを求めてください。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 100000</li><li>1 ≤ Cᵢ ≤ 20</li><li>入力はすべて整数。</li></ul><h3>入力</h3><pre>N
+C₀ C₁ … Cₙ₋₁</pre><h3>出力</h3><p>答えを 998244353 で割った余りを1行に出力。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+2 3 2</pre></div><div class="sample"><h4>出力</h4><pre>7</pre></div></div><p>札の値は 2,6,8。2+6 と 8 が重複します。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+2 1 2 1</pre></div><div class="sample"><h4>出力</h4><pre>9</pre></div></div>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
+6 3 2 5 3 2</pre></div><div class="sample"><h4>出力</h4><pre>42</pre></div></div>
+<details><summary>部分結果・詰まった点</summary>
+<p><strong>確定した基準解：</strong>下位ビット列を固定し、それと一致する部分和の繰上がり候補の集合 S を持つ。初期 S={0}。係数 c では e∈{0,1} だけを選び、出力ビット b ごとに</p>
+<pre>S′ = { (s+ec−b)/2 : s∈S, e∈{0,1}, s+ec≡b (mod 2) }</pre>
+<p>へ遷移する。選び方の個数ではなく、異なる下位ビット列の個数を持つのが重要。全 N 桁の処理後に、その個数に残った繰上がり候補数 |S| を掛けて合計すれば答えになる。</p>
+<p>候補は常に0〜19に収まる。さらに平行移動や反転は分岐の種類を置き換えるだけなので同一視できる。係数1〜20にわたり到達状態の閉包を全列挙すると、非空の正規化済み状態は132,992個。独立ソルバーは上位からの同等の漸化式も証明した。残りの札の正規化部分和集合を Tᵢ とし、Fᵢ(S)=|Tᵢ+S| とすれば、上の偶奇分岐 S′₀,S′₁ に対し Fᵢ(S)=Fᵢ₊₁(S′₀)+Fᵢ₊₁(S′₁)、Fₙ(S)=|S|。従って数学的には全入力を扱える厳密解がある。</p>
+<p><strong>未解決点は高速化。</strong>単純な状態DPは約13万状態×10万段になる。独立ソルバーの連続メモリ実装は N=100000 の全20、17/19中心、全係数乱数でそれぞれ CPU 時間13.24秒、16.01秒、14.88秒（環境依存）。競技プログラミングとして数秒程度での一般解を狙ったが、未達。偶数係数の直後に状態を少数へまとめ、奇数係数のアフィン置換を活用する方向は検討済みだが、任意入力で実用時間を達成する構造は未確定。</p>
+<p>繰上がりを候補数・両端だけに圧縮する近道には反例がある。係数(4,4,5,5)の下位4桁の二つの剰余では集合 {0,1,3,4} と {0,2,3,4} が生じるが、次の係数2で終了すると延長個数は7対6になる。一方、全係数が奇数なら二つの選択が初めて異なる最下位桁で和のビットが異なるので、答えは2ᴺ。</p>
+<p>作問側による部分集合全列挙58,986件、独立ソルバーの2,048件、全3例が一致。既出調査：<a href="https://atcoder.jp/contests/agc057/editorial/3898">AGC057 F</a> は互除法由来の特定の数列の部分和の種類数に帰着する別問題。本問と同じ一般係数の入力は日英で確認できなかった（網羅的保証ではない）。</p>
+</details><p class="small">Astra persistent は厳密な基準解を得たが、最大ケースで数秒を目指す高速化は環境切断中に15分上限を超えて終了した。中断を含むため正確な探索時間は計測対象から除外。今回は「高速化未完答」であり、部分和の数え上げ自体が数学的未解決という意味ではない。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
