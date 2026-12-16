@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>番号が一つ違う札の間 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p040" data-seconds="157" data-core-seconds="61.116"><div class="meta"><a class="number permalink" href="#p040">#040</a><span>2026-12-16</span><span class="time">約 2m 37s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">番号が一つ違う札の間</h2>
+<p>1,2,…,N の番号が付いた札が、はじめ番号の小さい順に一列に並んでいます。</p><p>操作 i では、番号 i の札と番号 i+1 の札を探し、その二枚を<strong>両端に含む</strong>連続部分の並びを逆にします。</p><p>操作1,2,…,N−1を、一回ずつ好きな順に行います。最後の並びを P にする操作順は何通りあるでしょうか。998244353で割った余りを求めてください。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 120</li><li>P は 1,2,…,N の順列。</li><li>実行時間制限2秒、メモリ制限256 MiB。</li></ul>
+<h3>入力</h3><pre>N
+P_1 ... P_N</pre><h3>出力</h3><p>目的の並びになる操作順の個数を 998244353 で割った余りを出力してください。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
+2 5 3 1 4</pre></div><div class="sample"><h4>出力</h4><pre>4</pre></div></div><p>該当する操作順は (2,1,3,4), (2,3,1,4), (3,2,4,1), (3,4,2,1) の四つです。</p><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+2 4 1 3</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+1 2 3</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
+<p class="small timing-retest"><strong>同一制約での独立2試行。</strong> 初回：核心61.116秒、証明約81.631秒、実装・全例一致105.300秒、検証完了157.053秒。第2試行：核心約79.091秒、証明111.199秒、実装・全例一致156.549秒、検証完了179.980秒。いずれも事前認識なしと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>全操作後の並びは必ず「昇順の列、最大札、降順の列、最小札、昇順の列」。最後の操作で生じる左右の部分問題では、内部札が所属する三つの列の役割が入れ替わるだけなので、6通りの区間DPで数えられる。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>最後の操作で分ける</h3><p>番号区間 [i,j] の札だけを昇順に置き、その内部の操作を各一度行う部分問題を考える。最後の操作を k とする。それまでは [i,k] と [k+1,j] の間をまたぐ操作はないので、左右はそれぞれ別の連続範囲を占めている。両者の操作は干渉せず、順序を自由に混ぜられる。</p>
+<h3>完成形は3本の昇順列</h3><p>長さ1の場合を除くと、完成した列は A, 最大札 j, rev(B), 最小札 i, C と書ける。ただし A,B,C はそれぞれ昇順列、rev は並びの反転。これを帰納で示す。</p>
+<p>左右が2枚以上だとして、最後の反転前の列を、帰納仮定により</p><pre>A_L k rev(B_L) i C_L   A_R j rev(B_R) (k+1) C_R</pre>
+<p>と書く。k と k+1 の間を両端含めて逆にすると</p><pre>A_L (k+1) B_R j rev(A_R) rev(C_L) i B_L k C_R</pre>
+<p>従って親の三つの昇順列は</p><pre>A = A_L (k+1) B_R
+B = C_L A_R
+C = B_L k C_R</pre>
+<p>である。左の値は右の値より全て小さいから、どれも昇順を保つ。左が1枚なら A_L,B_L,C_L を空とし、k=i は最小札自身なので C に入れない。右が1枚なら同様に k+1=j は最大札自身なので A に入れない。両側1枚では j,i となる。これで帰納が成立する。</p>
+<h3>三つの列の所属を追う</h3>
+<p>入力 P がこの形でなければ0。そうでなければ、各内部札 x（2≤x≤N−1）が A,B,C のいずれに属するかを color[x] とする。三つの列は昇順なので所属だけで P が決まる。</p>
+<p>dp[i][j][s] を、局所の A,B,C を最終の列 s(A),s(B),s(C) に写すときに、[i,j] の内部札の最終所属が color と一致する操作順の個数とする。s は3列の置換6通り。長さ1では全て1。</p>
+<p>最後の操作 k を選ぶ。k&gt;i なら color[k]=s(C)、k+1&lt;j なら color[k+1]=s(A) が必要。上の合成式により、左部分問題の写像 s_L は s の B,C を交換したもの、右部分問題の s_R は s の A,B を交換したもの。そのため残りの所属条件は左右に分離する。</p>
+<p>左右の操作数は k−i と j−k−1。最後の操作以外を自由に混ぜられるので条件を満たす各 k について</p><pre>dp[i][k][s_L] × dp[k+1][j][s_R] × C(j−i−1,k−i)</pre><p>を足す。C は二項係数。各操作順の最後の操作、左右それぞれの順番、混ぜ方は一意なので重複しない。答えは dp[1][N][恒等置換]。時間 O(N³)、空間 O(N²)。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+constexpr int MOD=998244353, MAXN=120;
+int dp[MAXN+1][MAXN+1][6], binom[MAXN+1][MAXN+1];
+int solve(const vector&lt;int&gt;&amp; p){
+    int n=(int)p.size();
+    if(n==1) return 1;
+    int u=find(p.begin(),p.end(),n)-p.begin();
+    int v=find(p.begin(),p.end(),1)-p.begin();
+    if(u&gt;=v) return 0;
+    vector&lt;int&gt; lane(n+1,-1);
+    for(int i=0;i&lt;n;i++){
+        if(i==u||i==v) continue;
+        int t=i&lt;u?0:(i&lt;v?1:2);
+        lane[p[i]]=t;
+        if(i&gt;0 &amp;&amp; lane[p[i-1]]==t &amp;&amp; ((p[i-1]&gt;p[i])!=(t==1))) return 0;
+    }
+    for(int i=0;i&lt;=n;i++){
+        binom[i][0]=binom[i][i]=1;
+        for(int j=1;j&lt;i;j++)
+            binom[i][j]=(binom[i-1][j-1]+binom[i-1][j])%MOD;
+    }
+    // perm[s][t] = root lane used by local lane t.
+    array&lt;int,3&gt; a{0,1,2};
+    vector&lt;array&lt;int,3&gt;&gt; perm;
+    do { perm.push_back(a); } while(next_permutation(a.begin(),a.end()));
+    int ls[6],rs[6];
+    for(int s=0;s&lt;6;s++){
+        auto l=perm[s],r=perm[s];
+        swap(l[1],l[2]); swap(r[0],r[1]);
+        ls[s]=find(perm.begin(),perm.end(),l)-perm.begin();
+        rs[s]=find(perm.begin(),perm.end(),r)-perm.begin();
+    }
+    for(int i=1;i&lt;=n;i++) fill_n(dp[i][i],6,1);
+    for(int d=1;d&lt;n;d++) for(int i=1;i+d&lt;=n;i++){
+        int j=i+d;
+        for(int s=0;s&lt;6;s++){
+            long long sum=0;
+            for(int k=i;k&lt;j;k++){
+                if(k&gt;i &amp;&amp; lane[k]!=perm[s][2]) continue;
+                if(k+1&lt;j &amp;&amp; lane[k+1]!=perm[s][0]) continue;
+                long long x=1LL*dp[i][k][ls[s]]*dp[k+1][j][rs[s]]%MOD;
+                sum+=x*binom[d-1][k-i]%MOD;
+            }
+            dp[i][j][s]=sum%MOD;
+        }
+    }
+    return dp[1][n][0];
+}
+int main(){
+    int n; cin&gt;&gt;n;
+    vector&lt;int&gt; p(n);
+    for(int&amp; x:p) cin&gt;&gt;x;
+    cout&lt;&lt;solve(p)&lt;&lt;&#x27;\n&#x27;;
+    return 0;
+}
+</code></pre></details>
+<p class="small"><strong>検証：</strong> 初回全409,113順列（N≤9）、第2試行全46,233順列（N≤8）を直接操作順列挙で照合。最大4/5形状一致、最長0.01167秒。親側150追加入力も両解と逐語解で一致。制約監査では固定の使用済み操作集合だけで2⁴⁰種類の状態を構成できる。一方、最後の反転を戻して値域の整合を確認し列全体をメモする簡潔な別解も N120 で通る（650形状を検証し最大0.0388秒）。厳密な多項式状態数の評価には3片構造が使え、上限を上げて実装を重くする必要はないため維持した。</p>
+<p class="small"><strong>既出調査：</strong> <a href="https://atcoder.jp/contests/arc216/tasks/arc216_e?lang=ja">ARC216 E Swap or Reverse</a> は値で指定する反転操作が近いが、交換も反転も任意回数で辞書順最小を求める別問題。<a href="https://atcoder.jp/contests/abc413/tasks/abc413_e?lang=ja">ABC413 E Reverse 2^i</a> は位置で定まる区間反転を任意回数使う。本問は各隣接番号ペアの反転を一度ずつ行う操作順を数える。日英で同一の出題は確認できなかったが、新規性保証ではない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
