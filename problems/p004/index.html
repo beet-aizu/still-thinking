@@ -38,6 +38,7 @@ U_N V_N</pre><h3>出力</h3><p>最小操作回数を出力してください。<
 0 1
 2 0
 0 1</pre><pre>6</pre></div>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>各辺の輸送量が決まっても、まだ届いていない石は送れない。方向ごとの追加手数は、終端の辺で送る赤・青の両方を初期在庫だけで賄える最短区間の長さから1を引いた値になる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>輸送量を決めても、操作回数は決まらない</h3>
 <p>各色について初期在庫 a<sub>i</sub>、目標在庫 b<sub>i</sub>、累積差 S<sub>i</sub>=Σ<sub>t≤i</sub>(a<sub>t</sub>−b<sub>t</sub>) とする。時計回りの辺 i→i+1 の正味輸送量 x<sub>i</sub> は保存則から S<sub>i</sub>−c と表せる。c は色ごとに独立に選ぶ。</p>

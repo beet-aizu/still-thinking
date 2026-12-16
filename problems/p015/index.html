@@ -7,6 +7,7 @@
 <h3>入出力例 2</h3><div class="examples"><pre>7 4 3</pre><pre>240</pre></div>
 <h3>入出力例 3</h3><div class="examples"><pre>4 4 4</pre><pre>144</pre></div>
 <h3>入出力例 4</h3><div class="examples"><pre>4 2 1</pre><pre>0</pre></div>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>最大値で列を切ると、その最大値を含む窓は間隔だけで判定でき、残りは値域が一つ小さい同じ問題になる。値の大小関係を保てば値自体は選び直せるので、答えは値域 M の次数 N 以下の多項式になる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <p>最大値で列を分割して母関数の漸化式を作る。ただし、長さ K 未満の列には条件がないため補正が必要になる。補正付きの漸化式を分子・分母の疎な多項式更新に変え、最後に M について補間する。</p>
 <h3>1. 最大値で分割する</h3>

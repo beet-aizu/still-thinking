@@ -167,7 +167,11 @@ def main():
             id=unpack(a)[0]
             assert unpack((root/'problems'/id/'index.html').read_text(encoding='utf-8'))[1]==a
     for p in args.add:
-        install(root,p.read_text(encoding='utf-8'))
+        body=p.read_text(encoding='utf-8')
+        id,a,*_=unpack(body)
+        if id.startswith('p') and (a.count('<details class="core-insight">')!=1 or a.index('<details class="core-insight">')>a.index('<summary>解説（ネタバレ）</summary>')):
+            raise ValueError(f"{id}: add one core-insight disclosure before the editorial")
+        install(root,body)
     solved, n = catalog(root,'problems')
     unfinished, m = catalog(root,'open')
     intro = (root/'assets/introduction.html').read_text(encoding='utf-8')

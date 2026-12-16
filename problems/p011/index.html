@@ -12,6 +12,7 @@ raaabaz
 <h3>入出力例 2</h3><div class="examples"><pre>7
 aaaaacb
 1 1 2 3 4 5</pre><pre>aaaaabc</pre></div>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>子をどちらから読むかは、最初に XY と YX の大小がつく深さだけで決まる。長さの異なる層の比較も、短い方を繰り返す周期語との比較に置き換えられる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>部分木の最適解を層に分解する</h3>
 <p>幅優先探索の文字列を、根からの深さごとの文字列の連結として考える。ある部分木に着目すると、その部分木の各深さの頂点は、全体の対応する深さの中で必ず連続して現れる。ある層で先に並ぶ頂点の子は、次の層でも先に並ぶからである。</p>
