@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>二つの知らせ | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p061" data-seconds="146" data-core-seconds="49.574" data-core-trials="2"><div class="meta"><a class="number permalink" href="#p061">#061</a><span>2026-12-17</span><span class="time">2分26秒</span></div><h2 class="problem-title">二つの知らせ</h2>
+<p>N 人が木の形につながっています。最初、人 S だけが知らせ A を知っており、人 T だけが知らせ B を知っています。</p><p>1日に、木の辺を何本か選んで同時に通話できます。同じ人がその日に参加できる通話は1回までです。各通話では、辺の一方の人からもう一方の人へ、送り手がその日の始めに知っていた知らせを<strong>一つだけ、一方向に</strong>伝えます。受け取った知らせを送れるのは翌日からであり、知った知らせを忘れることはありません。</p><p>全員が A と B の両方を知るまでに必要な最小日数を求めてください。</p><h3>制約</h3><ul><li>2 ≤ N ≤150</li><li>1 ≤ S,T ≤ N、S ≠ T</li><li>辺は頂点1,2,…,Nの木をなす。</li><li>どの頂点の次数も3以下。</li><li>実行時間制限5秒、メモリ256 MiB。</li></ul><h3>入力</h3><pre>N S T
+U_1 V_1
+...
+U_(N-1) V_(N-1)</pre><p>各行 Uᵢ Vᵢ は通話できる人の組を表します。</p><h3>出力</h3><p>最小日数を1行に出力してください。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2 1 2
+1 2</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
+<p>1 日目に 1 から 2 へ A、2 日目に 2 から 1 へ B を伝える。一度の通話で互いの知らせを交換することはできない。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 1 4
+1 2
+2 3
+3 4</pre></div><div class="sample"><h4>出力</h4><pre>4</pre></div></div>
+<p>1 日目に 1→2 に A、4→3 に B を伝える。2 日目に 2→3 に A、3 日目に 3→2 に B、4 日目に 3→4 に A と 2→1 に B を伝える。3 日で終えるには A と B が両方とも 2 日目に辺 2–3 を通る必要があり、できない。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5 2 3
+1 2
+2 3
+3 4
+4 5</pre></div><div class="sample"><h4>出力</h4><pre>5</pre></div></div>
+<p>以下で、例えば「3→4 B」は人 3 が人 4 に B を送ることを表す。</p>
+<table><tbody><tr><td>日</td><td>通話</td></tr><tr><td>1</td><td>3→4 B</td></tr><tr><td>2</td><td>2→3 A</td></tr><tr><td>3</td><td>3→2 B、4→5 B</td></tr><tr><td>4</td><td>2→1 A、3→4 A</td></tr><tr><td>5</td><td>2→1 B、4→5 A</td></tr></tbody></table>
+<p>4 日で終えるには、A と B をともに 3 日目までに人 3 から人 4 へ送る必要がある。A を受け取る通話も合わせると、人 3 の最初の 3 日は埋まる。人 3 から人 2 へ B を送れるのは早くても 4 日目なので、人 1 が B を知るのは 5 日目以降になる。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>7 1 4
+1 2
+2 3
+3 4
+2 5
+5 6
+3 7</pre></div><div class="sample"><h4>出力</h4><pre>6</pre></div></div>
+<table><tbody><tr><td>日</td><td>通話</td></tr><tr><td>1</td><td>1→2 A、4→3 B</td></tr><tr><td>2</td><td>2→5 A、3→7 B</td></tr><tr><td>3</td><td>2→3 A</td></tr><tr><td>4</td><td>3→2 B、5→6 A</td></tr><tr><td>5</td><td>2→5 B、3→7 A</td></tr><tr><td>6</td><td>2→1 B、3→4 A、5→6 B</td></tr></tbody></table>
+<p>各辺を取り除くと木は二つに分かれる。各知らせは、その辺を少なくとも 1 回通らないと反対側まで届かない。人 2 は 3 本の辺に接しているため、少なくとも 6 日は通話に参加する。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>木の中で A と B が逆向きに流れるのは S–T 間の道だけ。そこで、親から A を受け取る日を固定し、親へ B を送る日をいったん無視すると、最も早く B を受け取れる一つの解だけで、以降のほとんど全ての送信日の実現可能性が分かる。例外はこの人がすでに通話する高々数日のみ。</p></details>
+<details><summary>解説（ネタバレ）</summary><h3>木の向きと期限判定</h3><p>木を各辺で切ったとき、各知らせは発信元側から反対側へ一度は通る。頂点が各知らせを初めて受け取った通話だけ残せば十分なので、各辺を各知らせがちょうど一度通ると仮定できる。S を根とし、S–T の道を幹と呼ぶ。幹の辺を A は根から遠ざかる向き、B は逆向きに進む。幹以外では両方が根から遠ざかる。</p><p>期限 D を固定し、非根頂点ごとに親辺の A、B の通話日を指定したとき、その部分木を D 日以内に完了できるかを下からDPする。全通話日が頂点ごとに異なり、各送信日が同じ知らせの受信日より後なら、子部分木の実行は独立に合成できる。初期所持は0日目の受信とみなす。</p><h3>幹以外の枝</h3><p>二つの受信日 r&lt;s について可否を覚える。枝では A と B は対称なので、子へも先に受け取った知らせを先に送ってよい。逆なら両方を受け取った後に送信しているため、子以下で知らせの名前を丸ごと交換すればよい。さらに、子の可能な受信日の組 (a,b), a&lt;b に対し、a を早い日に変更しても可能である。子以下にはその日まで知らせがなく、先に移しても内部通話にぶつからない。b を早められるとは限らない。</p><p>この性質により子一人なら空いている最初の日 a&gt;r を使い、b&gt;max(a,s) の最初の可能な空き日を探す。二人なら一人目の a と b をそれぞれ候補の先頭3個まで試し、残りの空き日で二人目を判定すれば十分。任意の解で二人目の二日を固定し、一人目を最も早い可能な組に置き換えると、その二日で妨げられる候補の数は高々2個だからである。各 a について条件を満たす次の b の表を前計算すれば局所判定は定数時間。</p><h3>幹の例外日を修復</h3><p>幹の頂点の親からの A 受信日を x、T 側の子からの B 受信日を z、親への B 送信日を y、T 側の子への A 送信日を w とする。S では x=0 で y は不要、T では z=0 で w は不要。x,z と指定された y を固定すると、w&gt;x で T 側の子の表が可能な日を、空き日の先頭2k+1個だけ試せばよい。ここで k は枝の子の数。任意の解の枝の2k日を固定すると、それだけしか候補の w を妨げられないからである。各 w について上の枝の条件を、r=min(x,z),s=max(x,z) で判定する。</p><p>x ごとに、まず y の通話がないものとして可能な最小の z を探す。存在しなければ全て不可。存在するなら y≤z は知らせを受け取る前なので不可、一方 y&gt;z でその解に使われていない日はそのまま送信可能である。例外はこの頂点がその解ですでに通話している定数個の日だけ。その日を y に指定し、z&lt;y の範囲で探索し直すと正確な行が完成する。S では y なしで成功すればよい。</p><p>期限一つの判定は各頂点 O(D²)、全体 O(ND²)。各知らせを1日1辺ずつ順に配れば 2(N−1) 日で足りる。期限で二分探索して O(N³ log N) 時間、O(N³) 空間。次の日の表を16ビットで保持して256MiBに収まる。</p><h3>独立測定と検証</h3><p>Astra persistent 初見2試行、同一問題文：核心 49.574秒・69.057秒、全検証145.558秒・147.781秒。初回は後続の子が使う日を禁止する定数分岐とビット列による別解、2回目は掲載解。直接BFSは38,612件および3,562件、最大形状は両方5種（最長0.380秒・0.265秒）。さらに独立の逐語BFS250件で両実装が一致。日英既出検索では直接同型を特定できず。例えば<a href="https://doi.org/10.1016/j.jalgor.2005.01.002">Khullerらの複数発信元通信</a>は完全グラフ上の半二重通信を扱う関連研究で、本問は次数制限付きの木、2知らせに特化した厳密解である。</p><h3>C++17</h3><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+constexpr int V=151, M=302;
+static short nxt[V][M][M];
+struct Days {
+    int t[6],n=0;
+    bool has(int d) const {for(int i=0;i&lt;n;i++) if(t[i]==d)return true;return false;}
+    void add(int d){if(d)t[n++]=d;}
+};
+int N,S,T,D;
+vector&lt;int&gt; adj[V],side[V];
+int stem[V];
+bool init(int v,int p){
+    side[v].clear();stem[v]=0;
+    for(int c:adj[v]) if(c!=p){
+        if(init(c,v))stem[v]=c;
+        else side[v].push_back(c);
+    }
+    return stem[v]||v==T;
+}
+bool branches(int v,int k,int r,int s,Days &amp;u){
+    if(!k)return true;
+    int c=side[v][k-1],lim=2*k-1;
+    for(int a=r+1,ia=0;a&lt;=D&amp;&amp;ia&lt;lim;a++){
+        if(u.has(a))continue;
+        ia++;
+        for(int b=nxt[c][a][max(a,s)+1],ib=0;b&lt;=D&amp;&amp;ib&lt;lim;b=nxt[c][a][b+1]){
+            if(u.has(b)) continue;
+            ib++;
+            u.add(a);u.add(b);
+            if(branches(v,k-1,r,s,u))return true;
+            u.n-=2;
+        }
+    }
+    return false;
+}
+// Try a fixed pair of incoming days. y=0 means the outgoing B call is omitted.
+bool ok(int v,int x,int z,int y,Days &amp;u){
+    if(x==z|| (y&amp;&amp; (y==x||y&lt;=z)))return false;
+    u.n=0;u.add(x);u.add(z);u.add(y);
+    int c=stem[v],k=side[v].size(),r=min(x,z),s=max(x,z);
+    if(!c)return branches(v,k,r,s,u);
+    for(int w=nxt[c][z][x+1],i=0;w&lt;=D&amp;&amp;i&lt;2*k+1;w=nxt[c][z][w+1]){
+        if(u.has(w))continue;
+        i++;u.add(w);
+        if(branches(v,k,r,s,u))return true;
+        u.n--;
+    }
+    return false;
+}
+bool solve(int v){
+    auto &amp;q=nxt[v];
+    for(int c:side[v])if(!solve(c))return false;
+    if(stem[v]&amp;&amp;!solve(stem[v]))return false;
+    bool any=false;
+    if(!stem[v]&amp;&amp;v!=T){
+        for(int a=1;a&lt;=D;a++){
+            q[a][D+1]=D+1;
+            for(int b=D;b&gt;a;b--){
+                Days u;u.add(a);u.add(b);
+                if(branches(v,side[v].size(),a,b,u))q[a][b]=b,any=true;
+                else q[a][b]=q[a][b+1];
+            }
+        }
+        return any;
+    }
+    for(int y=1;y&lt;=D;y++)q[y][D+1]=D+1;
+    int lo=(v==T?0:1),hi=(v==T?0:D);
+    for(int x=(v==S?0:D);x&gt;=(v==S?0:1);x--){
+        Days u;
+        int z=lo;
+        while(z&lt;=hi&amp;&amp;!ok(v,x,z,0,u))++z;
+        if(v==S)return z&lt;=hi;
+        for(int y=1;y&lt;=D;y++){
+            bool good=(z&lt;=hi&amp;&amp;y&gt;z&amp;&amp;y!=x);
+            if(good&amp;&amp;u.has(y)){
+                good=false;
+                Days alt;
+                for(int zz=z;zz&lt;=hi&amp;&amp;zz&lt;y;zz++)if(ok(v,x,zz,y,alt)){
+                    good=true;break;
+                }
+            }
+            if(good)q[y][x]=x,any=true;
+            else q[y][x]=q[y][x+1];
+        }
+    }
+    return any;
+}
+int answer(){
+    init(S,0);
+    int l=0,h=2*(N-1);
+    while(h-l&gt;1){
+        D=(l+h)/2;
+        if(solve(S))h=D;else l=D;
+    }
+    return h;
+}
+int main(){
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    while(cin&gt;&gt;N&gt;&gt;S&gt;&gt;T){
+        for(int v=1;v&lt;=N;v++)adj[v].clear();
+        for(int i=1,a,b;i&lt;N;i++)cin&gt;&gt;a&gt;&gt;b,adj[a].push_back(b),adj[b].push_back(a);
+        cout&lt;&lt;answer()&lt;&lt;&#x27;\n&#x27;;
+    }
+}
+</code></pre></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
