@@ -5,6 +5,9 @@
   const legacy = () => {
     const link = document.getElementById(location.hash.slice(1))?.querySelector('a');
     if (link) location.replace(link.href);
+    else if (document.body.dataset.home === 'true' && /^#p\d{3,}$/.test(location.hash)) {
+      location.replace(new URL('problems/' + location.hash.slice(1) + '/', location.href));
+    }
   };
   if (document.body.dataset.home === 'true') {
     window.addEventListener('hashchange', legacy);

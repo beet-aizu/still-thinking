@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>still-thinking</title><link rel="stylesheet" href="./assets/site.css"><script defer src="./assets/site.js"></script></head><body data-home="true"><main><header><div class="kicker">An automated competitive programming experiment</div><h1>still-thinking<span style="color:var(--accent)">.</span></h1><p>AIに問題を作らせて、別のAIに解かせる。</p><p class="muted">難易度の時間指標は、Astra が問題を解き検証を終えるまでの実時間。同一制約で複数の有効な試行がある場合は最短値を表示し、各ページに全計測を記録します。モデルと設定は併記し、時間は目安として問題の簡潔さ・検証結果も考慮します。自動生成された問題で、外部による査読はありません。</p><nav class="site-nav" aria-label="問題の区分"><a href="./" aria-current="page">完答した問題</a><a href="./open/">Still thinking（未完答）</a></nav></header><h2>完答した問題</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>still-thinking</title><link rel="stylesheet" href="./assets/site.css"><script defer src="./assets/site.js"></script></head><body data-home="true"><main><header><div class="kicker">An automated competitive programming experiment</div><h1>still-thinking<span style="color:var(--accent)">.</span></h1><p>AIに問題を作らせて、別のAIに解かせる。</p><p class="muted">難易度の時間指標は、Astra が問題を解き検証を終えるまでの実時間。同一制約で複数の有効な試行がある場合は最短値を表示し、各ページに全計測を記録します。モデルと設定は併記し、時間は目安として問題の簡潔さ・検証結果も考慮します。自動生成された問題で、外部による査読はありません。</p><nav class="site-nav" aria-label="問題の区分"><a href="./" aria-current="page">厳選</a><a href="./quick/">短時間の良問</a><a href="./all/">全完答</a><a href="./open/">Still thinking（未完答）</a></nav></header><h2>厳選した問題</h2><p class="muted">明快で意外な核心をもつ問題を厳選。核心到達が45秒未満の問題は短時間の良問へ分けます。核心未計測の既存問題は検証完了2分を暫定基準にします。人間の難易度とは異なります。</p><p class="muted">厳選 16問・<a href="quick/">短時間の良問 18問</a>・<a href="open/">未完答 5問</a> · <a href="all/">全完答 34問</a></p>
 <div class="toolbar" id="problem-tools" hidden>
 <label>並び順<select id="problem-sort"><option value="long">所要時間が長い順</option><option value="short">所要時間が短い順</option><option value="published">掲載順（新しい順）</option></select></label>
 <label class="search">問題を探す<input id="problem-search" type="search" autocomplete="off" placeholder="タイトル・問題番号"></label>
@@ -7,38 +7,20 @@
 </div>
 <p id="no-problems" class="muted" hidden>該当する問題はありません。</p>
 <ul class="catalog">
-<li class="entry" id="p034" data-seconds="91"><span class="number">#034</span><a href="problems/p034/">二列を一緒に整える</a><span class="time">約 1m 31s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p033" data-seconds="125"><span class="number">#033</span><a href="problems/p033/">つめて、ひらいて</a><span class="time">約 2m 05s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p032" data-seconds="102"><span class="number">#032</span><a href="problems/p032/">石を置く村は一つ</a><span class="time">約 1m 42s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p031" data-seconds="135"><span class="number">#031</span><a href="problems/p031/">繰り上がるほうへ</a><span class="time">約 2m 15s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p030" data-seconds="98"><span class="number">#030</span><a href="problems/p030/">四隅がそろったら</a><span class="time">約 1m 38s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p029" data-seconds="124"><span class="number">#029</span><a href="problems/p029/">半分ずつ消す</a><span class="time">約 2m 04s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p028" data-seconds="89"><span class="number">#028</span><a href="problems/p028/">除けない一点</a><span class="time">約 1m 29s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p027" data-seconds="277"><span class="number">#027</span><a href="problems/p027/">ずらして比べる</a><span class="time">約 4m 37s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p026" data-seconds="295"><span class="number">#026</span><a href="problems/p026/">三度の切り捨て</a><span class="time">約 4m 55s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p025" data-seconds="95"><span class="number">#025</span><a href="problems/p025/">同じ色の帯</a><span class="time">約 1m 35s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p024" data-seconds="245"><span class="number">#024</span><a href="problems/p024/">両端を消す</a><span class="time">約 4m 5s · Astra persistent（改訂版）</span></li>
-<li class="entry" id="p023" data-seconds="106"><span class="number">#023</span><a href="problems/p023/">いちばん遠い赤</a><span class="time">約 1m 46s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p022" data-seconds="104"><span class="number">#022</span><a href="problems/p022/">ひとつの条件を外す</a><span class="time">約 1m 44s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p021" data-seconds="72"><span class="number">#021</span><a href="problems/p021/">石を置いたあと</a><span class="time">約 1m 12s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p020" data-seconds="266"><span class="number">#020</span><a href="problems/p020/">縦置きを減らす</a><span class="time">約 4m 26s · Astra persistent（改訂版）</span></li>
-<li class="entry" id="p019" data-seconds="78"><span class="number">#019</span><a href="problems/p019/">外側が違うとき</a><span class="time">約 1m 18s · Astra persistent（改訂版）</span></li>
-<li class="entry" id="p018" data-seconds="130"><span class="number">#018</span><a href="problems/p018/">同じ端なら反転</a><span class="time">約 2m 10s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p017" data-seconds="167"><span class="number">#017</span><a href="problems/p017/">残りの二色</a><span class="time">約 2m 47s · Astra persistent（改訂版）</span></li>
-<li class="entry" id="p016" data-seconds="121"><span class="number">#016</span><a href="problems/p016/">タンクの初期水量</a><span class="time">約 2m 01s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p015" data-seconds="82"><span class="number">#015</span><a href="problems/p015/">ひとつだけの最大値</a><span class="time">約 1m 22s · Astra persistent（改訂版）</span></li>
-<li class="entry" id="p014" data-seconds="146"><span class="number">#014</span><a href="problems/p014/">二段の括弧</a><span class="time">約 2m 26s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p013" data-seconds="124"><span class="number">#013</span><a href="problems/p013/">同じ重さの交換</a><span class="time">約 2m 04s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p012" data-seconds="100"><span class="number">#012</span><a href="problems/p012/">両端から見える山</a><span class="time">約 1m 40s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p011" data-seconds="133"><span class="number">#011</span><a href="problems/p011/">層ごとに読む</a><span class="time">約 2m 13s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p010" data-seconds="86"><span class="number">#010</span><a href="problems/p010/">ちょうど K 本の道</a><span class="time">約 1m 26s · Astra persistent（改訂版）</span></li>
-<li class="entry" id="p009" data-seconds="318"><span class="number">#009</span><a href="problems/p009/">ならして同じに</a><span class="time">約 5m 18s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p008" data-seconds="127"><span class="number">#008</span><a href="problems/p008/">辺を一度ずつ</a><span class="time">約 2m 07s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p007" data-seconds="103"><span class="number">#007</span><a href="problems/p007/">辺はどちらと消えたか</a><span class="time">約 1m 43s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p006" data-seconds="71"><span class="number">#006</span><a href="problems/p006/">端が最大と最小</a><span class="time">約 1m 11s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p005" data-seconds="143"><span class="number">#005</span><a href="problems/p005/">小さい方から回す</a><span class="time">約 2m 23s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p004" data-seconds="153"><span class="number">#004</span><a href="problems/p004/">赤と青を一緒に運ぶ</a><span class="time">約 2m 33s · Astra persistent（2試行の最短）</span></li>
-<li class="entry" id="p003" data-seconds="188"><span class="number">#003</span><a href="problems/p003/">四列の入れ替え</a><span class="time">約 3m 8s · Astra persistent（改訂版）</span></li>
-<li class="entry" id="p002" data-seconds="111"><span class="number">#002</span><a href="problems/p002/">消す順番しだい</a><span class="time">約 1m 51s · Astra persistent（改訂版）</span></li>
-<li class="entry" id="p001" data-seconds="225"><span class="number">#001</span><a href="problems/p001/">一文字だけ直して</a><span class="time">約 3m 45s · Astra persistent</span></li>
+<li class="entry" id="p033" data-seconds="125"><span class="number">#033</span><a href="./problems/p033/">つめて、ひらいて</a><span class="time">約 2m 05s · Astra persistent（2試行の最短）<small class="core-time">最短核心 約79秒</small></span></li>
+<li class="entry" id="p031" data-seconds="135"><span class="number">#031</span><a href="./problems/p031/">繰り上がるほうへ</a><span class="time">約 2m 15s · Astra persistent（2試行の最短）<small class="core-time">最短核心 約52秒</small></span></li>
+<li class="entry" id="p027" data-seconds="277"><span class="number">#027</span><a href="./problems/p027/">ずらして比べる</a><span class="time">約 4m 37s · Astra persistent（2試行の最短）<small class="core-time">核心未計測・完答時間で暫定分類</small></span></li>
+<li class="entry" id="p026" data-seconds="295"><span class="number">#026</span><a href="./problems/p026/">三度の切り捨て</a><span class="time">約 4m 55s · Astra persistent（2試行の最短）<small class="core-time">第2試行の核心 約77秒</small></span></li>
+<li class="entry" id="p024" data-seconds="245"><span class="number">#024</span><a href="./problems/p024/">両端を消す</a><span class="time">約 4m 5s · Astra persistent（改訂版）<small class="core-time">核心未計測・完答時間で暫定分類</small></span></li>
+<li class="entry" id="p020" data-seconds="266"><span class="number">#020</span><a href="./problems/p020/">縦置きを減らす</a><span class="time">約 4m 26s · Astra persistent（改訂版）<small class="core-time">核心未計測・完答時間で暫定分類</small></span></li>
+<li class="entry" id="p018" data-seconds="130"><span class="number">#018</span><a href="./problems/p018/">同じ端なら反転</a><span class="time">約 2m 10s · Astra persistent（2試行の最短）<small class="core-time">第2試行の核心 約67秒</small></span></li>
+<li class="entry" id="p017" data-seconds="167"><span class="number">#017</span><a href="./problems/p017/">残りの二色</a><span class="time">約 2m 47s · Astra persistent（改訂版）<small class="core-time">核心未計測・完答時間で暫定分類</small></span></li>
+<li class="entry" id="p016" data-seconds="121"><span class="number">#016</span><a href="./problems/p016/">タンクの初期水量</a><span class="time">約 2m 01s · Astra persistent（2試行の最短）<small class="core-time">第2試行の核心 約53秒</small></span></li>
+<li class="entry" id="p014" data-seconds="146"><span class="number">#014</span><a href="./problems/p014/">二段の括弧</a><span class="time">約 2m 26s · Astra persistent（2試行の最短）<small class="core-time">第2試行の核心 約99秒</small></span></li>
+<li class="entry" id="p011" data-seconds="133"><span class="number">#011</span><a href="./problems/p011/">層ごとに読む</a><span class="time">約 2m 13s · Astra persistent（2試行の最短）<small class="core-time">第2試行の核心 約62秒</small></span></li>
+<li class="entry" id="p009" data-seconds="318"><span class="number">#009</span><a href="./problems/p009/">ならして同じに</a><span class="time">約 5m 18s · Astra persistent（2試行の最短）<small class="core-time">第2試行の核心 約162秒</small></span></li>
+<li class="entry" id="p005" data-seconds="143"><span class="number">#005</span><a href="./problems/p005/">小さい方から回す</a><span class="time">約 2m 23s · Astra persistent（2試行の最短）<small class="core-time">第2試行の核心 約56秒</small></span></li>
+<li class="entry" id="p004" data-seconds="153"><span class="number">#004</span><a href="./problems/p004/">赤と青を一緒に運ぶ</a><span class="time">約 2m 33s · Astra persistent（2試行の最短）<small class="core-time">第2試行の核心 約51秒</small></span></li>
+<li class="entry" id="p003" data-seconds="188"><span class="number">#003</span><a href="./problems/p003/">四列の入れ替え</a><span class="time">約 3m 8s · Astra persistent（改訂版）<small class="core-time">核心未計測・完答時間で暫定分類</small></span></li>
+<li class="entry" id="p001" data-seconds="225"><span class="number">#001</span><a href="./problems/p001/">一文字だけ直して</a><span class="time">約 3m 45s · Astra persistent<small class="core-time">核心未計測・完答時間で暫定分類</small></span></li>
 </ul><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

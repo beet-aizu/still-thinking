@@ -1,0 +1,98 @@
+{
+  "p004": {
+    "core_seconds": 51.0,
+    "scope": "second"
+  },
+  "p006": {
+    "core_seconds": 25.1,
+    "scope": "second"
+  },
+  "p005": {
+    "core_seconds": 56.013,
+    "scope": "second"
+  },
+  "p007": {
+    "core_seconds": 7.765,
+    "scope": "second"
+  },
+  "p008": {
+    "core_seconds": 20.317,
+    "scope": "second"
+  },
+  "p011": {
+    "core_seconds": 62.499,
+    "scope": "second"
+  },
+  "p009": {
+    "core_seconds": 162.0,
+    "scope": "second"
+  },
+  "p012": {
+    "core_seconds": 18.435,
+    "scope": "second"
+  },
+  "p013": {
+    "core_seconds": 44.17,
+    "scope": "second"
+  },
+  "p014": {
+    "core_seconds": 99.0,
+    "scope": "second"
+  },
+  "p016": {
+    "core_seconds": 53.29,
+    "scope": "second"
+  },
+  "p018": {
+    "core_seconds": 67.0,
+    "scope": "second"
+  },
+  "p021": {
+    "core_seconds": 15.0,
+    "scope": "second"
+  },
+  "p022": {
+    "core_seconds": 10.18,
+    "scope": "second"
+  },
+  "p023": {
+    "core_seconds": 7.48,
+    "scope": "second"
+  },
+  "p025": {
+    "core_seconds": 5.068,
+    "scope": "second"
+  },
+  "p026": {
+    "core_seconds": 77.427,
+    "scope": "second"
+  },
+  "p028": {
+    "core_seconds": 41.19,
+    "scope": "second"
+  },
+  "p029": {
+    "core_seconds": 40.353,
+    "scope": "second"
+  },
+  "p030": {
+    "core_seconds": 39.367,
+    "scope": "min"
+  },
+  "p031": {
+    "core_seconds": 52.069,
+    "scope": "min"
+  },
+  "p032": {
+    "core_seconds": 34.517,
+    "scope": "min"
+  },
+  "p033": {
+    "core_seconds": 78.702,
+    "scope": "min"
+  },
+  "p034": {
+    "core_seconds": 34.631,
+    "scope": "min"
+  }
+}
