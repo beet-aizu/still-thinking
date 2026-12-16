@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小さい方が残る | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p035" data-seconds="124" data-core-seconds="51.786"><div class="meta"><a class="number permalink" href="#p035">#035</a><span>2026-12-16</span><span class="time">約 2m 04s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">小さい方が残る</h2>
+<p>長さ N の非負整数列 A があります。列の長さが 2 以上である間、隣り合う二つの数の組を一様ランダムに一つ選びます。選んだ数が x,y なら、得点に xy を足し、その二つを小さい方の数 min(x,y) 一つで置き換えます。</p><p>列が一つの数になるまでに得る総得点の期待値を、998244353 を法として求めてください。期待値が既約分数 p/q なら、p·q⁻¹ を法 998244353 で出力します。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 100000</li><li>0 ≤ Aᵢ ≤ 10⁹</li><li>入力はすべて整数。</li></ul>
+<h3>入力</h3><pre>N
+A₁ A₂ … Aₙ</pre><h3>出力</h3><p>答えを1行に出力。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>1
+7</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+1 2 3</pre></div><div class="sample"><h4>出力</h4><pre>499122183</pre></div></div><h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
+4 2 7 1 6</pre></div><div class="sample"><h4>出力</h4><pre>166374084</pre></div></div><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心約52秒、証明約61秒、実装・全例一致約96秒、検証完了123.794秒。第2試行：核心107.649秒、証明136.311秒、実装・全例一致176.765秒、検証完了207.311秒。いずれも過去情報の認識なしと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>どの区間が合体するかではなく、どの二つの元要素が最後まで生き残って出会うかを数える。出会う確率が「逆数4項」の差に分離でき、まとめて畳み込みで計算できる。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>境界をランダムに消す</h3><p>添字は0始まりとする。各元要素の優先順位を (値,元添字) の辞書順で定め、現在の塊の代表はその中で最も優先度の高い（小さい）元要素とする。同値の場合の区別は得点を変えない。</p>
+<p>元の N−1 本の境界は、消去されるまでは隣接する二つの塊の間に存在する。従って操作は、各境界に独立な [0,1] の一様乱数時刻を割り当て、時刻順に消すのと同値。各時点で隣接対が一様に選ばれる。</p>
+<h3>代表どうしが出会う確率</h3><p>期待値の線形性から、元要素 i,j が二つの塊の代表として合体する確率に AᵢAⱼ を掛けて加算すればよい。左代表 i の方が右代表 j より優先される場合を考える。Lᵢ,Rᵢ を i より優先度の高い左右の最寄り位置（なければ −1,N）とし、単調スタックで求める。</p>
+<p>i&lt;j&lt;Rᵢ が必要である。間に i より優先される要素があれば、最後の境界を消す直前にはそれがどちらかの塊に含まれてしまう。この条件下では i≤Lⱼ&lt;j。境界 k は k と k+1 の間とする。i,j の間で最後に消える境界 k が Lⱼ≤k&lt;j なら、両者の代表資格を内部では保てる。これより左なら j の塊に j より優先度が高い要素が入ってしまう。</p>
+<p>外側については、Lᵢ が存在するなら Lᵢ から i までの境界に、Rⱼ が存在するなら j から Rⱼ までの境界に、それぞれ時刻 t の時点で未消去の境界が1つ以上必要十分。d=j−i、u=i−Lᵢ、v=Rⱼ−j とする。固定した k が時刻 t に消えるときの条件の確率は、互いに異なる境界を使うので</p><pre>t^(d−1) (1−t^u) (1−t^v)</pre><p>となる。外側の相手が存在しない場合は対応する括弧を1とする。t を0から1まで積分し、排反な k の候補 j−Lⱼ 個を足すと、合併確率は</p><pre>(j−Lⱼ) [1/(j−i) − 1/(j−Lᵢ)
+         − 1/(Rⱼ−i) + 1/(Rⱼ−Lᵢ)]</pre>
+<p>存在しない Lᵢ,Rⱼ を含む項は0。各分母は N 未満の正整数なので法998244353で逆元が存在する。右代表の方が小さい場合は元の優先順位を保持したまま列を反転して同様に数える。</p>
+<h3>畳み込みで高速化</h3><p>j の添字を長さ B のブロックに分ける。一つの i の寄与範囲は [i+1,Rᵢ)。ブロックと一部だけ交わる場合は直接足す。各 i でそのようなブロックは高々2個。</p>
+<p>ブロック全体を覆う i の寄与はまとめて計算できる。配列 f を0で初期化し、各 i について f[i] に Aᵢ を加え、Lᵢ が存在する場合は f[Lᵢ] から Aᵢ を引く。K[d]=1/d (1≤d&lt;N)、他を0とし F=f*K を畳み込みで求める。逆数4項の形から各 j の加算量は</p><pre>(j−Lⱼ) Aⱼ (F[j]−F[Rⱼ])</pre><p>となる。Rⱼ が存在しなければ F[Rⱼ]=0 とみなす。非零の f の添字はすべてブロック先頭より小さく、j,Rⱼ よりも小さいため、必要な差は1以上 N 未満。長さ N 以上の最小2冪で巡回NTTをしても折り返しによる誤差はない（必要な2冪は2¹⁷以下）。</p>
+<p>部分的に交差する箇所を足す時間は O(NB)、各ブロックの走査と畳み込みは O(N log N) なので、B=Θ(√(N log N)) とすれば O(N√(N log N)) 時間、O(N) 空間となる。N=1 の答えは0。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using u=unsigned; using U=uint64_t;
+const u P=998244353;
+u add(u a,u b){a+=b;return a&gt;=P?a-P:a;}
+u sub(u a,u b){return a&gt;=b?a-b:a+P-b;}
+u mul(u a,u b){return U(a)*b%P;}
+u pw(u a,u e){u r=1;while(e){if(e&amp;1)r=mul(r,a);a=mul(a,a);e&gt;&gt;=1;}return r;}
+struct Conv {
+ int m=1;
+ vector&lt;u&gt; w,k;
+ void forward(vector&lt;u&gt;&amp;a){
+    for(int h=m/2;h;h&gt;&gt;=1)
+     for(int i=0;i&lt;m;i+=2*h)
+      for(int j=0;j&lt;h;j++){
+        u x=a[i+j],y=a[i+j+h];
+        a[i+j]=add(x,y);a[i+j+h]=mul(sub(x,y),w[h+j]);
+      }
+ }
+ Conv(int n,const vector&lt;u&gt;&amp;inv){
+   while(m&lt;n)m*=2;
+   w.resize(m);k.resize(m);
+   for(int h=1;h&lt;m;h*=2){
+     u z=pw(3,(P-1)/(2*h));w[h]=1;
+     for(int j=1;j&lt;h;j++)w[h+j]=mul(w[h+j-1],z);
+   }
+   u t=pw(m,P-2);
+   for(int i=1;i&lt;n;i++)k[i]=mul(inv[i],t);
+   forward(k);
+ }
+ void run(vector&lt;u&gt;&amp;a){
+   forward(a);
+   for(int i=0;i&lt;m;i++)a[i]=mul(a[i],k[i]);
+   for(int h=1;h&lt;m;h*=2)
+    for(int i=0;i&lt;m;i+=2*h)
+     for(int j=0;j&lt;h;j++){
+       u x=a[i+j],y=mul(a[i+j+h],w[h+j]);
+       a[i+j]=add(x,y);a[i+j+h]=sub(x,y);
+     }
+   reverse(a.begin()+1,a.end());
+ }
+};
+u solve(vector&lt;int&gt;a){
+ int n=a.size();if(n==1)return 0;
+ int B=int(sqrt(n*log2(n))*1.15)+1;
+ vector&lt;u&gt; inv(n);inv[1]=1;
+ for(int i=2;i&lt;n;i++)inv[i]=P-mul(P/i,inv[P%i]);
+ Conv cv(n,inv);
+ u ans=0;
+ for(int rev=0;rev&lt;2;rev++,reverse(a.begin(),a.end())){
+   vector&lt;int&gt; L(n,-1),R(n,n),st;
+   vector&lt;u&gt; W(n),f(cv.m);
+   for(int i=0;i&lt;n;i++){
+     while(!st.empty()&amp;&amp;(a[st.back()]&gt;a[i]||(rev&amp;&amp;a[st.back()]==a[i]))){
+       R[st.back()]=i;st.pop_back();
+     }
+     if(!st.empty())L[i]=st.back();
+     st.push_back(i);
+     W[i]=mul(i-L[i],a[i]);
+   }
+   for(int l=0;l&lt;n;l+=B){
+     int r=min(n,l+B);
+     fill(f.begin(),f.end(),0);bool any=false;
+     for(int i=0;i&lt;r;i++){
+       int x=max(l,i+1),y=min(r,R[i]);
+       if(x&gt;=y||!a[i])continue;
+       u ai=a[i]%P;
+       int p=L[i];
+       if(x==l&amp;&amp;y==r){
+         f[i]=add(f[i],ai);
+         if(p&gt;=0)f[p]=sub(f[p],ai);
+         any=true;continue;
+       }
+       U t=0;
+       for(int j=x;j&lt;y;j++){
+         u d=2*P+inv[j-i]-(p&gt;=0?inv[j-p]:0);
+         if(R[j]&lt;n)d=d-inv[R[j]-i]+(p&gt;=0?inv[R[j]-p]:0);
+         t+=U(d)*W[j];
+         if((j&amp;3)==3)t%=P;
+       }
+       ans=add(ans,mul(ai,t%P));
+     }
+     if(any){
+        cv.run(f);
+        for(int j=l;j&lt;r;j++)
+          ans=add(ans,mul(W[j],sub(f[j],R[j]==n?0:f[R[j]])));
+     }
+   }
+ }
+ return ans;
+}
+#ifndef TEST
+int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;cin&gt;&gt;n;vector&lt;int&gt;a(n);for(int&amp;x:a)cin&gt;&gt;x;cout&lt;&lt;solve(a)&lt;&lt;&quot;\n&quot;;}
+#endif
+</code></pre></details></details><p class="small">検証：作問側の逐語22,544件と別の二次式225件、両独立ソルバーは各5,279件（元操作の再帰3,279、区間DP2,000）に一致。最大4形状以上を各々検証。既出調査：<a href="https://qoj.ac/problem/24750">Kick Start 2020 Round G Merge Cards</a> は隣接対の和を得点・新しい値にする別問題、<a href="https://usaco.org/index.php?cpid=1381&page=viewproblem2">USACO Merging Cells</a> は合体後のサイズとラベルを扱う問題。数の最小値を残し積を加点する本問とは異なる。日英検索で同一設定は未発見（網羅的保証ではない）。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
