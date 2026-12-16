@@ -95,17 +95,19 @@ def catalog(root, base, tier=None, prefix='./'):
             c = re.search(r'\bdata-core-seconds="([0-9.]+)"', tag)
             meta = selection.get(id, {})
             core = float(c.group(1)) if c else meta.get('core_seconds')
-            scope = 'min' if c else meta.get('scope')
-            collection = ('quick' if core < 45 else 'selected') if core is not None else ('quick' if sec and int(sec)<120 else 'selected')
+            trials = re.search(r'\bdata-core-trials="(\d+)"', tag)
+            scope = ('first' if trials and int(trials.group(1)) == 1 else 'min') if c else meta.get('scope')
+            variant = re.search(r'\bdata-variant-of="(p\d{3,})"', tag)
+            collection = 'variant' if variant else (('quick' if core < 45 else 'selected') if core is not None else ('quick' if sec and int(sec)<120 else 'selected'))
             if tier and tier != 'all' and tier != collection:
                 continue
             if core is not None:
-                label = '最短核心' if scope == 'min' else '第2試行の核心'
+                label = {'min':'最短核心','first':'初回核心（1試行）'}.get(scope,'第2試行の核心')
                 detail = f'<small class="core-time">{label} 約{round(core)}秒</small>'
             else:
                 detail = '<small class="core-time">核心未計測・完答時間で暫定分類</small>'
             if tier == 'all':
-                detail += '<small class="core-time">' + ('短時間の良問' if collection=='quick' else '厳選') + '</small>'
+                detail += '<small class="core-time">' + {'quick':'短時間の良問','selected':'厳選','variant':'同型変種'}[collection] + '</small>'
         rows.append(f'<li class="entry" id="{id}"{stamp}><span class="number">#{id[1:] if kind=="p" else id}</span>'
                     f'<a href="{target}">{escape(title)}</a><span class="time">{escape(time)}{detail}</span></li>')
     return '<ul class="catalog">\n'+'\n'.join(rows)+'\n</ul>', len(rows)
@@ -142,15 +144,16 @@ def main():
     quick, q = catalog(root,'problems','quick','../')
     all_solved, total = catalog(root,'problems','all','../')
     unfinished, m = catalog(root,'open')
-    assert n+q == total
+    variants = total-n-q
+    assert variants >= 0
     intro = (root/'assets/introduction.html').read_text(encoding='utf-8')
-    split = '<p class="muted">明快で意外な核心をもつ問題を厳選。核心到達が45秒未満の問題は短時間の良問へ分けます。核心未計測の既存問題は検証完了2分を暫定基準にします。人間の難易度とは異なります。</p>'
-    counts = f'<p class="muted">厳選 {n}問・<a href="quick/">短時間の良問 {q}問</a>・<a href="open/">未完答 {m}問</a> · <a href="all/">全完答 {total}問</a></p>'
+    split = '<p class="muted">明快で意外な核心をもつ問題を厳選。核心到達が45秒未満の問題は短時間の良問へ分けます。核心未計測の既存問題は検証完了2分を暫定基準にします。同型変種は全完答にのみ残します。人間の難易度とは異なります。</p>'
+    counts = f'<p class="muted">厳選 {n}問・<a href="quick/">短時間の良問 {q}問</a>・<a href="open/">未完答 {m}問</a> · <a href="all/">全完答 {total}問（同型変種 {variants}問を含む）</a></p>'
     write(root/'index.html',page('still-thinking',intro+nav('./','selected')+'</header>'
                                 +'<h2>厳選した問題</h2>'+split+counts+TOOLBAR+selected,js=True,home=True))
     for folder,title,body,current,desc in [
         ('quick','短時間の良問',quick,'quick','Astra が短時間で核心に至ったものの、問題設定や発見に価値がある完答問題。'),
-        ('all','全完答問題',all_solved,'all','厳選と短時間の良問をまとめて検索・並べ替えできます。')]:
+        ('all','全完答問題',all_solved,'all','厳選・短時間の良問・同型変種をまとめて検索・並べ替えできます。')]:
         write(root/folder/'index.html',page(title+' | still-thinking',
             f'<header><h1>{title}</h1><p>{desc}</p>'+nav('../',current)+'</header>'+split+TOOLBAR+body,'../',js=True))
     empty = '<p class="muted">未完答の掲載問題はまだありません。</p>' if not m else ''
@@ -165,7 +168,7 @@ def main():
             if old != new:
                 assert unpack(old)[1]==unpack(new)[1]
                 write(path,new)
-    print(f'{n} selected, {q} quick, {total} solved total, {m} unfinished problems')
+    print(f'{n} selected, {q} quick, {variants} variants, {total} solved total, {m} unfinished problems')
 
 if __name__=='__main__':
     main()
