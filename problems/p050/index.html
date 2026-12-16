@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>四つの階の足あと | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p050" data-seconds="71" data-core-seconds="16.633"><div class="meta"><a class="number permalink" href="#p050">#050</a><span>2026-12-16</span><span class="time">約 1m 11s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">四つの階の足あと</h2>
+<p>1階から4階までの建物がある。ある人が1階から出発して、階段を使って4階まで移動した。移動の記録は長さ N の文字列 S であり、<code>U</code> は1階上へ、<code>D</code> は1階下へ移動したことを表す。</p><p>二人がこの記録を使って、次の操作を交互に行う。</p><ul><li>今の記録から、出発時と到着時の階が同じであるような、空でない連続した移動を選ぶ。その部分を削除して、削除前後に残った部分をつなぐ。</li></ul><p>操作できない人が負けである。二人が最善を尽くすとき、先手が勝てる最初の操作は何通りあるか。削除後の記録が同じでも、選ぶ区間が異なれば別の操作と数える。</p>
+<h3>制約</h3><ul><li>3 ≤ N ≤ 200000</li><li>S は長さ N の <code>U</code> と <code>D</code> からなる文字列。</li><li>記録通りに1階から移動すると、常に1階から4階の間にいて、最後に4階に到着する。</li></ul><h3>入力</h3><pre>N
+S</pre><h3>出力</h3><p>先手が勝てる最初の操作の個数を出力せよ。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
+UDUUU</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><p>最初の2歩を削除しても、2歩目から3歩目までを削除しても、<code>UUU</code> となって後手は操作できない。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>13
+UDUUUDDDUUUDU</pre></div><div class="sample"><h4>出力</h4><pre>6</pre></div></div><p>勝てる削除区間は1始まりで [2,7]、[3,8]、[4,9]、[5,10]、[6,11]、[7,12] の六つ。どれも <code>UDUUUDU</code> となるが、区間が違うので別々に数える。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>7
+UDUUUDU</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div><p>最初の1階・2階の往復か最後の3階・4階の往復を消せるが、どちらを選んでも後手が残りの往復を消せる。先手に勝てる手はない。</p>
+<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心約16.633秒、証明28.771秒、実装・全例一致52.233秒、検証完了70.860秒。第2試行：核心・証明約28.586秒、実装・全例一致52.518秒、検証完了79.385秒。いずれも事前認識なしと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>中央の2階・3階間を一度だけ通る局面は、上下の往復数を山とする2山Nim。複数回通過する局面でも、中央をまとめて消す一手で上下の山を等しくできる。したがって負け形は一種類の対称形だけになる。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>中央の階段の通過回数を見る</h3><p>2階と3階の間の通過を「中央通過」と呼ぶ。最初と最後の中央通過は必ず上向き。最初の直前までの歩き方は U(DU)<sup>x</sup>、最後の直後から終点までは (UD)<sup>y</sup>U で、x,y は両側の往復回数である。</p>
+<p>中央通過が1回だけなら、前半は1階・2階、後半は3階・4階のみを訪れるので、合法な操作はどちらか一方の往復を減らすことに等しい。2山Nimなので x=y がちょうど負け形。不等なら大きい側を小さい側に揃えられ、等しい形からは等しい形に移れない。</p>
+<p>中央通過が3回以上なら、x≥y の場合、最初の U の後に DU を y 回終えた2階から、最後の中央通過直前の2階までを消す。中央通過は最後の1回だけになり、左右の往復数が y で揃う。x&lt;y の場合も対称に、最初の中央通過直後の3階から、最後の中央通過後に UD を y−x 回終えた3階までを消す。いずれも非空の合法手で等しい二山の局面ができる。そのため中央通過が複数回の局面は必ず勝ち。</p>
+<p>よって負け形は T(k)=(UD)<sup>k</sup> UUU (DU)<sup>k</sup> のみである。k=0 は何も削除できない終局。</p>
+<h3>勝てる最初の削除区間を線形に数える</h3><p>勝つには一手で負け形 T(k) にすればよい。唯一残る中央通過が削除区間の左にあれば最初の中央通過で k=x、右にあれば最後の中央通過で k=y。よって候補は高々二つ（x=y なら一つ）。</p><p>候補 T(k) の長さを m=4k+3 とする。m≥N なら非空の削除では作れない。S と T(k) の最長共通接頭辞の長さを l、最長共通接尾辞を r とする。残す左側の長さを i とすると、残り m−i を右側で一致させる条件は m−r≤i≤l。どちらの文字列の変位も3なので、その間の削除区間の変位は0、従って合法。区間と i が1対1に対応するから max(0,l+r−m+1) 通り。x,y の候補を重複なく調べて足す。時間 O(N)、空間 O(N)。</p>
+<pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+long long solve(const string &amp;s) {
+    int n=s.size(), h=1, first=-1, last=-1;
+    for (int i=0; i&lt;n; i++) {
+        if (h==2 &amp;&amp; s[i]==&#x27;U&#x27;) {
+            if (first&lt;0) first=i;
+            last=i;
+        }
+        h += s[i]==&#x27;U&#x27; ? 1 : -1;
+    }
+    int x=(first-1)/2, y=(n-last-2)/2;
+    long long ans=0;
+    for (int k : set&lt;int&gt;{x,y}) {
+        int m=4*k+3;
+        if (m&gt;=n) continue;
+        string t;
+        t.reserve(m);
+        for (int i=0; i&lt;k; i++) t+=&quot;UD&quot;;
+        t+=&quot;UUU&quot;;
+        for (int i=0; i&lt;k; i++) t+=&quot;DU&quot;;
+        int l=0,r=0;
+        while (l&lt;m &amp;&amp; s[l]==t[l]) ++l;
+        while (r&lt;m &amp;&amp; s[n-1-r]==t[m-1-r]) ++r;
+        ans+=max(0,l+r-m+1);
+    }
+    return ans;
+}
+
+#ifndef CHECK
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n; string s;
+    cin&gt;&gt;n&gt;&gt;s;
+    cout&lt;&lt;solve(s)&lt;&lt;&#x27;\n&#x27;;
+}
+#endif
+</code></pre>
+<p>初回の全長21以下の合法10,945記録、第2試行の全長23以下の合法28,656記録に対し、全合法削除を再帰する直接対戦と一致。最大4形状・3形状をそれぞれ検証、さらに別途長さ25の100記録で両解と直接再帰が一致。4階という制約は中央通過を1回にしたとき両側がただ一つの階段の往復になるために必要であり、5階では「複数中央通過なら必勝」という同様の命題は成立しない。</p>
+<p class="small">日英で閉じた部分歩行を削除するゲームの類題を検索した。標準の2山Nimは帰着先だが、4階の歩行全体を負け形へ還元する操作と初手区間の数え上げを同時に求める同一出題は確認していない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
