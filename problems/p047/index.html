@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小さい組の代表 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p047" data-seconds="82" data-core-seconds="17.531"><div class="meta"><a class="number permalink" href="#p047">#047</a><span>2026-12-16</span><span class="time">約 1m 22s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">小さい組の代表</h2>
+<p>N 人が、N−1 本のひもで木の形につながっている。はじめは一人ずつの組に分かれ、自分が自分の組の代表である。</p><p>まだ選ばれていないひもを一様ランダムに一本選ぶ。その両端の人が属する二つの組を一つにし、人数の少なかった組の代表を新しい組の代表にする。人数が同じなら、二人の代表のどちらかをそれぞれ確率1/2で選ぶ。この選択はそれまでの乱択と独立である。</p><p>すべてのひもを選んだとき、人1が代表である確率を求めよ。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 400</li><li>ひもは1から N までの番号の人を頂点とする木の辺である。</li><li>実行時間制限2秒、メモリ制限256 MiB。</li></ul>
+<h3>入力</h3><pre>N
+u_1 v_1
+...
+u_{N-1} v_{N-1}</pre><p>u_i,v_i はひも i の両端の人の番号。</p>
+<h3>出力</h3><p>求める確率を既約分数 p/q とするとき、p q<sup>−1</sup> を 998244353 で割った余りを出力せよ。与えられた制約のもとで q は 998244353 の倍数にならない。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+1 2
+1 3
+3 4</pre></div><div class="sample"><h4>出力</h4><pre>582309206</pre></div></div><p>人1が代表になれるのは、ひも (1,3) を最後に選んだときだけである。この場合、組 {1,2} の代表になり、さらに最後の同人数の選択でも残る確率は1/4である。よって答えの確率は1/12である。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
+1 2
+1 3
+2 4
+2 5
+1 6</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
+1 2
+1 3
+2 4
+2 5
+3 6</pre></div><div class="sample"><h4>出力</h4><pre>149736653</pre></div></div>
+<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心30.088秒、証明37.498秒、実装・全例一致61.849秒、検証完了87.643秒。第2試行：核心17.531秒、証明31.901秒、実装・全例一致57.243秒、検証完了81.600秒。いずれも事前認識なしと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>最後の辺から逆に考えると、残したい側は半分以下でなければならない。捨てる側の部分木は全部一本の祖先鎖上にあるので、残る人数ごとに候補は高々一つ。このため、メモ化もせず素直に再帰するだけで間に合う。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>最後の合併を最初に決める</h3><p>人1を根とする現在の木 T の頂点数を n とし、成功確率を p(T) とする。n=1なら1。n&gt;1の場合、最後に選んだ辺 e は一様である。e の削除で根を含む木 R_e ができ、その大きさを r_e とする。最後の辺を固定した条件下でも R_e 内部の辺の相対順序は一様で、相手側の代表が誰かは関係しない。</p><p>人1が最後に代表となるには、直前に R_e の代表であり、最後の合併を生き残る必要がある。重み w(r,n) を 2r&lt;n なら1、2r=n なら1/2、2r&gt;n なら0とすると、<br>p(T) = Σ_e w(r_e,n) p(R_e) / (n−1)。<br>必要な除数は2と1〜399だけなので法の下で逆元を持つ。</p>
+<h3>再帰の枝が少ない理由</h3><p>重みが非零の候補では、捨てる側は n/2 以上の、根を含まない部分木である。このような二つの根付き部分木が互いに素なら、合計で n 頂点以上なのに根を含まないため矛盾する。従って候補は真の包含で並び、同サイズのものはない。残る人数 r≤⌊n/2⌋ の各値につき高々一つしか再帰しない。</p><p>頂点走査の総量を W(n) で上から抑えると、W(n)=n+Σ_{1≤r≤⌊n/2⌋} W(r)。W(1)=1。この値は N=400 で19,829,542であり、端を根にしたパスでは等号となる。全呼出数の同様の上界は7,389,572回。部分集合に対する通常の指数探索とは大きく異なり、再帰にメモ化は要らない。一般の N で多項式時間であると主張しているわけではない。</p>
+<h3>毎回の処理を線形にする</h3><p>木を DFS 先行順に並べ、深さだけを配列に持つ。位置 i の部分木は i から右に伸ばし、初めて深さが i 以下の位置 j の直前まで。各 j は右からの単調スタックでまとめて O(n) 時間で求まる。部分木を切るには区間 [i,j) を除いた深さ配列を次の再帰へ渡すだけでよい。コピーの費用は再帰先の長さに比例するので W(n) の評価内。時間 O(W(N))、再帰の深さ O(log N)。実装は各段で固定長配列を持つため O(N log N) 空間で、長さに合わせた配列なら合計 O(N)。</p>
+<pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+constexpr int P=998244353, M=405;
+int invs[M], d[M], ptr;
+vector&lt;int&gt; g[M];
+void dfs(int u,int p,int h){
+    d[ptr++]=h;
+    for(int v:g[u]) if(v!=p) dfs(v,u,h+1);
+}
+int calc(const int* a,int n){
+    if(n==1) return 1;
+    int stack[M], top=0, b[M];
+    stack[0]=n;
+    long long ret=0;
+    for(int i=n-1;i&gt;=1;i--){
+        while(top &amp;&amp; a[stack[top]]&gt;a[i]) --top;
+        int j=stack[top];
+        stack[++top]=i;
+        int k=n-(j-i);
+        if(k*2&gt;n) continue;
+        copy(a,a+i,b);
+        copy(a+j,a+n,b+i);
+        int t=calc(b,k);
+        if(k*2==n) t=(long long)t*((P+1)/2)%P;
+        ret+=t;
+    }
+    return ret%P*invs[n-1]%P;
+}
+int solve(int n){
+    ptr=0;
+    dfs(1,0,0);
+    invs[1]=1;
+    for(int i=2;i&lt;n;++i) invs[i]=P-(long long)(P/i)*invs[P%i]%P;
+    return calc(d,n);
+}
+#ifndef CHECK_TEST
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n;
+    cin&gt;&gt;n;
+    for(int i=1,u,v;i&lt;n;i++){
+        cin&gt;&gt;u&gt;&gt;v;
+        g[u].push_back(v);
+        g[v].push_back(u);
+    }
+    cout&lt;&lt;solve(n)&lt;&lt;&#x27;\n&#x27;;
+}
+#endif
+</code></pre>
+<p>両盲検とも N≤7 の全18,249ラベル付き木について全12,259,664辺順列を順方向に合併して照合。最大3形状で一致し、端根パスは初回0.065秒、第2試行0.060秒。別途132入力を順方向部分集合DPで比較し、両解一致。作問側も1,074件と最大8形状を確認。N400の上限はこの数学的な再帰量から選んだ値で、ハッシュやメモ化は不要。</p>
+<p class="small">類題確認：<a href="https://atcoder.jp/contests/dwacon6th-final-open/tasks/dwacon6th_final_c?lang=en">Dwango Tree Shrinking</a> は一様辺縮約の次数積得点の期待値。<a href="https://atcoder.jp/contests/abc314/tasks/abc314_f">ABC314 F A Certain Game</a> は指定された合併順でチーム勝利数の期待値。本問の小さい組の代表の生存確率と逆向き半減の再帰は異なる。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
