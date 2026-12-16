@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>最短の敷き直し | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p058" data-seconds="121" data-core-seconds="48.127" data-core-trials="2"><div class="meta"><a class="number permalink" href="#p058">#058</a><span>2026-12-17</span><span class="time">2分01秒</span></div><h2 class="problem-title">最短の敷き直し</h2>
+<p>4 行 N 列の長方形の床が、1×2 のドミノで隙間なく敷き詰められています。1回の操作で、縦置きのドミノ二枚が並んで覆っている 2×2 の正方形を、横置きのドミノ二枚で敷き直せます。逆に、横置き二枚を縦置き二枚に敷き直すこともできます。</p>
+<p>すべてのドミノを横置きにしたいです。必要な操作回数の最小値を K とします。</p><p>ちょうど K 回で目標に達する手順の中で、途中に縦置きになっているドミノの枚数の最大値をできるだけ小さくしてください。最初の配置と最後の配置も最大値を取る対象に含めます。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 200000。N は偶数。</li><li>入力は床の正しい敷き詰めを表す。</li><li>実行時間制限3秒、メモリ512 MiB。</li></ul>
+<h3>入力</h3><pre>N
+S_1
+S_2
+S_3
+S_4</pre><p>Sᵢ は長さ N の文字列です。j 文字目は、上から i 行目、左から j 列目のマスと同じドミノに属するもう一方のマスの方向を表します。<code>U</code>、<code>D</code>、<code>L</code>、<code>R</code> はそれぞれ上、下、左、右です。</p>
+<h3>出力</h3><p>最小の操作回数 K と、ちょうど K 回で目標に達する手順での縦置き枚数の最大値の最小を、この順に空白区切りで出力してください。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
+RL
+RL
+RL
+RL</pre></div><div class="sample"><h4>出力</h4><pre>0 0</pre></div></div><p>すでにすべて横置きです。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
+DD
+UU
+RL
+RL</pre></div><div class="sample"><h4>出力</h4><pre>1 2</pre></div></div><p>上二行の縦置き二枚を、1回で横置き二枚に敷き直せます。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+DRLD
+URLU
+RLRL
+RLRL</pre></div><div class="sample"><h4>出力</h4><pre>3 4</pre></div></div><p>上二行の2〜3列目を縦にした後、1〜2列目と3〜4列目を横にします。元の横置きを取り除く1回と、目標の横置きを二つの正方形に作る2回が必要です。初めは操作できる縦置きの組がないため、最短手順では一時的に縦置きが4枚になります。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>8
+DRLDDRLD
+URLUURLU
+RLRLRLRL
+RLRLRLRL</pre></div><div class="sample"><h4>出力</h4><pre>6 6</pre></div></div><p>上二行を、左の4列と右の4列に分けて考えると、どちらも例3と同じ手順で敷き直せます。元の上端の横置きを取り除く2回と、上端に目標の横置き四枚を作る4回は別々に必要です。4〜5列目の縦置き二枚から横置きを作ることもできますが、これは目標にない横置きを作る操作なので、最短6回に含められません。最短手順の最初の操作では、縦置きが4枚から6枚に増えます。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>どの配置からでも、最短手順のまま縦ドミノを初期の枚数より2枚を超えて増やさずに済む。初手で最短距離を縮めつつ縦ドミノを減らせるかどうかが、ピークの答えを決める。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<p><strong>切れ目ごとに独立な下界。</strong> 列 j と j+1 の間をまたぐ横ドミノが存在する行を、上からビット0〜3として整数 mⱼ に表します。端の m₀,mₙ は0です。列の左右のマスクは重複せず、残りのマスを縦に敷き詰められなければなりません。この条件から、0からたどれるマスクは0,3,6,9,12,15だけです。隣接可能なマスクの組は 0–0, 0–3, 0–9, 0–12, 0–15, 3–12, 6–9 とその逆です。</p>
+<p>1回の操作は切れ目一つだけのマスクを変え、隣接二ビットの00と11を入れ替えます。列の条件をいったん無視した一切れ目のグラフは、0–3–15–12–0 の四角形に0–6、15–9の二辺を加えたものです。目標マスクは奇数切れ目で15、偶数切れ目で0。各マスクからの距離は下の表になります。</p>
+<table><thead><tr><th>マスク</th><th>0</th><th>3</th><th>6</th><th>9</th><th>12</th><th>15</th></tr></thead><tbody><tr><th>奇数切れ目</th><td>2</td><td>1</td><td>3</td><td>1</td><td>1</td><td>0</td></tr><tr><th>偶数切れ目</th><td>0</td><td>1</td><td>1</td><td>3</td><td>1</td><td>2</td></tr></tbody></table>
+<p>全切れ目の距離和 D は最短操作数の下界です。</p>
+<p><strong>下界を達成しながら縦置きの増加を抑える。</strong> マスク6と9が連続する極大区間は、9,6,9,…,6,9 の形で両脇は0です（単独の9も含みます）。左から6を一つ0に変え、直後にその左隣の9を15に変えます。6→0では中央二行の横ドミノが縦に変わり、左隣の9の中央二行はもともと隣の0側に縦ドミノがあるため、9→15が合法になります。両手は距離を1ずつ縮めます。縦枚数は一度2枚増え、すぐに元に戻ります。最後の9も15にして2枚減らします。</p>
+<p>この操作で6と9がすべて消え、上下各二行が独立になります。それぞれ左から奇数切れ目に目標の横ドミノを作ります。まだ横でなければ、右隣の偶数切れ目にある横の対を必要に応じて縦へ戻してから、今の切れ目で横の対を作ります。処理済みの左隣は空であり、右隣も空になるので合法です。各手が距離を1減らし、途中の縦枚数増加は2枚以内、二行の各処理後の枚数は処理前以下です。</p>
+<p>従って最短操作数は K=D で、初期の縦枚数 V より2枚を超えない最短手順が必ず存在します。</p>
+<p><strong>ピークの判定。</strong> K=0 なら V が答えです。そうでなければ、初期状態で並んだ縦二枚を横にする操作のうち、距離和を1減らすものがあるか調べます。あれば先に実行して V−2 枚にし、その新しい状態から上の構成を使うとピーク V を達成します。なければどんな最短手順も初手で縦枚数を2増やす必要があり、ピーク V+2 が最適です。</p>
+<p>走査するだけなので時間 O(N)、入力以外の補助空間 O(1)。一つ目の独立解法は、切れ目 j の各段の正味反転数を (j mod 2−h₁, h₁−h₂, j mod 2−h₄) と直接計算する方法でも同じ距離和を得ました（hᵢ は行 i の横ドミノが切れ目をまたぐか）。</p>
+<h3>C++17</h3><pre><code>
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+pair&lt;int,int&gt; solve(int n,const array&lt;string,4&gt;&amp; a) {
+    // Distance to the mask required at an even or odd boundary.
+    constexpr int d[2][16]={
+        {0,-1,-1,1,-1,-1,1,-1,-1,3,-1,-1,1,-1,-1,2},
+        {2,-1,-1,1,-1,-1,3,-1,-1,1,-1,-1,1,-1,-1,0}};
+    int k=0,v=0;
+    bool down=false;
+    for(int j=0;j&lt;n;j++) {
+        int m=0;
+        for(int i=0;i&lt;4;i++) {
+            if(a[i][j]==&#x27;R&#x27;) m|=1&lt;&lt;i;
+            if(a[i][j]==&#x27;D&#x27;) ++v;
+        }
+        if(j+1==n) break;
+        const int* dist=d[(j+1)&amp;1];
+        k+=dist[m];
+        for(int i=0;i&lt;3;i++)
+            if(a[i][j]==&#x27;D&#x27; &amp;&amp; a[i][j+1]==&#x27;D&#x27; &amp;&amp; dist[m|(3&lt;&lt;i)]&lt;dist[m]) down=true;
+    }
+    return {k,v+(k &amp;&amp; !down ? 2:0)};
+}
+#ifndef TESTING
+int main(){
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n; array&lt;string,4&gt; a;
+    cin&gt;&gt;n;
+    for(auto &amp;s:a) cin&gt;&gt;s;
+    auto [k,v]=solve(n,a);
+    cout&lt;&lt;k&lt;&lt;&#x27; &#x27;&lt;&lt;v&lt;&lt;&#x27;\n&#x27;;
+}
+#endif
+</code></pre>
+<p class="small">既出調査：<a href="https://arxiv.org/abs/1608.07072">Parlier・Zappa「Distances in domino flip graphs」</a> は高さ関数に基づく最短反転距離を扱いますが、本問は最短の中で途中の縦枚数の最大値を最小化する追加目的があります。自作 #020 は完成配置の最適化、#056 は切れ目の合同条件を満たす敷き詰めの存在であり、初期配置からの最短反転とピーク最適化は別です。同一の問題設定は日英検索で確認できませんでしたが、新規性の保証ではありません。</p>
+</details>
+<p class="small">独立 Astra persistent 初見2試行（同一版）：核心 48.127秒 / 78.101秒、一般証明79.999秒 / 101.114秒、全例一致96.080秒 / 124.377秒、検証完了121.165秒 / 158.731秒。表示時間は検証完了の最短、厳選判定は核心の最短。独立各20,628配置を直接BFSで比較し、最大N=200000の4形状 / 5形状に一致。親側も両コードを20,628配置の直接BFSと照合。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
