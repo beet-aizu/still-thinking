@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>最後の一枚はどれ | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p045" data-seconds="112" data-core-seconds="66.943"><div class="meta"><a class="number permalink" href="#p045">#045</a><span>2026-12-16</span><span class="time">約 1m 52s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">最後の一枚はどれ</h2>
+<p>1,2,…,N が一枚ずつ書かれた札が、順列 P の順に一列に並んでいる。N は奇数である。</p><p>札が三枚以上ある間、隣り合う三枚を選び、その中で番号が一番小さい札と一番大きい札を取り除く。残った札の並び順は変えない。</p><p>最後の一枚として残り得る札の番号をすべて求めよ。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 200000。N は奇数。</li><li>P は 1,2,…,N の順列。</li><li>実行時間制限2秒、メモリ制限256 MiB。</li></ul><h3>入力</h3><pre>N
+P_1 P_2 ... P_N</pre><h3>出力</h3><p>1行目に残り得る札の枚数を出力せよ。2行目に、その札の番号を昇順に空白区切りで出力せよ。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>7
+1 2 5 6 3 4 7</pre></div><div class="sample"><h4>出力</h4><pre>2
+2 4</pre></div></div><p>残り得る値の集合は連続とは限らない。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
+1 2 3 4 5</pre></div><div class="sample"><h4>出力</h4><pre>3
+2 3 4</pre></div></div>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>1
+1</pre></div><div class="sample"><h4>出力</h4><pre>1
+1</pre></div></div>
+<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心約88.497秒、証明約107.497秒、実装・全例一致140.478秒、検証完了161.991秒。第2試行：核心・証明66.943秒、実装・全例一致92.685秒、検証完了112.311秒。いずれも事前認識なしと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>候補の札 x を除き、多い方の色を +1、少ない方を −1 とする。x を残すには余分な + をちょうど消せればよい。その除去可能数の上限は、x を含まない奇数長の互いに素な区間を選び「区間の符号和−1」の合計を最大化したものに一致する。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>符号だけで考える</h3><p>x より大きい札と小さい札のうち多い側を +、少ない側を − とする（同数ならどちらでもよい）。初期の符号和 D=|N+1−2x| は非負偶数。x が関与しない三枚の操作は多数符号への置換であり、x が残る操作は異符号の二枚を消すことと同じである。</p><p>符号が混在する三枚の多数決は、隣接する異符号二枚を除くことと同じ符号列を作る。逆に、x の片側に隣接する異符号二枚を消したいとき、同じ側にもう一枚があればその札と三枚で操作できる。二枚しかなければ x と操作できる。また x を挟んで隣接する異符号二枚は x と操作できる。</p>
+<h3>奇数長区間の最大得点</h3><p>x を含まない互いに素な奇数長区間を任意個選び、各区間の符号和 d から1を引いた得点 d−1 の合計を最大化する。その値を F とする。x を残せる必要十分条件が F≥D であることを示す。</p>
+<p>十分性：F を達成する区間集合から得点が非正の区間を除く。各区間の内部で異符号の隣接ペアを消せば + だけが d 個残る。長さが奇数なので、異符号が残っている間は区間内に第三の札があり操作可能。そのあと +++→+ により、0,2,…,d−1 枚の + を任意に消せる。各区間で独立に行えるから、F≥D なら合計 D 枚を除いて全体の符号を均衡させられる。残りは x を無視した列の隣接異符号ペアを繰り返し除き、x 一枚にする。</p>
+<p>必要性：途中の D は同じ符号の付け方による符号和（絶対値を取らない）とする。各操作について、操作後の最適区間集合を操作前に戻す。</p><ul><li>異符号二枚を除く場合は、除いた位置をまたぐ選択区間を二枚分伸ばすと奇数長と得点は不変。x を挟む場合は両側の区間をそのまま保つ。</li><li>+++→+ の場合、残った + を含む区間があれば二枚伸ばし、なければ三枚を新しい区間として選ぶ。操作前には得点が少なくとも2多い。</li><li>---→- の場合は、残った − を含む区間だけ伸ばせば得点の減少は高々2、含まないならそのままでよい。</li></ul><p>従ってどの操作でも F−D は増えない。最後の一枚が x なら F=D=0 なので初期に F≥D が必要となる。</p>
+<h3>三状態の走査をセグ木で合成する</h3><p>最大得点 F は、左から順に「区間外」「開いている区間の長さが奇数」「偶数」の3状態で計算できる。新たに区間を開けば符号 s の得点は s−1、区間内で続ければ s、閉じられるのは奇数長のときだけ。状態0または1から区間外へ進むときの得点は0。候補札 x は区間をまたげない仕切りとし、区間外に進む遷移だけを許す。初期状態は0、終了は0または1。</p><p>各札を max-plus の3×3行列で表す。行列積は走査の合成なのでセグ木に積を保持すれば、1点の符号変更と仕切り変更を O(log N) で行える。x を小さい値から中央値まで動かすときは、大きい札に + を付け、処理した札を − に変える。反対側も大きい値から同じように処理する。中央値そのものは D=0 なので常に到達可能。時間 O(N log N)、空間 O(N)。</p><p>初回ソルバーはさらに別の解法として、x の両側をそれぞれ最後の一枚または二枚に縮められるかを、端点の色と同色隣接対の位置だけで判定する O(N log N) の方法を得た。</p>
+<pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+constexpr int BAD = -100000000;
+struct Mat{ int a[3][3]; };
+Mat token(int s){
+    Mat m={{{0,BAD,BAD},{0,BAD,BAD},{BAD,BAD,BAD}}};
+    if(s) {
+        m.a[0][1]=m.a[1][1]=s-1;
+        m.a[1][2]=m.a[2][1]=s;
+    }
+    return m;
+}
+Mat operator*(const Mat &amp;l,const Mat &amp;r){
+    Mat c;
+    for(int i=0;i&lt;3;i++) for(int j=0;j&lt;3;j++)
+        c.a[i][j]=max({l.a[i][0]+r.a[0][j],l.a[i][1]+r.a[1][j],l.a[i][2]+r.a[2][j]});
+    return c;
+}
+vector&lt;int&gt; solve(const vector&lt;int&gt;&amp; p){
+    int n=p.size(),mid=(n+1)/2,b=1;
+    while(b&lt;n)b*=2;
+    vector&lt;int&gt; pos(n+1),ok(n+1);
+    for(int i=0;i&lt;n;i++)pos[p[i]]=i;
+    vector&lt;Mat&gt; t(2*b,token(0));
+    auto setval=[&amp;](int v,int s){
+        int i=b+pos[v];
+        t[i]=token(s);
+        while(i&gt;&gt;=1)t[i]=t[2*i]*t[2*i+1];
+    };
+    ok[mid]=1;
+    for(int side=0;side&lt;2;side++){
+        fill(t.begin()+b,t.begin()+b+n,token(1));
+        for(int i=b-1;i;i--)t[i]=t[2*i]*t[2*i+1];
+        for(int k=1;k&lt;mid;k++){
+            int v=side?n+1-k:k;
+            setval(v,0);
+            ok[v]=max(t[1].a[0][0],t[1].a[0][1])&gt;=n+1-2*k;
+            setval(v,-1);
+        }
+    }
+    vector&lt;int&gt; ret;
+    for(int i=1;i&lt;=n;i++)if(ok[i])ret.push_back(i);
+    return ret;
+}
+#ifndef TESTING
+int main(){
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    int n;cin&gt;&gt;n;
+    vector&lt;int&gt; p(n);for(int&amp;x:p)cin&gt;&gt;x;
+    auto ans=solve(p);
+    cout&lt;&lt;ans.size()&lt;&lt;&#x27;\n&#x27;;
+    for(int i=0;i&lt;int(ans.size());i++) cout&lt;&lt;ans[i]&lt;&lt;(i+1==int(ans.size())?&#x27;\n&#x27;:&#x27; &#x27;);
+}
+#endif
+</code></pre>
+<p>初回ソルバー：独立直接比較7,167順列、最大3形状で一致。第2試行：9,167順列、最大4形状（0.186〜0.416秒）。別途140順列を逐語再帰で両ソルバーと比較し、すべて一致。作問側でも13,167順列と131,070二値極値比較を確認。制約監査では、帰着後の64しきい値同時処理が N=99,999 で約1秒、N=199,999 で約4.3〜4.5秒だったため、当初の制約を維持。</p>
+<p class="small">類題確認：<a href="https://atcoder.jp/contests/agc022/tasks/agc022_e">AGC022 E Median Replace</a> は同じ中央値操作を二値列に使い、最終1にできる未知文字の置換数を数える。<a href="https://codeforces.com/gym/102586/problem/J">Median Replace Hard</a> はその真理値表を一般化する。今回は順列の厳密な最終値をすべて列挙し、到達集合には穴が生じる（例1）。同じ操作の変種としての位置づけで、完全な新規性の保証はしない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
