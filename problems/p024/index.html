@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>両端を消す | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p024" data-seconds="245"><div class="meta"><a class="number permalink" href="#p024">#024</a><span>2026-12-16</span><span class="time">約 4m 5s · Astra persistent（改訂版）</span></div><h2 class="problem-title">両端を消す</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>両端を消す | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p024" data-seconds="245"><div class="meta"><a class="number permalink" href="#p024">#024</a><span>2026-12-16</span><span class="time">約 4m 5s · Astra persistent（改訂版）</span></div><p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p><h2 class="problem-title">両端を消す</h2>
 <p>4 行 W 列の盤面があり、各マスは黒または白です。操作では、黒マスが2個以上ある行または列を一つ選び、その行または列の両端の黒マス2個を白に変えます。行なら一番左と一番右、列なら一番上と一番下です。</p>
 <p>操作を何度でも行ったあと、残る黒マスの個数の最小値を求めてください。</p>
 <p class="revision"><strong>改訂版。</strong> 2026-12-16：W≤300 から W≤200000 に変更。初版2分56秒、改訂版の新規初見試行4分5秒。順位は改訂版の計測。</p>
@@ -9,21 +9,21 @@ S₁
 S₂
 S₃
 S₄</pre><p>各 S は長さ W の文字列で、<code>#</code> が黒、<code>.</code> が白。</p><h3>出力</h3><p>最小個数を1行に出力。</p>
-<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
+#.#.#
+.....
+.....
+.....</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><p>選べるのは1行目だけです。この行で最も左の1列目と最も右の5列目が消え、3列目の黒だけが残ります。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
 #.##
 ...#
 #...
-##.#</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
-<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
-###
-##.
-#..
-...</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
-<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
-####
-##.#
-#..#
-.##.</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div>
+##.#</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><p>1行目を選ぶと (1行1列) と (1行4列) が消えます。次に1列目を選ぶと (3行1列) と (4行1列) が消えます。最後に4行目を選ぶと、(1行3列) と (2行4列) の黒2個が残ります。</p><p>元の盤面で1列目と4列目の黒をすべて消すには、2行目と3行目に一つずつある黒を縦で消す必要があります。しかし、先にどちらかの列を選ぶと消えるのは1行目と4行目の黒です。また、行の操作でこれらの列の黒に触れる場合は、同じ行の1列目と4列目が同時に消えます。残った反対側の行を使って両方の黒を縦で消すと、その行に黒が1個残り、消しきれません。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
+#..##
+...#.
+#....
+##.#.</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div><p>例2の1行3列にあった黒を、新しい5列目に移した盤面です。最初に1行目を選ぶと1列目と5列目だけが消え、4列目が残ります。その後、1列目、4行目、4列目の順に選ぶと、すべて白になります。各行の黒の個数は例2と同じでも、端の黒が違うと結果が変わります。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>縦の操作は二つの行の偶奇を反転し、横の操作は行の偶奇を保つ。原則として黒でつながった行の成分ごとの偶奇だけで答えが決まり、4行とも奇数、複数黒の列がちょうど2本（行 {1,2,4} と {1,3,4}）、外側二行の特別列より左右の黒の個数がそれぞれ等しい場合だけ2個余る。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <p>一見、4行の小さい高さを活かしたDPが必要に見えるが、実はほとんどの場合、黒マスの偶奇だけで答えが決まる。ある形のときだけ2個余る。</p>

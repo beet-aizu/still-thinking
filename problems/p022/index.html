@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ひとつの条件を外す | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p022" data-seconds="104"><div class="meta"><a class="number permalink" href="#p022">#022</a><span>2026-12-16</span><span class="time">約 1m 44s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">ひとつの条件を外す</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ひとつの条件を外す | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p022" data-seconds="104"><div class="meta"><a class="number permalink" href="#p022">#022</a><span>2026-12-16</span><span class="time">約 1m 44s · Astra persistent（2試行の最短）</span></div><p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p><h2 class="problem-title">ひとつの条件を外す</h2>
 <p>1,…,N の順列 P に関する M 個の条件が与えられます。条件 j は「P の L<sub>j</sub> 番目から R<sub>j</sub> 番目まで（両端を含む）の最小値が X<sub>j</sub> である」です。</p>
 <p>各 j=1,…,M について、条件 j 以外の M−1 個をすべて満たす順列の個数を、998244353 で割った余りを出力してください。条件 j を満たす順列も数えます。同じ条件が複数回与えられる場合も、番号ごとに別の条件として扱います。</p>
 <h3>制約</h3><ul><li>1 ≤ N,M ≤ 100000</li><li>1 ≤ L<sub>j</sub> ≤ R<sub>j</sub> ≤ N</li><li>1 ≤ X<sub>j</sub> ≤ N</li><li>すべての入力値は整数</li><li>想定時間制限 12 秒、メモリ 512 MB</li></ul>
@@ -7,24 +7,24 @@
 L₁ R₁ X₁
 …
 Lₘ Rₘ Xₘ</pre><h3>出力</h3><p>M 行。j 行目に条件 j を外したときの答えを出力。</p>
-<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5 3
-1 3 2
-2 4 2
-4 5 1</pre></div><div class="sample"><h4>出力</h4><pre>18
-36
-12</pre></div></div>
-<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5 4
-1 3 2
-1 2 4
-3 5 1
-2 5 2</pre></div><div class="sample"><h4>出力</h4><pre>0
-0
-0
-4</pre></div></div>
-<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 2
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 2
 1 2 1
 2 3 2</pre></div><div class="sample"><h4>出力</h4><pre>2
-4</pre></div></div>
+4</pre></div></div><p>条件1を外すと2、3番目に2と3が入るので、<code>1 2 3</code> と <code>1 3 2</code> の2通りです。どちらも、外した条件1まで満たしています。</p><p>条件2を外すと、値1が1、2番目のいずれかにあればよいので、残り2値の入れ方と合わせて 2 × 2 = 4 通りです。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 3
+1 2 1
+1 2 1
+1 2 2</pre></div><div class="sample"><h4>出力</h4><pre>0
+0
+4</pre></div></div><p>条件1と2は同じですが、片方しか外せません。どちらか一方を外しても「先頭2個の最小値が1」と「先頭2個の最小値が2」が両方残り、矛盾します。条件3を外すと、値1を先頭2か所のどちらかに入れる4通りになります。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 3
+1 2 2
+3 4 2
+1 4 1</pre></div><div class="sample"><h4>出力</h4><pre>8
+8
+0</pre></div></div><p>条件1を外すと、値2を後ろ2か所、値1を前2か所のどちらかに置きます。残りの3と4の順も自由なので、2 × 2 × 2 = 8 通りです。条件2を外す場合は前後が逆になり、同じく8通りです。</p><p>条件3を外しても、互いに重ならない二つの区間の両方に値2が必要です。順列に値2は1個しかないので、0通りです。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 1
+2 2 3</pre></div><div class="sample"><h4>出力</h4><pre>6</pre></div></div><p>ただ一つの条件を外すと、残る条件はありません。1、2、3の順列6通りを全部数えます。</p>
 <p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約151秒、2回目約104秒（核心発見約10秒、一般証明確定約25秒、実装・全例一致約56秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（104秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>区間最小値を各位置の下限と、最小値そのものを置ける範囲に分けると、小さい値から置く選択肢の積になる。条件を1つ消して下限が変わるのはその条件が唯一の最大だった位置だけなので、全削除を通して下限の変更は合計 N 箇所以下。</p></details>
 <details><summary>解説（ネタバレ）</summary>

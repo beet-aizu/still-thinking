@@ -1,5 +1,7 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>次の道を指す | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p036" data-seconds="164" data-core-seconds="39.953"><div class="meta"><a class="number permalink" href="#p036">#036</a><span>2026-12-16</span><span class="time">約 2m 44s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">次の道を指す</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>次の道を指す | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p036" data-seconds="164" data-core-seconds="39.953"><div class="meta"><a class="number permalink" href="#p036">#036</a><span>2026-12-16</span><span class="time">約 2m 44s · Astra persistent（2試行の最短）</span></div>
+<p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p>
+<h2 class="problem-title">次の道を指す</h2>
 <p>N 頂点の木があります。各頂点には、隣接する頂点を一つずつ並べたリストと、その先頭を指す針があります。</p>
 <p>駒は今いる頂点の針が指す隣接頂点へ一歩進みます。そのとき、出発した頂点の針だけをリストの次の要素へ進めます。末尾の次は先頭です。</p>
 <p>Q 個の質問があります。各質問では、はじめにすべての針を先頭に戻し、駒を頂点 S に置きます。駒が K 歩進むとどの頂点にいるか答えてください。</p>
@@ -11,39 +13,47 @@ D_N V_{N,1} ... V_{N,D_N}
 S_1 K_1
 ...
 S_Q K_Q</pre><p>頂点は1から N。Dᵤ は頂点 u のリストの長さ、Vᵤ,ⱼ は j 番目の頂点です。</p>
-<h3>出力</h3><p>各質問の答えを、入力順に一行ずつ出力してください。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6 8
+<h3>出力</h3><p>各質問の答えを、入力順に一行ずつ出力してください。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 6
+1 2
+2 1 3
+1 2
+1 0
+1 2
+1 4
+3 2
+1 2
+1 1000000000</pre></div><div class="sample"><h4>出力</h4><pre>1
+1
+3
+1
+1
+3</pre></div></div>
+<p>頂点 1 からは <code>1 → 2 → 1 → 2 → 3 → 2</code> と進みます。2 歩目で 1 に戻っても、頂点 2 の針は初期状態とは違います。<br>第 2 問と第 5 問はいずれも「頂点 1 から 2 歩」です。質問のたびに針を戻すため、結果も同じです。頂点 1 からの移動では 1 歩後と 5 歩後に駒の位置と全針が一致します。最後の質問の 1000000000 歩目は、4 歩目と同じ頂点 3 です。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 3
+1 2
+2 3 1
+1 2
+1 2
+3 2
+1 1000000000</pre></div><div class="sample"><h4>出力</h4><pre>3
+3
+1</pre></div></div>
+<p>例 1 と同じ木で、頂点 2 のリストだけ逆順です。頂点 1 からの経路は <code>1 → 2 → 3 → 2 → 1</code> となり、4 歩で全針も初期状態に戻ります。頂点 3 から 2 歩進む場合は <code>3 → 2 → 3</code> です。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6 4
 1 2
 3 3 1 4
 1 2
 2 5 2
 2 4 6
 1 5
-1 0
-1 3
 1 4
 1 8
 6 4
-3 8
-4 10
 6 16</pre></div><div class="sample"><h4>出力</h4><pre>1
-2
-1
 4
 6
-4
-6
-4</pre></div></div><p>頂点1から出発する場合、最初の4歩は 1 → 2 → 3 → 2 → 1 です。</p><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 4
-1 2
-2 1 3
-2 2 4
-1 3
-1 2
-1 3
-4 2
-4 3</pre></div><div class="sample"><h4>出力</h4><pre>1
-2
-2
-1</pre></div></div>
+4</pre></div></div>
+<p>頂点 1 からは <code>1 → 2 → 3 → 2 → 1 → 2 → 4 → 5 → 4</code> と進むので、4 歩目と 8 歩目の答えは 1、4 です。頂点 6 からは 4 歩で <code>6 → 5 → 4 → 5 → 6</code> と進みます。2 歩後と 12 歩後は、駒が頂点 4 にあり針の状態も同じです。よって 16 歩後は 6 歩後と同じ頂点 4 です。</p>
 <p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心58.030秒、証明83.030秒、実装・全例一致123.756秒、検証完了163.721秒。第2試行：核心39.953秒、証明68.953秒、実装・全例一致116.243秒、検証完了207.839秒。いずれも事前認識なしと申告。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>駒の一周は、木を一筆で往復する同じ巡回列から、まだ使えない辺を抜いたもの。出発点を隣へ移すと、辺が使えるようになる周の番号は巡回列の二つの区間だけで ±1 変化する。</p></details>
 <details><summary>解説（ネタバレ）</summary>

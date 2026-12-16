@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>四隅がそろったら | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p030" data-seconds="98"><div class="meta"><a class="number permalink" href="#p030">#030</a><span>2026-12-16</span><span class="time">約 1m 38s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">四隅がそろったら</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>四隅がそろったら | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p030" data-seconds="98"><div class="meta"><a class="number permalink" href="#p030">#030</a><span>2026-12-16</span><span class="time">約 1m 38s · Astra persistent（2試行の最短）</span></div><p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p><h2 class="problem-title">四隅がそろったら</h2>
 <p>N 行 N 列の盤面があり、各マスには 0 か 1 が書かれています。</p><p>異なる 2 行と異なる 2 列を選びます。交わる 4 マスの数字がすべて同じなら、その 4 マスだけを同時に反転できます（0 は 1 に、1 は 0 にする）。選ぶ行どうし、列どうしは隣り合っていなくても構いません。</p>
 <p>この操作を 0 回以上行って得られる盤面は何通りですか。998244353 で割った余りを求めてください。操作の手順が違っても、得られる盤面が同じなら 1 通りと数えます。</p>
 <h3>制約</h3><ul><li>1 ≤ N ≤ 2000</li><li>盤面の各マスは 0 または 1。</li></ul><h3>入力</h3><pre>N
@@ -7,22 +7,21 @@ S₁
 ⋮
 Sₙ</pre><p>Sᵢ は上から i 行目に対応する長さ N の二進文字列。</p><h3>出力</h3><p>答えを 998244353 で割った余りを 1 行に出力。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
 00
-00</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
+00</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><p>選べる行の組と列の組は一つだけです。四隅がすべて0なので、4マスを反転して全て1にできます。もう一度選ぶと初めの盤面に戻ります。</p>
 <h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
 001
 010
-100</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div>
-<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
-0000
-0000
-0000
-0000</pre></div><div class="sample"><h4>出力</h4><pre>248</pre></div></div>
+100</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><p>どの2行と2列を選んでも四隅に0と1が混ざります。したがって操作はできませんが、0回の操作で初めの盤面を得るので1通りです。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+010
+110
+000</pre></div><div class="sample"><h4>出力</h4><pre>3</pre></div></div><p>最初に選べるのは行1と3、列1と3の四隅だけです。その4マスを1にすると、上から <code>111 / 110 / 101</code> となります。真ん中の行や列にあるマスは変わりません。</p><p>次に行1と2、列1と2の四隅を0にすると、<code>001 / 000 / 101</code> にもなります。この三つの盤面を行き来する以外の操作はできず、3通りです。スラッシュは行の区切りを表します。</p>
 <h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
-10110
-10010
-01101
-00100
-01011</pre></div><div class="sample"><h4>出力</h4><pre>32640</pre></div></div>
+00000
+00000
+00000
+00000
+00000</pre></div><div class="sample"><h4>出力</h4><pre>32896</pre></div></div><p>最初の盤面と、1回の反転で得られる盤面だけではありません。例えばまず行1と2・列1と2の四隅、次に行4と5・列4と5の四隅を選ぶと、1が8個の盤面になります。こうした複数回の操作も含め、異なる盤面を数えると32896通りです。</p>
 <p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 検証完了112.927秒、97.839秒。正しい核心確定47.380秒、39.367秒。いずれも過去情報を認識していないと申告。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>5×5 だけ全数検証すると、どれほど大きな盤でも各行・列の偶奇と 1 の総数の mod 4 だけで到達可能性が決まる。その盤面数も、4乗根を重みに置けばわずか4つの多項式評価で数えられる。</p></details>
 <details><summary>解説（ネタバレ）</summary>

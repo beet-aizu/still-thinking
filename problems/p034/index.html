@@ -1,15 +1,30 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>二列を一緒に整える | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p034" data-seconds="91"><div class="meta"><a class="number permalink" href="#p034">#034</a><span>2026-12-16</span><span class="time">約 1m 31s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">二列を一緒に整える</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>二列を一緒に整える | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p034" data-seconds="91"><div class="meta"><a class="number permalink" href="#p034">#034</a><span>2026-12-16</span><span class="time">約 1m 31s · Astra persistent（2試行の最短）</span></div>
+<p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p>
+<h2 class="problem-title">二列を一緒に整える</h2>
 <p>0 と 1 が並ぶ長さ N の列が二つあります。</p><p>操作では、1 ≤ i &lt; N を一つ選びます。両方の列で、それぞれ i 番目と i+1 番目の数字を小さい順に並べます。つまり、選んだ二文字が「10」である列では「01」に変わり、そうでない列は変わりません。</p><p>両方の列で、すべての 0 がすべての 1 より左に並ぶまでの最小操作回数を求めてください。</p>
 <h3>制約</h3><ul><li>1 ≤ N ≤ 300000</li><li>二列は長さ N の二進文字列。</li></ul><h3>入力</h3><pre>N
 A
 B</pre><h3>出力</h3><p>最小操作回数を1行に出力。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
 101
-010</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+010</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
+<p><code>i=1</code> では上の列だけが <code>011</code> に変わります。続けて <code>i=2</code> を選ぶと、下の列だけが <code>001</code> に変わります。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+101
+110</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
+<p>今度は <code>i=2</code> を先に選ぶと、下の列が <code>101</code> になり、上下がそろいます。次に <code>i=1</code> で両方を <code>011</code> にできます。逆に <code>i=1</code> から始めると、その後で <code>i=2</code> と <code>i=1</code> が必要になり、計 3 回かかります。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
 1010
-0101</pre></div><div class="sample"><h4>出力</h4><pre>3</pre></div></div><h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>7
-1101010
-1010110</pre></div><div class="sample"><h4>出力</h4><pre>9</pre></div></div><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心69.159秒、証明87.234秒、実装・全例一致109.340秒、検証完了156.615秒。第2試行：核心34.631秒、証明50.198秒、実装・全例一致73.024秒、検証完了90.802秒。両試行とも過去情報の認識なしと申告。</p>
+0101</pre></div><div class="sample"><h4>出力</h4><pre>3</pre></div></div>
+<p><code>i=1,3,2</code> の順に選ぶと、上の列は <code>1010 → 0110 → 0101 → 0011</code> と変わります。下の列は最後の 1 回だけで <code>0011</code> になります。上の列では、左にある 1 と右にある 0 の組が初めに 3 組あり、一度に 1 組ずつしか順番を直せないので、2 回以下では足りません。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
+10011
+10001</pre></div><div class="sample"><h4>出力</h4><pre>3</pre></div></div>
+<p><code>i=1,2,3</code> の順に選びます。最初の二回は両方が変わり、最後は下の列だけが変わります。結果は上が <code>00111</code>、下が <code>00011</code> です。二つの列の 0 の個数は同じでなくても構いません。</p>
+<h3>入出力例 5</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+000
+011</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
+<p>二つの列は違いますが、すでにどちらも小さい順に並んでいます。</p><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心69.159秒、証明87.234秒、実装・全例一致109.340秒、検証完了156.615秒。第2試行：核心34.631秒、証明50.198秒、実装・全例一致73.024秒、検証完了90.802秒。両試行とも過去情報の認識なしと申告。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>操作を逆にたどると、二列を同時整列する問題は三色列の最小転倒数に帰着する。中間色を置く位置は、二列の累積0数の差が各段を上向きに横切る位置から独立に選べる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>逆向きの比較</h3><p>0 が少ない方を A、多い方を B とし、先頭 t 文字の 0 の個数を Aₜ,Bₜ とする。x=Aₙ,y=Bₙ,d=y−x,Dₜ=Bₜ−Aₜ。累積の添字0は0とする。</p>

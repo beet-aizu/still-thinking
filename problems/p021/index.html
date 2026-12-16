@@ -1,31 +1,27 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>石を置いたあと | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p021" data-seconds="72"><div class="meta"><a class="number permalink" href="#p021">#021</a><span>2026-12-16</span><span class="time">約 1m 12s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">石を置いたあと</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>石を置いたあと | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p021" data-seconds="72"><div class="meta"><a class="number permalink" href="#p021">#021</a><span>2026-12-16</span><span class="time">約 1m 12s · Astra persistent（2試行の最短）</span></div><p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p><h2 class="problem-title">石を置いたあと</h2>
 <p>整数を座標とするマスが数直線上にあり、初めはすべて空です。Q 個のクエリを順に処理します。</p>
 <p>各クエリでは座標 X に石を K 個加え、それから、石が 2 個以上あるマスを一つ選んでそこから石を 2 個取り除き、その両隣のマスに 1 個ずつ置く操作を、できなくなるまで繰り返します。</p>
 <p>このクエリの間に座標 Y が選ばれた回数を出力してください。操作が終わった配置はそのまま次のクエリへ引き継ぎます。操作は有限回で終わり、答えはマスを選ぶ順番によらないことが証明できます。</p>
 <h3>制約</h3><ul><li>1 ≤ Q ≤ 200000</li><li>|X|,|Y| ≤ 10<sup>18</sup></li><li>1 ≤ K ≤ 10<sup>12</sup></li><li>入力は全て整数。答えは64ビット整数に収まらない場合がある。</li></ul><h3>入力</h3><pre>Q
 X K Y
 …</pre><h3>出力</h3><p>各クエリの答えを1行ずつ出力。</p>
-<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
 0 1 0
 0 1 0
 0 1 1
-0 3 -1
-1 4 2</pre></div><div class="sample"><h4>出力</h4><pre>0
+0 1 1</pre></div><div class="sample"><h4>出力</h4><pre>0
 1
 0
-3
-5</pre></div></div>
-<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
-0 3 0
-4 3 4
-2 2 2
--2 4 -2
-2 3 0</pre></div><div class="sample"><h4>出力</h4><pre>1
-1
-4
-6
-7</pre></div></div>
+1</pre></div></div><p>毎回、座標0に石を1個加えます。</p><ul><li>1回目：座標0に石が1個あるだけなので、操作はありません。</li><li>2回目：座標0を1回選ぶと、石は −1 と 1 に移ります。</li><li>3回目：座標 −1、0、1 に1個ずつあります。座標1を選ぶことはありません。</li><li>4回目：例えば座標 0 → −1 → 1 → 0 の順に選べます。操作は合計4回ですが、質問された座標1を選ぶのは1回です。</li></ul>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+-2 1 -2
+2 1 2
+0 4 -2</pre></div><div class="sample"><h4>出力</h4><pre>0
+0
+1</pre></div></div><p>初めの2クエリでは −2 と 2 に1個ずつ置くだけです。最後に座標0へ4個加えると、例えば <code>0, 0, -1, 1, -2, 0, 2, -1, 1, 0</code> の順に選べます。新しい石を置いていない −2 でも1回操作し、最後は −3、−2、−1、1、2、3 に1個ずつ残ります。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>1
+0 1000000000000 0</pre></div><div class="sample"><h4>出力</h4><pre>125000000000250000000000</pre></div></div><p>1個ずつ追加してそのたびに安定させる手順を考えます。石を全部先に置いても、後で加えるはずの石が座標0に余分にあるだけなので、同じ順で操作できます。2<var>m</var> 個目の石を加えたときに座標0を <var>m</var> 回選び、奇数個目では操作がありません。座標0を選ぶ回数の合計は 1 から 500000000000 までの和になり、64ビット整数には収まりません。</p>
 <p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約131秒、2回目約72秒（核心発見約15秒、一般証明確定約29秒、実装・全例一致約50秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（72秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>積んだ石は安定化すると穴が高々一つの区間になり、重なった区間も同じ形にまとまる。座標 z の石を max(0,Y−z) で重み付けすると、Y での操作だけが和を1増やすので、前後の配置を比べれば操作回数が出る。</p></details>
 <details><summary>解説（ネタバレ）</summary>
