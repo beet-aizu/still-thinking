@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小さな市松を返す | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p042" data-seconds="87" data-core-seconds="28.727"><div class="meta"><a class="number permalink" href="#p042">#042</a><span>2026-12-16</span><span class="time">約 1m 27s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">小さな市松を返す</h2>
+<p>3 行 N 列の盤面 A,B があります。各マスには0または1が書かれています。</p>
+<p>A で、連続する2行と連続する2列が作る正方形を選びます。正方形内で辺を共有するマスの数字がすべて異なるときに限り、選んだ4マスの数字をすべて反転できます（0は1に、1は0にする）。</p>
+<p>A を B にする最小の操作回数を求めてください。不可能ならば -1 を出力してください。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 100000</li><li>A,B はそれぞれ3行 N 列。</li><li>A,B の各行は長さ N の01文字列。</li><li>実行時間制限2秒、メモリ制限256 MiB。</li></ul>
+<h3>入力</h3><pre>N
+A_1
+A_2
+A_3
+B_1
+B_2
+B_3</pre><h3>出力</h3><p>最小の操作回数を出力してください。不可能なら -1。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+1010
+0011
+0101
+0101
+0011
+1010</pre></div><div class="sample"><h4>出力</h4><pre>8</pre></div></div><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
+10
+00
+01
+01
+00
+10</pre></div><div class="sample"><h4>出力</h4><pre>-1</pre></div></div><h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
+10
+01
+10
+01
+10
+10</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><p>上の二行にある正方形を選べばよいです。</p>
+<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心・証明約37.626秒、実装・全例一致66.632秒、検証完了132.743秒。第2試行：核心・証明約28.727秒、実装・全例一致56.047秒、検証完了87.044秒。いずれも事前認識なしと申告。盲検両解は木を構築する O(N log N) 版、以下は共通接頭辞を直接維持する作問側 O(N) 版。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>各列を記号に置き換え、接頭辞を打ち消しながら読むと木の上の道になる。市松を反転すると道の一点だけが一辺動くため、対応する点どうしの木距離の総和が最短回数になる。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>各列の1の個数を固定する</h3><p>一回の操作で各列の1の個数は不変。異なれば不可能である。すべて0またはすべて1の列はどの操作にも参加できないので、そこで分けた区間を独立に扱う。</p>
+<p>1が一つの列を正、0が一つの列を負とする。その少数派の位置が上なら U、下なら D、中なら空文字。負の列では U,D の代わりに逆文字 U⁻¹,D⁻¹ を使う。空文字はどちらもそのまま。これで符号と文字から各列を一意に復元できる。</p>
+<h3>簡約語の木</h3><p>隣り合う U,U⁻¹（または D,D⁻¹）を消す操作を行い続ける。左からスタックで読み、次の文字が末尾の逆文字なら末尾を消し、それ以外は追加する。簡約語を頂点、それぞれの非空語を末尾一文字を消した語へ接続すると木になる。空語が根であり、語の深さは長さ。</p>
+<p>正の列は U,D を右から掛けて簡約するか停止、負の列は逆文字を掛けるか停止する。有向辺の向きを U,D を掛ける方向と定めると、正の列は順方向、負は逆方向。したがって盤面は空語から始まる、各ステップの符号の制約を守る木上の点列 P_0,…,P_m に一対一対応する。</p>
+<h3>操作は中間点を1辺動かす</h3><p>同符号の二列で市松を反転するのは、選んだ二行に少数派がそれぞれ異なる位置にあるとき。これは空文字と U または D（逆文字も）の交換に相当する。異符号の二列では少数派が同じ位置であり、空文字二つと相殺する二文字（U,U⁻¹ または D,D⁻¹ など）の交換に相当する。いずれも二列の境界の点だけが木上で一辺移動し、他の点は変わらない。</p>
+<p>逆に一つの中間点を隣接点へ移して前後のステップ制約を保てるなら、その両隣は移動前後の点のどちらかである（木に三角形がない）。両隣が異なる場合は停止と一歩の交換、両隣が同じ場合は停止二つと往復の交換なので、実際の市松反転に対応する。</p>
+<h3>木距離の和が最短</h3><p>A と B に対応する点列を P,Q とする。終点 P_m,Q_m が違えば不可能。一致するなら S=Σ d(P_i,Q_i) が下限である。各操作は S を高々1しか減らせないからである。</p>
+<p>この下限を達成する。各未到達の点を目標へ向かう最短路に沿って一歩動かしたい。そのとき隣とのステップ制約を破るなら、先にその隣が移動する必要があると考える。</p>
+<ul><li>目標に到着済みの隣には妨げられない。隣を固定したときに許される位置は、隣自身と向きの合う隣接点からなる星形で、現在位置と目標を結ぶ木の最短路を含む。</li><li>隣り合う未到達の点が互いを妨げることはない。二点が現在同じなら、目標どうしは距離1以下なので最初の一歩が同じになる。辺の向きにより少なくとも片方は進める。二点が現在異なるなら隣接している。一方が相手の位置へ進むなら停止になるので許される。両方が相手から遠ざかる場合は目標どうしの距離が3以上になり矛盾。</li></ul>
+<p>依存関係は元の直線上の隣接点同士だけで、相互依存もないから閉路がない。よって必ず一つ動かせる未到達点が存在し、S を1減らせる。これを繰り返せば距離和0となり、下限を達成する。</p>
+<h3>距離の計算</h3><p>木の距離は二つの簡約語の長さの和から、共通接頭辞長の2倍を引いたもの。2本のスタックを同時に左から更新して共通接頭辞長 c を保つ。末尾を削除したら c をその新しい長さ以下にし、末尾を追加したときに共通部分の直後で相手と一致するなら c を1増やす。それ以外では c は変わらない。各区間の終わりに二語が一致することも確認する。時間 O(N)、空間 O(N)、答えには64ビット整数が必要。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;algorithm&gt;
+#include &lt;array&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+long long compute(const vector&lt;int&gt;&amp; x,const vector&lt;int&gt;&amp; y){
+    vector&lt;int&gt; a,b;
+    int common=0;
+    long long ans=0;
+    auto update=[&amp;](vector&lt;int&gt;&amp; s,const vector&lt;int&gt;&amp; t,int val){
+        if(!val) return;
+        if(!s.empty() &amp;&amp; s.back()==-val){
+            s.pop_back();
+            common=min(common,int(s.size()));
+        }else{
+            s.push_back(val);
+            if(common+1==int(s.size()) &amp;&amp; common&lt;int(t.size()) &amp;&amp;
+               s[common]==t[common]) ++common;
+        }
+    };
+    auto equal=[&amp;](){return common==int(a.size()) &amp;&amp; common==int(b.size());};
+    auto letter=[](int x,int cnt){
+        int m=cnt==1?x:(7^x);
+        int row = m==1?1:m==4?2:0;
+        return cnt==1?row:-row;
+    };
+    for(int j=0;j&lt;int(x.size());j++){
+        int cnt=__builtin_popcount((unsigned)x[j]);
+        if(cnt!=__builtin_popcount((unsigned)y[j]))return -1;
+        if(cnt==0 || cnt==3){
+            if(!equal())return -1;
+            a.clear();b.clear();common=0;
+            continue;
+        }
+        update(a,b,letter(x[j],cnt));
+        update(b,a,letter(y[j],cnt));
+        ans+=a.size()+b.size()-2*common;
+    }
+    return equal()?ans:-1;
+}
+
+#ifndef NO_MAIN
+int main(){
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    int n;
+#ifdef BATCH
+    while(cin&gt;&gt;n){
+#else
+    if(cin&gt;&gt;n){
+#endif
+        array&lt;string,3&gt; a,b;
+        for(string&amp; s:a)cin&gt;&gt;s;
+        for(string&amp; s:b)cin&gt;&gt;s;
+        vector&lt;int&gt; x(n),y(n);
+        for(int i=0;i&lt;n;i++)for(int k=0;k&lt;3;k++){
+            x[i]|=(a[k][i]-&#x27;0&#x27;)&lt;&lt;k;
+            y[i]|=(b[k][i]-&#x27;0&#x27;)&lt;&lt;k;
+        }
+        cout&lt;&lt;compute(x,y)&lt;&lt;&#x27;\n&#x27;;
+    }
+}
+#endif
+</code></pre></details>
+<p class="small"><strong>検証：</strong> 2試行の直接BFS426,304対・622,266対、最大N100,000の4/5形状（25億手、50億手、不可能等）で一致。親側200追加盤面対でも両解と線形版が逐語BFSに一致。行列和だけの判定は例2に反例、切断の個数差だけの下限は例1（4でなく8）に反例。最短50億手の入力があるため逐次シミュレーションは不適。原制約維持。</p>
+<p class="small"><strong>既出調査：</strong> <a href="https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/minimal-interchanges-of-0-1matrices-and-disjoint-circuits-in-a-graph/E5DA6D6BAFCFB321758056DC7CBAA147">Minimal Interchanges of (0,1)-Matrices and Disjoint Circuits in a Graph</a> は行・列が非隣接でもよい交換の最小回数を扱う。<a href="https://arxiv.org/abs/2212.07706">Switching Checkerboards</a> は一方向の市松交換による到達性を研究。本問は3行・隣接・双方向の最短回数。同じ出題は日英検索で確認できなかったが保証ではない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
