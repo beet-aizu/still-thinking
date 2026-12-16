@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>三分の一ずつ | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p057" data-seconds="426" data-core-seconds="202.877" data-core-trials="2"><div class="meta"><a class="number permalink" href="#p057">#057</a><span>2026-12-17</span><span class="time">約 7m 06s · Astra persistent（完答時間は有効1試行）</span></div><h2 class="problem-title">三分の一ずつ</h2>
+<p>N 個の町を結ぶ N−1 本の道路があります。道路は双方向で、町のつながりは木です。各道路には1以上 N−1 以下の整数で表される色が一つ付いています。</p><p>異なる二つの町 u,v を選び、同じ町を二度通らずに u から v まで進みます。通る道路が L 本で、このうちちょうど L/3 本が同じ色であるとき、その色は経路の「三分の一の色」です。</p><p>三分の一の色が <strong>2種類以上</strong> ある経路は何通りありますか。u,v を入れ替えただけの経路は区別しません。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 50000</li><li>1 ≤ aᵢ,bᵢ ≤ N、1 ≤ cᵢ ≤ N−1。</li><li>入力はすべて整数。与えられるグラフは木。</li><li>実行時間制限8秒、メモリ512 MiB。</li></ul><h3>入力</h3><pre>N
+a_1 b_1 c_1
+a_2 b_2 c_2
+...
+a_{N-1} b_{N-1} c_{N-1}</pre><p>i 行目の道路情報は、町 aᵢ と町 bᵢ を結ぶ道路の色が cᵢ であることを表します。</p><h3>出力</h3><p>条件を満たす経路の数を出力してください。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+1 2 1
+2 3 2
+3 4 3</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><p>町1と町4の経路は、色1,2,3の道路を一度ずつ通ります。三分の一の色は3種類ですが、この経路は一度だけ数えます。他の経路の長さは3の倍数ではありません。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+1 2 1
+2 3 1
+3 4 2</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div><p>道路を3本通る経路は町1と町4の間だけです。色2は一度、色1は二度通るので、三分の一の色は1種類しかありません。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>7
+1 2 1
+2 3 2
+3 4 1
+4 5 3
+5 6 2
+6 7 4</pre></div><div class="sample"><h4>出力</h4><pre>4</pre></div></div><p>(2,5)、(3,6)、(4,7) の経路では3本とも色が異なります。(1,7) の経路では、色1,2をそれぞれ二度、色3,4をそれぞれ一度通るため、三分の一の色は色1,2の2種類です。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>8
+1 2 1
+2 3 1
+3 4 3
+1 5 2
+5 6 2
+6 7 4
+1 8 3</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><p>町4から町7までの経路では、通る道路の色は順に3,1,1,2,2,4です。色1,2が三分の一の色です。この経路以外には、道路を6本通る経路も、異なる3色の道路を1本ずつ通る経路もありません。</p>
+<p class="small timing-retest"><strong>同一版の新規独立2試行。</strong> 初回：二乗解の実測が制約を超えたため不採用。正しい劣二次核心222.169秒（うち主要補題の初出110.812秒）、証明254.380秒、コード・全例399.107秒、検証完了426.465秒。第2試行：核心202.877秒で確定した直後に環境切断。復旧後の証明・実装・検証完了までの総経過769.453秒は中断を含むため完答所要時間の最短値には入れない。核心は切断前の時刻が記録されているため2試行の最短値を使用。両試行とも過去情報の認識なし。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>経路を重心からの二本の道に分ければ、色の条件は偏差の符号反転一致になります。二色の正の偏差が別の道に分散する難所は、相手の色が存在しないと仮定した一括集計と、実際に現れる色だけの差分に分解できます。三色同時に成立する経路だけ別に引けば重複も消えます。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>重心分解と偏差</h3><p>重心を一端とする経路は直接数え、他は重心からの非空な道二本を結びます。全端点組に対して数えた後、同じ部分木内の端点組の寄与を同じ定義で引きます。長さ d の道 x において色 c の本数を Cₓ(c)、偏差を fₓ(c)=3Cₓ(c)−d とすると、二本の道 x,y の合成で色 c が三分の一になる必要十分条件は fₓ(c)+fᵧ(c)=0 です。</p><p>三分の一の色の個数 k は0〜3です。条件を満たす二色の組の数を W、三色が同時に均等な経路の数を T として、各経路への寄与は二色組の数から三色の場合の2を引くので、答えは W−2T になります。</p>
+<h3>二色の偏差が同じ道で非負の場合</h3><p>一つの非空な道で非負偏差を持つ色は高々3個。したがって、この道に対して高々3組の色 (a,b) と偏差 (i,j) の照会を作り、相手側の偏差が (−i,−j) である道を数えます。両偏差がゼロなら双方から数えるので半分にすることに注意します。</p><p>処理対象の木の大きさを m、色の辺数を F、境界 T₀=⌈m<sup>2/3</sup>⌉ とします。DFS順に端点を並べると、色 c の本道における本数は、その色の各辺の子側部分木の区間に1を足したものです。よって変化点は高々2F 個。</p><ul><li>二色とも F≤T₀ の場合：変化点を併合して定数区間に分け、必要な深さが二色で一致するものを深さ別の端点リストの二分探索で数えます。</li><li>片方だけ F&gt;T₀ の場合：その色について (深さ,出現数,DFS番号) の索引を作り、もう一色の変化点区間内を検索します。</li><li>両方とも F&gt;T₀ の場合：該当する色は O(m/T₀) 種類なので、色組ごとに全端点走査しても O(m³/T₀²) です。</li></ul><p>この部分の計算量は O((mT₀+m²/T₀+m³/T₀²)log m) です。</p>
+<h3>二色の正の偏差が別の道にある場合</h3><p>色 a が道 x で正、色 b が道 y で正とします。道 x の長さを d、正偏差を h=fₓ(a) とし、相手の色 b に対する負偏差の大きさを rₓ(b)=d−3Cₓ(b) と書きます。相手の正偏差が rₓ(b)、相手の a に対する負偏差が h のときだけ一致します。</p><p>rₓ(b) を、まずすべての b で d と仮定した基本項と、実際に b が現れるとき「d の項を引き、d−3Cₓ(b) が正ならその項を足す」差分項に分解します。同色 a=b は除外します。両側をこの形に展開することで、基本同士は色を無視した深さと正偏差の照合（同色分を差し引く）、差分と基本は一方の色を指定した照合、差分同士は色組を指定して二つの座標を入れ替えた照合として集計できます。</p><p>色 b の木全体の出現数を Fᵦ とすると、d&gt;6Fᵦ なら二本の道を重複込みで結んでも色 b が三分の一にはなりません。この場合は差分を調べなくても基本項による一致は起きません。そのため、短い道では道に出現する色、長い道では Fᵦ≥d/6 の色に絞れば、調べる候補数は一つの道につき O(min(d,m/d))=O(√m) です。非負偏差の色を探す際にも同じ絞り込みが使えます。</p>
+<h3>三色の重複補正</h3><p>三色均等の場合、その二本の道には合計3種類しか色がありません。各道の出現色数は高々3なので、色集合と本数から求める相手側の条件を少数のキーにまとめます。</p><ul><li>三色と三色：色集合が一致し、本数の差が反転するものを数えます。</li><li>三色と二色以下：三色側の最大本数が目標本数であり、それぞれの不足分から相手が一意に決まります。</li><li>二色と一色：二色側の二色が同数で、別の一色が同じ本数。</li><li>二色と二色：共有色一つの本数の和と、二つの非共有色のそれぞれの本数が一致するもの（非共有色まで同じ組は引く）。</li></ul><p>各道につき定数個のキーで集計して、W−2T を得ます。重心分解の各段で処理対象の大きさは半分以下になり、全体 O(N<sup>5/3</sup>log² N) 時間、O(N√N) 空間で処理できます。実装では照会数に応じて全走査にも切り替えます。</p>
+<h3>C++17</h3><pre><code>#include&lt;bits/stdc++.h&gt;
+using namespace std;
+using L=long long; using P=pair&lt;int,int&gt;;
+using V=vector&lt;P&gt;;
+using T=array&lt;int,3&gt;;
+using Q=array&lt;int,4&gt;;
+struct Node{int c,d,end;};
+const int N=50010;
+V G[N]; int par[N],sz[N],ban[N],rem[N];
+L ans;
+template&lt;class K&gt; int get(const map&lt;K,int&gt;&amp;m,const K&amp;k){auto it=m.find(k);return it==m.end()?0:it-&gt;second;}
+L triple(const vector&lt;V&gt;&amp;z){
+ map&lt;V,int&gt; ex,dif; map&lt;T,int&gt; m;map&lt;Q,int&gt; m2;
+ map&lt;int,int&gt; one;
+ L ans=0;
+ for(auto p:z){
+  if(p.size()==1) one[p[0].second]++;
+  if(p.size()==2) for(int i:{0,1}){
+    auto [a,u]=p[i]; auto [b,v]=p[i^1];
+    ans+=get(m,{a,v-u,v})-get(m2,{a,v-u,v,b});
+    m[{a,u,v}]++;m2[{a,u,v,b}]++;
+  }
+  if(p.size()==3){
+   int t=p[0].second;
+   for(auto&amp;[a,c]:p)c=t-c;
+   ans+=get(dif,p);
+   for(auto&amp;[a,c]:p)c=-c;
+   dif[p]++;
+  }else ex[p]++;
+ }
+ for(auto p:z){
+  if(p.size()==2){
+   auto[a,u]=p[0];auto[b,v]=p[1];
+   if(u==v)ans+=get(one,u)-get(ex,{{a,u}})-get(ex,{{b,u}});
+  }
+  if(p.size()==3){
+   int t=0;for(auto [a,c]:p)t=max(t,c);
+   V q;for(auto [a,c]:p)if(t&gt;c)q.emplace_back(a,t-c);
+   ans+=get(ex,q);
+  }
+ }
+ return ans;
+}
+struct Obj {int a,d,h;};
+struct Rec {int id;unsigned short b,r;};
+L split(const vector&lt;Obj&gt;&amp;o, vector&lt;vector&lt;Rec&gt;&gt;&amp;rec){
+ map&lt;T,int&gt; f;map&lt;P,int&gt; base;
+ L ans=0;
+ for(auto [a,d,h]:o){
+  ans+=get(base,{h,d})-get(f,{a,h,d});
+  base[{d,h}]++;f[{a,d,h}]++;
+ }
+ vector&lt;vector&lt;Rec&gt;&gt; bu(rec.size());
+ for(int s=0;s&lt;(int)rec.size();s++){
+  vector&lt;int&gt; use;
+  for(auto v:rec[s]){
+    auto [a,d,h]=o[v.id];int b=v.b;
+    ans-=get(f,{b,h,d});
+    if(v.r)ans+=get(f,{b,h,v.r});
+    int k=max(a,b);
+    if(bu[k].empty()) use.push_back(k);
+    bu[k].push_back(v);
+  }
+  for(int k:use){
+    map&lt;P,int&gt; t;
+    for(auto v:bu[k]){
+      auto [a,d,h]=o[v.id];
+      if(a==s){
+        t[{h,d}]--;if(v.r)t[{h,v.r}]++;
+      }
+    }
+    for(auto v:bu[k]){
+      auto [a,d,h]=o[v.id];
+      if(a!=s){
+        ans-=get(t,{d,h}); if(v.r)ans+=get(t,{v.r,h});
+      }
+    }
+    vector&lt;Rec&gt;().swap(bu[k]);
+  }
+  vector&lt;Rec&gt;().swap(rec[s]);
+ }
+ return ans;
+}
+L same(const vector&lt;Node&gt;&amp;x,vector&lt;V&gt;&amp;ev,vector&lt;Q&gt;&amp;qs){
+ sort(qs.begin(),qs.end());
+ int n=x.size(), lim=ceil(pow(n,2./3));
+ vector&lt;vector&lt;int&gt;&gt; depth(n+1);
+ for(int i=0;i&lt;n;i++)depth[x[i].d].push_back(i);
+ vector&lt;T&gt; idx;int cache=-1;
+ L ans=0;
+ for(int i=0,j;i&lt;(int)qs.size();i=j){
+  auto [a,b,uu,vv]=qs[i];
+  j=i+1;while(j&lt;(int)qs.size()&amp;&amp;qs[j][0]==a&amp;&amp;qs[j][1]==b)j++;
+  auto&amp;A=ev[a];auto&amp;B=ev[b];
+  bool big=(int)A.size()&gt;2*lim;
+  int cost=B.size()+(big?0:A.size());
+  if((int)B.size()&gt;2*lim || (L)cost*(j-i)&gt;n*2){
+    map&lt;P,int&gt; M;
+    for(int k=i;k&lt;j;k++){
+      auto [aa,bb,u,v]=qs[k];M[{u,v}]+=u||v?2:1;
+    }
+    int ca=0,cb=0,ia=0,ib=0;
+    for(int k=0;k&lt;n;k++){
+      while(ia&lt;(int)A.size()&amp;&amp;A[ia].first==k)ca+=A[ia++].second;
+      while(ib&lt;(int)B.size()&amp;&amp;B[ib].first==k)cb+=B[ib++].second;
+      ans+=get(M,{x[k].d-3*ca,x[k].d-3*cb});
+    }
+    continue;
+  }
+  if(big&amp;&amp;cache!=a){
+    idx.clear();int ca=0,ia=0;
+    for(int k=0;k&lt;n;k++){
+      while(ia&lt;(int)A.size()&amp;&amp;A[ia].first==k)ca+=A[ia++].second;
+      idx.push_back({x[k].d,ca,k});
+    }
+    sort(idx.begin(),idx.end());cache=a;
+  }
+  for(int k=i,l;k&lt;j;k=l){
+    l=k+1;while(l&lt;j&amp;&amp;qs[l]==qs[k])l++;
+    auto [aa,bb,u,v]=qs[k];
+    int ca=0,cb=0,ia=0,ib=0,sum=0;
+    for(int p=0,r;p&lt;n;p=r){
+      if(!big)while(ia&lt;(int)A.size()&amp;&amp;A[ia].first==p)ca+=A[ia++].second;
+      while(ib&lt;(int)B.size()&amp;&amp;B[ib].first==p)cb+=B[ib++].second;
+      r=n;
+      if(!big&amp;&amp;ia&lt;(int)A.size())r=A[ia].first;
+      if(ib&lt;(int)B.size())r=min(r,B[ib].first);
+      int d=3*cb+v;
+      if(d&gt;n||d&lt;u||(d-u)%3)continue;
+      if(big){
+        int c=(d-u)/3;
+        sum+=lower_bound(idx.begin(),idx.end(),T{d,c,r})-lower_bound(idx.begin(),idx.end(),T{d,c,p});
+      }else if(d==3*ca+u){
+        auto&amp;D=depth[d];
+        sum+=lower_bound(D.begin(),D.end(),r)-lower_bound(D.begin(),D.end(),p);
+      }
+    }
+    ans+=(L)sum*(l-k)*(u||v?2:1);
+  }
+ }
+ return ans;
+}
+
+L run(vector&lt;Node&gt;x,bool all){
+ int n=x.size();if(!n)return 0;
+ int m=0;
+ for(auto &amp;u:x)if(!rem[u.c])rem[u.c]=++m;
+ vector&lt;int&gt; cnt(m+1),freq(m+1),ord,st,act,cand;
+ vector&lt;V&gt; ev(m+1),z;
+ for(auto u:x)freq[rem[u.c]]++;
+ for(auto u:x)if(rem[u.c]){ord.push_back(rem[u.c]);rem[u.c]=0;}
+ for(int i=0;i&lt;n;i++)if(!rem[x[i].c])rem[x[i].c]=ord[rem[0]++];
+ rem[0]=0;
+ vector&lt;int&gt; old;
+ for(auto&amp;u:x){old.push_back(u.c);u.c=rem[u.c];}
+ for(int c:old)rem[c]=0;
+ sort(ord.begin(),ord.end(),[&amp;](int a,int b){return freq[a]&gt;freq[b];});
+ vector&lt;Obj&gt; o;
+ vector&lt;vector&lt;Rec&gt;&gt; rec(m+1);
+ vector&lt;Q&gt; qs;
+ L direct=0;
+ for(int i=0;i&lt;=n;i++){
+  while(!st.empty()&amp;&amp;x[st.back()].end==i){
+    int a=x[st.back()].c;st.pop_back();
+    ev[a].emplace_back(i,-1);if(!--cnt[a])act.pop_back();
+  }
+  if(i==n)break;
+  int c=x[i].c,d=x[i].d;
+  if(!cnt[c]++)act.push_back(c);
+  ev[c].emplace_back(i,1);st.push_back(i);
+  if(act.size()&lt;=3){
+    V p;for(int a:act)p.emplace_back(a,cnt[a]);sort(p.begin(),p.end());z.push_back(p);
+  }
+  cand.clear();
+  if((L)d*d&lt;=6*n){for(int a:act)if(freq[a]*6&gt;=d)cand.push_back(a);}
+  else for(int a:ord){if(freq[a]*6&lt;d)break;if(cnt[a])cand.push_back(a);}
+  int ng=0,g[3],zeros=0;
+  for(int a:cand)if(3*cnt[a]&gt;=d){
+    g[ng++]=a;zeros+=3*cnt[a]==d;
+  }
+  if(all&amp;&amp;zeros&gt;=2)direct++;
+  for(int k=0;k&lt;ng;k++){
+    for(int j=0;j&lt;k;j++){
+      int a=g[k],b=g[j];if(P(freq[a],a)&lt;P(freq[b],b))swap(a,b);
+      qs.push_back({a,b,3*cnt[a]-d,3*cnt[b]-d});
+    }
+    int a=g[k],h=3*cnt[a]-d;
+    if(h&lt;=0||h&gt;n)continue;
+    int id=o.size();o.push_back({a,d,h});
+    for(int b:cand)if(b!=a)
+     rec[min(a,b)].push_back({id,(unsigned short)b,(unsigned short)max(0,d-3*cnt[b])});
+  }
+ }
+ return direct*2+same(x,ev,qs)+2*split(o,rec)-4*triple(z);
+}
+void decomp(int v){
+ vector&lt;int&gt; q{v};par[v]=0;
+ for(int i=0;i&lt;(int)q.size();i++){
+   int a=q[i];sz[a]=1;
+   for(auto [b,c]:G[a])if(!ban[b]&amp;&amp;b!=par[a])q.push_back(b),par[b]=a;
+ }
+ if(q.size()&lt;4)return;
+ int root=0,n=q.size();
+ for(int i=n-1;i&gt;=0;i--){
+  int a=q[i],big=n-sz[a];
+  for(auto [b,c]:G[a])if(!ban[b]&amp;&amp;b!=par[a])big=max(big,sz[b]);
+  if(2*big&lt;=n)root=a;
+  if(par[a])sz[par[a]]+=sz[a];
+ }
+ ban[root]=1;
+ vector&lt;Node&gt; all;
+ vector&lt;int&gt; sub;
+ for(auto [a,c]:G[root])if(!ban[a]){
+   sub.push_back(a);
+   vector&lt;Node&gt; x;
+   vector&lt;Q&gt; st{{a,root,c,1}};
+   while(!st.empty()){
+     auto [b,p,t,d]=st.back();st.pop_back();
+     if(!b){x[p].end=x.size();continue;}
+     st.push_back({0,(int)x.size(),0,0});x.push_back({t,d,0});
+     for(auto [e,f]:G[b])if(!ban[e]&amp;&amp;e!=p)st.push_back({e,b,f,d+1});
+   }
+   if(x.size()&gt;1)ans-=run(x,false);
+   int offset=all.size();
+   for(auto u:x)all.push_back({u.c,u.d,u.end+offset});
+ }
+ ans+=run(all,true);
+ for(int a:sub)decomp(a);
+}
+int main(){
+ ios::sync_with_stdio(false);cin.tie(nullptr);
+ int n;
+ while(cin&gt;&gt;n){
+   for(int i=1;i&lt;=n;i++)G[i].clear(),ban[i]=0;
+   for(int i=1;i&lt;n;i++){int a,b,c;cin&gt;&gt;a&gt;&gt;b&gt;&gt;c;G[a].push_back({b,c});G[b].push_back({a,c});}
+   ans=0;decomp(1);cout&lt;&lt;ans/2&lt;&lt;'\n';
+ }
+}
+
+</code></pre>
+<p class="small">独立検証：初回は重心集計を強制した10,000例、提出コード2,400例、最大6形状（最長5.685秒）。第二試行は4,000例と最大3形状（最長1.091秒）。親側でさらに250例の色列直接列挙を両コードと照合、最大の三形状を両コードで比較し、第二コード単独で全異色鎖と混合長鎖も検査。9色周期鎖では初回4.882秒／第二0.220秒で解答一致。二重証人の組を制限する初回の解法と、偏差の符号およびDFS変化点を使う第二の解法を別々に検証し、第二の実装を掲載。</p>
+<p class="small">既出調査：<a href="https://discuss.codechef.com/t/editorial-cntit/51067">CodeChef CNTIT</a> は過半数を占める一意な色の条件を扱い、<a href="https://atcoder.jp/contests/abc163/editorial/420">ABC163 F</a> は色が一度以上現れる経路の計数を扱います。本問は三分の一の色を二種類以上同時に要求するため異なる問題です。自サイトの木問題も比較し、同一の設定・核心は確認できませんでした。新規性を保証するものではありません。</p>
+</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
