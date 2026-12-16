@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>四列の入れ替え | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p003" data-seconds="188"><div class="meta"><a class="number permalink" href="#p003">#003</a><span>2026-12-16</span><span class="time">約 3m 8s · Astra persistent（改訂版）</span></div><h2 class="problem-title">四列の入れ替え</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>四列の入れ替え | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p003" data-seconds="188"><div class="meta"><a class="number permalink" href="#p003">#003</a><span>2026-12-16</span><span class="time">約 3m 8s · Astra persistent（改訂版）</span></div><p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p><h2 class="problem-title">四列の入れ替え</h2>
 <p>N 行4列の盤面があり、最初はどの行も左から 1,2,3,4 です。目標の j 行目は、左から整数列 P<sub>j</sub> の順になっている必要があります。</p>
 <p>1回の操作で 1 ≤ i ≤ 3 と 1 ≤ L ≤ N を選び、上から L 行目までのすべての行で、i 列目と i+1 列目の値を交換します。</p><p>目標の盤面にするための最小操作回数を求めてください。</p>
 <p class="revision"><strong>改訂版。</strong> 2026-12-16：N≤400 から N≤200000 に変更し、新規初見ソルバーで再計測。初版は4分11秒、改訂版は3分8秒。順位には改訂版の計測を使います。</p>
@@ -9,17 +9,21 @@ P_1
 P_2
 …
 P_N</pre><h3>出力</h3><p>最小操作回数を整数で1行に出力してください。</p>
-<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
-4213
-1324</pre></div><div class="sample"><h4>出力</h4><pre>4</pre></div></div><p>(i,L)=(1,1),(3,1),(2,2),(1,1) の順に操作できます。</p>
-<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
-3214
-1243</pre></div><div class="sample"><h4>出力</h4><pre>5</pre></div></div>
-<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
-3412
-2143
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
 1324
-1243</pre></div><div class="sample"><h4>出力</h4><pre>8</pre></div></div>
+1324
+1234</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><p>操作 (i,L) = (2,2) で、上の2行だけの2列目と3列目を交換します。3行目は変わりません。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+1234
+1324
+1234</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><p>例1と同じ操作の後、(2,1) で1行目だけを元に戻します。2行目に届く操作は必ず1行目にも届くので、1回では達成できません。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+2341
+1342
+1324</pre></div><div class="sample"><h4>出力</h4><pre>3</pre></div></div><p>順に (1,1)、(2,3)、(3,2) と操作します。2回目の直後は上から <code>2314</code>、<code>1324</code>、<code>1324</code> です。最後に上の2行だけの右端2列を交換します。1行目の値1は左端から右端まで移るので、少なくとも3回必要です。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
+3214
+1243</pre></div><div class="sample"><h4>出力</h4><pre>5</pre></div></div><p>まず (1,1)、(2,1)、(1,1) で1行目を <code>3214</code> にします。次に (3,2)、(3,1) で、2行目だけに右端2列の交換が残ります。1行目では1、2、3のどの2個も前後が逆になるので、これらの間で少なくとも3回の交換が必要です。さらに2行目の値4を動かす間に、1行目の値4もいったん右端を離れて戻る必要があり、これに少なくとも2回かかります。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>下の行から作ると、上の行にだけ届く交換はすでにある交換列の好きな位置への挿入になる。次の挿入先で他に劣る状態を捨てる規則を機械的に繰り返すと、あらゆる長さの交換列を87状態の有限グラフで正確に扱える。</p></details>
 <details><summary>解説（ネタバレ）</summary><h3>挿入と状態の支配関係</h3><p>列 i,i+1 の交換を文字 i で表す。各行に作用した交換の語 w<sub>j</sub> を時系列に並べると、w<sub>j+1</sub> は w<sub>j</sub> の部分列。逆に空語から下の行→上の行の順に任意位置へ文字を挿入していけば、挿入時の行番号を操作の L とすることで実際の操作列を再現できる。最小化するのは挿入文字数の総和である。</p><p>同じ順列でも空語と 11 では、次に挿入できる結果が異なる。状態 x の出力順列を p(x)、末尾に c を読む遷移を T<sub>c</sub>(x)、一文字挿入先の候補集合を I(x) とする。x≼y は x を y で代用できるという向きの半順序。集合 B が A を覆うとは、任意の a∈A に対し a≼b となる b∈B があること。M(A) は極大元の集合、D(x)={T<sub>1</sub>(x),T<sub>2</sub>(x),T<sub>3</sub>(x)}、e は初期状態とする。</p>
 <h3>有限表に要求する三条件</h3><ol><li>x≼y なら p(x)=p(y)、各 T<sub>c</sub>(x)≼T<sub>c</sub>(y)、かつ I(y) は I(x) を覆う。</li><li>I(e)=M(D(e))。</li><li>I(T<sub>c</sub>(x))=M(D(T<sub>c</sub>(x)) ∪ {T<sub>c</sub>(t):t∈I(x)})。</li></ol><p>語 w を読んだ状態 x と、w に任意の一文字を挿入した状態全体 J(w) について、I(x)⊆J(w) かつ I(x) が J(w) を覆うことを語長帰納で示す。空語は条件2。w の末尾に c を付けた語では、挿入位置が最後の c より前か後かによって J(wc)=D(T<sub>c</sub>(x)) ∪ {T<sub>c</sub>(t):t∈J(w)}。単調性と帰納仮定から J(w) を I(x) に替え、極大元だけ残しても包含と被覆を保つ。条件3で帰納が閉じる。</p><p>従って I(x) の各元への辺は実際の挿入で実現できる。逆に実際の挿入列は、条件1により毎時点で出力順列が等しく実状態を支配する状態の道に置き換えられる。よって候補を捨てても最適値は変わらない。</p>

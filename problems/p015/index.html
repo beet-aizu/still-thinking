@@ -1,13 +1,21 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ひとつだけの最大値 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p015" data-seconds="82"><div class="meta"><a class="number permalink" href="#p015">#015</a><span>2026-12-16</span><span class="time">約 1m 22s · Astra persistent（改訂版）</span></div><h2 class="problem-title">ひとつだけの最大値</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ひとつだけの最大値 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p015" data-seconds="82"><div class="meta"><a class="number permalink" href="#p015">#015</a><span>2026-12-16</span><span class="time">約 1m 22s · Astra persistent（改訂版）</span></div>
+<p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p>
+<h2 class="problem-title">ひとつだけの最大値</h2>
 <p>各項が 1 以上 M 以下の長さ N の整数列のうち、長さ K のどの連続部分列でも、最大値をとる項がちょうど一つであるものを数えてください。</p>
 <p class="revision"><strong>改訂版。</strong> 2026-12-16：N≤3500 から N≤300 に変更。M≤10¹⁸ を維持し、数え上げと補間の核心を残して NTT を不要にした。初版2分25秒、新規初見試行1分22秒。順位は改訂版の計測。</p>
 <h3>制約</h3><ul><li>1 ≤ K ≤ N ≤ 300</li><li>1 ≤ M ≤ 10<sup>18</sup></li><li>入力は全て整数。</li><li>想定時間制限2秒、メモリ256MB。</li></ul>
 <h3>入力</h3><pre>N K M</pre><h3>出力</h3><p>答えを 998244353 で割った余りを出力してください。</p>
-<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5 3 3</pre></div><div class="sample"><h4>出力</h4><pre>56</pre></div></div>
-<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>7 4 3</pre></div><div class="sample"><h4>出力</h4><pre>240</pre></div></div>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 3 2</pre></div><div class="sample"><h4>出力</h4><pre>3</pre></div></div>
+<p>先頭の 3 項にも末尾の 3 項にも、2 がちょうど一つ必要です。該当する列は <code>1 1 2 1</code>、<code>1 2 1 1</code>、<code>2 1 1 2</code> の 3 通りです。最後の列のように、列全体では最大値が複数回現れても構いません。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5 3 3</pre></div><div class="sample"><h4>出力</h4><pre>56</pre></div></div>
+<p><code>3 1 2 1 3</code> は条件を満たしますが、<code>3 1 1 1 3</code> は中央の 3 項で最大値が重なるので数えません。条件を満たす列のうち、3 が 0 個のものは 3 通り、1 個のものは 34 通り、2 個のものは 19 通りです。</p>
 <h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 4 4</pre></div><div class="sample"><h4>出力</h4><pre>144</pre></div></div>
+<p>調べるのは列全体だけです。例えば最大値が 3 なら、3 を置く場所が 4 通り、残りの 3 項はそれぞれ 1 か 2 なので 4 × 2³ = 32 通りです。最大値が 2、3、4 の場合を合わせると 4 + 32 + 108 = 144 通りです。</p>
 <h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 2 1</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
+<p>作れるのは <code>1 1 1 1</code> だけです。隣り合う 2 項はどこでも同じ値なので、条件を満たしません。</p>
+<h3>入出力例 5</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 1 1000000000000000000</pre></div><div class="sample"><h4>出力</h4><pre>255158771</pre></div></div>
+<p>長さ 1 の部分列なら、その 1 項だけが最大値をとります。すべての列が条件を満たすので、10<sup>54</sup> を 998244353 で割った余りを出力します。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>最大値で列を切ると、その最大値を含む窓は間隔だけで判定でき、残りは値域が一つ小さい同じ問題になる。値の大小関係を保てば値自体は選び直せるので、答えは値域 M の次数 N 以下の多項式になる。</p></details>
 <details><summary>解説（ネタバレ）</summary><h3>巨大な M を小さくする</h3><p>長さ n、値域 [1,m] の条件を満たす列の個数を F(n,m) とする。使う値が j 種類なら小さい順に 1,…,j へ置いても各窓の最大値を取る位置は変わらず、元の j 個の値は自由に選べる。1,…,j をすべて使う適格列の個数を c<sub>j</sub> とすれば</p><pre>F(N,m) = Σ(j=0..N) c_j C(m,j)</pre><p>パスカルの等式より ΔC(m,j)=C(m,j−1) なので c<sub>j</sub>=Δ<sup>j</sup>F(N,0)。従って F(N,0),…,F(N,N) だけを求め、隣接する差を繰り返し取ることで全係数を得られる。法は素数、N&lt;法なので二項係数 C(M,j) は前項に (M−j+1)/j を掛けて計算できる。</p><h3>最大値 m で切る</h3><p>F(0,m)=1、正の n について F(n,0)=0。前の段 A<sub>i</sub>=F(i,m−1) が既知とする。n≥K の列を m の出現位置で切ると、各ブロック自体が条件を満たすことと、連続する m の間に K−1 個以上の項があることが必要十分。距離が K 未満の二つの m は長さ K の一つの窓に必ず収まるからである。逆に m を含む窓は m が一つだけなら自動的に適格、含まない窓は一つのブロック内である。</p><p>直前に m が一つある状態から、距離条件を保ち n 項並べる方法を G<sub>n</sub> とする。次の m がないか、次の m まで i 項のブロックを置くかで分ける。</p><pre>G_n = A_n + Σ(i=K−1..n−1) A_i G_(n−1−i)
 F(n,m) = A_n + Σ(i=0..n−1) A_i G_(n−1−i)   (n≥K)</pre><p>元の列では最初の m の手前に距離制約がないので、二つ目の和は0から。直前 m からの距離制約は接尾辞が短くても適用する。一方、元の列が n&lt;K なら窓がないので F(n,m)=m<sup>n</sup>（ここは漸化式を適用しない）。G は n の小さい順に計算できる。各 m の段 O(N²)、前進差分 O(N²)、逆元と二項係数は O(N)、合計 O(N³) 時間、O(N) 領域。</p><details><summary>参考実装（C++17、NTTを使わない）</summary><pre><code>#include &lt;iostream&gt;

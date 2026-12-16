@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ちょうど K 本の道 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p010" data-seconds="86"><div class="meta"><a class="number permalink" href="#p010">#010</a><span>2026-12-16</span><span class="time">約 1m 26s · Astra persistent（改訂版）</span></div><h2 class="problem-title">ちょうど K 本の道</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ちょうど K 本の道 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p010" data-seconds="86"><div class="meta"><a class="number permalink" href="#p010">#010</a><span>2026-12-16</span><span class="time">約 1m 26s · Astra persistent（改訂版）</span></div><p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p><h2 class="problem-title">ちょうど K 本の道</h2>
 <p>頂点 1,…,N の無向木があります。辺 i は頂点 u<sub>i</sub> と v<sub>i</sub> を結び、その辺を通るたびに向きによらず通行料 w<sub>i</sub> を支払います。各質問 (s,t,K) について、頂点 s から頂点 t まで辺をちょうど K 回通って移動するとき、支払う通行料の最小値を求めてください。同じ辺や頂点を何回通ってもかまいません。移動できなければ −1 を出力してください。</p>
 <p class="revision"><strong>改訂版。</strong> 2026-12-16：N,Q≤60000 から N,Q≤2000 に変更。核心を残して重い高速化を不要にした。K≤10⁹ は維持。初版2分11秒、改訂版の新規初見試行1分26秒。順位は改訂版で計測。</p>
 <h3>制約</h3><ul><li>2 ≤ N ≤ 2000、1 ≤ Q ≤ 2000</li><li>1 ≤ u<sub>i</sub>,v<sub>i</sub> ≤ N、1 ≤ w<sub>i</sub> ≤ 10<sup>6</sup></li><li>1 ≤ s,t ≤ N、0 ≤ K ≤ 10<sup>9</sup></li><li>与えられるグラフは木。</li><li>想定実行時間制限：2秒、メモリ256MB。</li></ul><h3>入力</h3><pre>N Q
@@ -9,24 +9,33 @@ u_(N−1) v_(N−1) w_(N−1)
 s_1 t_1 K_1
 …
 s_Q t_Q K_Q</pre><h3>出力</h3><p>各質問の答えを1行ずつ出力してください。</p>
-<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5 7
-1 2 8
-2 3 8
-2 4 5
-4 5 1
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 6
+1 2 3
+2 3 5
 1 3 2
 1 3 4
-1 3 6
-1 3 7
-1 1 4
-5 5 0
-2 4 3</pre></div><div class="sample"><h4>出力</h4><pre>16
-26
-28
+1 3 1
+1 3 3
+2 2 0
+1 2 0</pre></div><div class="sample"><h4>出力</h4><pre>8
+14
 -1
-26
+-1
 0
-7</pre></div></div>
+-1</pre></div></div><p>1問目は 1 → 2 → 3 で料金は 3 + 5 = 8 です。2問目は 1 → 2 → 1 → 2 → 3 と進み、料金は 3 + 3 + 3 + 5 = 14 です。</p><p>3問目は1回では届きません。4問目も、1から奇数回進むと必ず2にいるので不可能です。最後の2問は移動が0回なので、出発点と到着点が同じときだけ料金0で達成できます。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5 2
+1 2 3
+2 3 3
+2 4 6
+4 5 1
+1 3 6
+1 3 8</pre></div><div class="sample"><h4>出力</h4><pre>18
+22</pre></div></div><p>1問目は 1 → 2 → 1 → 2 → 1 → 2 → 3 で料金18です。料金1の辺を使うと、1 → 2 → 4 → 5 → 4 → 2 → 3 で料金20になり、かえって高くなります。</p><p>2問目では 1 → 2 → 4 → 5 → 4 → 5 → 4 → 2 → 3 と進むと、料金は 3 + 6 + 4 × 1 + 6 + 3 = 22 です。今度は料金3の辺だけを8回通るよりも安くなります。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2 2
+1 2 1000000
+1 1 1000000000
+1 2 999999999</pre></div><div class="sample"><h4>出力</h4><pre>1000000000000000
+999999999000000</pre></div></div><p>辺は1本だけなので、通るたびに頂点1と2を行き来します。偶数回なら頂点1、奇数回なら頂点2に着き、どちらの質問でも料金は通過回数の100万倍です。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>余った歩数を複数の寄り道に分ける必要はない。どんな歩行からも、その中で最も安い辺のそばまで単純路から一度だけ往復し、残りをその辺で往復する、同じ歩数でより高くない歩行を作れる。</p></details>
 <details><summary>解説（ネタバレ）</summary><h3>使った中で最も安い辺に往復を集める</h3><p>頂点 v に接する辺の最小通行料を m(v) とする。頂点 x,y の単純路の辺数を d(x,y)、料金の合計を D(x,y) と書く。各質問で全頂点 v を試し、r=K−d(s,v)−d(v,t) が非負の偶数のときだけ、次の値を候補にする。</p><pre>D(s,v)+D(v,t)+r m(v)</pre><p>候補が空なら−1、そうでなければ最小値が答え。</p><h3>証明</h3><p>候補は s→v を単純路で進み、v の最安隣接辺を r/2 回往復し、v→t を単純路で進めば実現できる。逆に K&gt;0 の任意の歩行を取り、その中で通行料が最小の辺の端点 v を訪れた時点で歩行を二分する。木上の歩行から隣り合う往復を消し続ければ、各部分は単純路になる。頂点を再訪する最短の部分は往復または長さ3以上の単純閉路だが、木には後者がないからである。</p><p>取り除いた移動は合計 r 回で、r は非負の偶数。元の歩行で使われたすべての辺の通行料は m(v) 以上なので、この候補の費用は元の歩行以下。従って候補全体の最小値が最適値に一致する。K=0 の場合も s=t=v のときだけ候補があり、値は0。</p><h3>計算量</h3><p>各質問について s,t を根として2回 DFS し、各頂点への辺数と料金の和を求める。候補を全頂点について計算して O(NQ) 時間、O(N) 領域。最大料金は10<sup>15</sup>なので64ビット整数を使う。</p><details><summary>参考実装（C++17）</summary><pre><code>#include &lt;algorithm&gt;
 #include &lt;iostream&gt;

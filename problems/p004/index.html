@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>赤と青を一緒に運ぶ | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p004" data-seconds="153"><div class="meta"><a class="number permalink" href="#p004">#004</a><span>2026-12-16</span><span class="time">約 2m 33s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">赤と青を一緒に運ぶ</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>赤と青を一緒に運ぶ | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p004" data-seconds="153"><div class="meta"><a class="number permalink" href="#p004">#004</a><span>2026-12-16</span><span class="time">約 2m 33s · Astra persistent（2試行の最短）</span></div><p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p><h2 class="problem-title">赤と青を一緒に運ぶ</h2>
 <p>円周上に N 個の箱があり、各箱には赤い石と青い石が入っています。箱 i の最初の石の個数はそれぞれ R<sub>i</sub>, B<sub>i</sub>、目標の個数は U<sub>i</sub>, V<sub>i</sub> です。</p>
 <p>1回の操作で、隣り合う箱の一方を出発元、もう一方を移動先として選びます。出発元から移動先へ、その時点で出発元にある個数を上限として、赤と青の石をそれぞれ好きな個数だけ移せます。ただし合計で少なくとも1個は移します。石を逆方向へ同時に移すことはできません。</p>
 <p>すべての箱を目標どおりにするための最小操作回数を求めてください。</p>
@@ -12,6 +12,22 @@ U_1 V_1
 …
 U_N V_N</pre><h3>出力</h3><p>最小操作回数を出力してください。</p>
 <h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+3 3
+0 0
+0 0
+0 0
+2 1
+0 0
+0 0
+1 2</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><p>箱1と箱4は隣り合っています。箱1から箱4へ赤1個と青2個を一緒に運ぶと、箱1に赤2個と青1個が残り、どちらの箱も目標どおりになります。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+1 0
+0 1
+0 0
+0 1
+1 0
+0 0</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><p>赤を箱1から箱2へ、青を箱2から箱1へ移します。同じ2箱の間でも、向きが逆なので別々の操作が必要です。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
 0 0
 3 0
 0 0
@@ -19,25 +35,7 @@ U_N V_N</pre><h3>出力</h3><p>最小操作回数を出力してください。<
 1 1
 0 1
 1 1
-1 0</pre></div><div class="sample"><h4>出力</h4><pre>5</pre></div></div><p>箱2→1へ赤1個、4→1へ青3個、1→2へ青2個、2→3へ赤2個・青1個、3→4へ赤1個の順に移せば、5回で達成できます。</p>
-<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
-2 3
-0 0
-0 0
-0 0
-2 3
-0 0</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div>
-<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
-2 0
-0 0
-0 2
-0 1
-1 0
-0 1
-1 0
-0 1
-2 0
-0 1</pre></div><div class="sample"><h4>出力</h4><pre>6</pre></div></div>
+1 0</pre></div><div class="sample"><h4>出力</h4><pre>5</pre></div></div><p>下の順に運びます。4回目に、箱2が直前に受け取った青2個のうち1個を赤と一緒に運ぶのがポイントです。</p><ul><li>箱2 → 箱1：赤1個</li><li>箱4 → 箱1：青3個</li><li>箱1 → 箱2：青2個</li><li>箱2 → 箱3：赤2個と青1個</li><li>箱3 → 箱4：赤1個</li></ul><p>どの箱にも足りない色があるので、4回で済ませるなら各箱が石を受け取れるのは1回だけです。ところが最初の移動先は空の箱1か箱3で、どちらも赤と青の両方が必要です。最初から両方を送れる箱はありません。</p>
 <p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約153秒、2回目約181秒（核心発見約51秒、一般証明確定約146秒、実装・全例一致約94秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（153秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>各辺の輸送量が決まっても、まだ届いていない石は送れない。方向ごとの追加手数は、終端の辺で送る赤・青の両方を初期在庫だけで賄える最短区間の長さから1を引いた値になる。</p></details>
 <details><summary>解説（ネタバレ）</summary><p>各色だけを独立に考えれば、累積差の最小値を基準にして輸送量が0の辺で円を切り、一方向に送ることができる。各色 N−1 回以下、合計 2(N−1) 回以下で必ず目標にできる。両色をまとめると、さらに回数を削減できる。</p>
