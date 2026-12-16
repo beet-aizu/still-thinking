@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>四隅がそろったら | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p030" data-seconds="98"><div class="meta"><a class="number permalink" href="#p030">#030</a><span>2026-12-16</span><span class="time">約 1m 38s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">四隅がそろったら</h2>
+<p>N 行 N 列の盤面があり、各マスには 0 か 1 が書かれています。</p><p>異なる 2 行と異なる 2 列を選びます。交わる 4 マスの数字がすべて同じなら、その 4 マスだけを同時に反転できます（0 は 1 に、1 は 0 にする）。選ぶ行どうし、列どうしは隣り合っていなくても構いません。</p>
+<p>この操作を 0 回以上行って得られる盤面は何通りですか。998244353 で割った余りを求めてください。操作の手順が違っても、得られる盤面が同じなら 1 通りと数えます。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 2000</li><li>盤面の各マスは 0 または 1。</li></ul><h3>入力</h3><pre>N
+S₁
+⋮
+Sₙ</pre><p>Sᵢ は上から i 行目に対応する長さ N の二進文字列。</p><h3>出力</h3><p>答えを 998244353 で割った余りを 1 行に出力。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
+00
+00</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+001
+010
+100</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+0000
+0000
+0000
+0000</pre></div><div class="sample"><h4>出力</h4><pre>248</pre></div></div>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
+10110
+10010
+01101
+00100
+01011</pre></div><div class="sample"><h4>出力</h4><pre>32640</pre></div></div>
+<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 検証完了112.927秒、97.839秒。正しい核心確定47.380秒、39.367秒。いずれも過去情報を認識していないと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>5×5 だけ全数検証すると、どれほど大きな盤でも各行・列の偶奇と 1 の総数の mod 4 だけで到達可能性が決まる。その盤面数も、4乗根を重みに置けばわずか4つの多項式評価で数えられる。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>不変量</h3><p>各行の 1 の個数の偶奇、各列のそれ、1 の総数の mod 4 を署名と呼ぶ。操作で行・列の個数は 0 または ±2、全体は ±4 変化するので署名は不変。しかし小盤面では十分ではない。例えば例2は操作ができない。N≤4は実際の操作を幅優先探索すればよい。</p>
+<h3>5×5 補題（計算機援用の全数証明）</h3><p>5×5 では同じ署名の盤面は必ず連結する。この補題は末尾の有限検証コードで全数を確認する。奇数行を先頭、奇数列を先頭に並べ替えれば、奇数行数 R、奇数列数 C は同じ偶奇を持つ 0〜5 の18組に限られる。各組で左上4×4を自由に選ぶと、指定偶奇から残りは一意に決まり、総数 mod 4 ごとの個数がわかる。各署名の代表からすべての合法操作を幅優先探索し、その到達数が署名の個数に等しいことを確認する。36署名、1,179,648盤面の全数検証と行列置換の対称性により全33,554,432盤面をカバーする。以下はこの有限補題を用いた一般証明で、ランダムな実験からの推測ではない。</p>
+<h3>任意の N≥5 への拡張</h3>
+<p>現在盤と同じ署名の目標盤との差を XOR で表す。行・列の差の偶奇が0なので、差は左上(N−1)×(N−1)の各不一致(i,j)に対する長方形 R(i,j)={i,N}×{j,N} の XOR で表現できる。</p>
+<p>偶数個のマスからなる集合 U を反転した場合の 1 の総数の変化の半分を mod 2 で取った値を q(U) とする。初期の各値を b(x) とすれば、変化量は Σ(1−2b(x)) である。したがって q(U△V)=q(U)+q(V)+|U∩V| (mod 2)。差全体の q は0である。</p>
+<p>差分を構成する長方形のうち、高々3個を選び、その XOR の q を0にできる。</p>
+<ol><li>q=0 の長方形があれば1個選ぶ。</li><li>全て q=1 の場合、同じ i または j を持つ2個があれば選ぶ。交差が2マスなので q=1+1+2≡0。</li><li>そうでなければどの2個も1マスだけ交差する。全体の q が0なので1個・2個だけの場合は不可能。3個選ぶと q=3+3≡0。</li></ol>
+<p>選んだ XOR は署名を保つ。使う行と列はそれぞれ高々4本なので、5本ずつに拡張し、5×5 補題で合法操作だけによってその XOR を実現できる。差分から選んだ長方形を除き、同じ手順を繰り返せば目標に到達する。よって署名一致は十分でもある。</p>
+<h3>4乗根で数える</h3><p>法 P=998244353 で I=3^((P−1)/4) と置くと I²=−1。行列の偶奇だけ固定した盤面全体 S は左上(N−1)×(N−1)が自由なので、T=2^((N−1)²)個。初期の総数を w、各盤面の総数を W とする。W−w は偶数なので、総数 mod 4 まで一致する個数は</p><pre>(T + I^(−w) Z) / 2
+Z = Σ_{S} I^W</pre>
+<p>指定行偶奇 pᵢ、列偶奇 tⱼ に対し、各条件の指示関数を (1+(−1)^(実測値+指定値))/2 で表し、積を展開する。行集合 U と列集合 V を選ぶ項で a=|U|、b=|V| とすると、一方だけ選ばれたマスは N(a+b)−2ab 個。各マスの 0,1 を足した因子は、両方選ぶか両方選ばないなら 1+I、一方だけなら 1−I。比 (1−I)/(1+I)=−I なので、積は (1+I)^(N²) z^(a+b)(−1)^(ab)（z=(−I)^N）である。</p>
+<p>奇数行数 r、奇数列数 c を用いて Fₕ(x)=(1+x)^(N−h)(1−x)^h と定義する。行集合の符号付き和は Fᵣ、列集合は F꜀ になる。したがって A=Fᵣ(z)、B=Fᵣ(−z)、C=F꜀(z)、D=F꜀(−z) とし a の偶奇を分ければ、</p><pre>Z = 2^(−2N) (1+I)^(N²) ((A+B)C+(A−B)D)/2</pre><p>となる。すべて剰余上の厳密な演算であり、0^0=1 とする。</p>
+<h3>計算量</h3><p>N≥5では盤面読み取り O(N²)、それ以後は累乗計算 O(log N)。偶奇・総数の集計に O(N) の補助領域（参考実装では入力盤面も保持するため全体 O(N²)）。N≤4では最大2^16盤面を探索する。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using ll=long long;
+const ll P=998244353;
+ll pw(ll a,int b){
+    ll x=1;
+    while(b){if(b&amp;1)x=x*a%P;a=a*a%P;b&gt;&gt;=1;}
+    return x;
+}
+int small(int n,int start){
+    vector&lt;int&gt; rect;
+    for(int i=0;i&lt;n;i++)for(int k=0;k&lt;i;k++)
+    for(int j=0;j&lt;n;j++)for(int l=0;l&lt;j;l++){
+        int m=0;
+        for(int u:{i,k})for(int v:{j,l})m|=1&lt;&lt;(u*n+v);
+        rect.push_back(m);
+    }
+    vector&lt;char&gt; seen(1&lt;&lt;(n*n));
+    vector&lt;int&gt; q{start};seen[start]=1;
+    for(int i=0;i&lt;(int)q.size();i++)for(int m:rect){
+        int x=q[i],y=x^m;
+        if(!seen[y]&amp;&amp;((x&amp;m)==0||(x&amp;m)==m))seen[y]=1,q.push_back(y);
+    }
+    return q.size();
+}
+ll calc(int n,int r,int c,int w){
+    // Fourier projection of i^(sum - w); i^2 = -1.
+    ll I=pw(3,(P-1)/4), z=pw(I,(4-n%4)%4);
+    auto eval=[&amp;](int cnt,ll t)-&gt;ll{
+        return pw((1+t)%P,n-cnt)*pw((P+1-t)%P,cnt)%P;
+    };
+    ll A=eval(r,z),B=eval(r,P-z),C=eval(c,z),D=eval(c,P-z);
+    // sum of (-1)^(ab) times the row and column weights.
+    ll s=((A+B)*C%P+(A-B+P)*D%P)%P*((P+1)/2)%P;
+    ll bias=pw(1+I,n*n)*pw(I,(4-w%4)%4)%P*s%P*pw((P+1)/2,2*n)%P;
+    return (pw(2,(n-1)*(n-1))+bias)%P*((P+1)/2)%P;
+}
+ll solve(vector&lt;string&gt; const&amp; a){
+    int n=a.size(),mask=0,r=0,c=0,w=0;
+    vector&lt;int&gt; col(n);
+    for(int i=0;i&lt;n;i++){
+        int parity=0;
+        for(int j=0;j&lt;n;j++)if(a[i][j]==&#x27;1&#x27;){
+            parity^=1;col[j]^=1;w++;
+            if(n&lt;5)mask|=1&lt;&lt;(i*n+j);
+        }
+        r+=parity;
+    }
+    for(int x:col)c+=x;
+    if(n&lt;5)return small(n,mask);
+    return calc(n,r,c,w);
+}
+#ifndef CHECK
+int main(){
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    int n;cin&gt;&gt;n;vector&lt;string&gt;a(n);for(auto&amp;s:a)cin&gt;&gt;s;
+    cout&lt;&lt;solve(a)&lt;&lt;&#x27;\n&#x27;;
+}
+#endif
+</code></pre></details>
+<details><summary>5×5 有限補題の検証コード（C++17）</summary><p>g++ -std=c++17 -O2 base.cpp -o base &amp;&amp; ./base （assertを有効にして実行）。</p><pre><code class="finite-certificate">// Independent finite certificate: verifies every 5x5 orbit type, without using the Fourier formula.
+#include &lt;bits/stdc++.h&gt;
+using namespace std;
+int main(){
+    vector&lt;int&gt; masks;
+    for(int r=0;r&lt;5;r++)for(int s=0;s&lt;r;s++)
+    for(int a=0;a&lt;5;a++)for(int b=0;b&lt;a;b++)
+        masks.push_back(((1&lt;&lt;a)|(1&lt;&lt;b))*((1&lt;&lt;(5*r))|(1&lt;&lt;(5*s))));
+    int classes=0,boards=0;
+    for(int R=0;R&lt;=5;R++)for(int C=0;C&lt;=5;C++)if((R+C)%2==0){
+        int targets[2]={0},start[2]={-1,-1};
+        for(int head=0;head&lt;(1&lt;&lt;16);head++){
+            int x=0,cols=0;
+            for(int i=0;i&lt;4;i++){
+                int line=(head&gt;&gt;(4*i))&amp;15;
+                line|=((i&lt;R)^__builtin_parity(line))&lt;&lt;4;
+                x|=line&lt;&lt;(5*i);
+                cols^=line;
+            }
+            int line=cols^((1&lt;&lt;C)-1);
+            assert(__builtin_parity(line)==(4&lt;R));
+            x|=line&lt;&lt;20;
+            int k=__builtin_popcount(x);
+            assert((k&amp;1)==(R&amp;1));
+            targets[(k&gt;&gt;1)&amp;1]++;
+            start[(k&gt;&gt;1)&amp;1]=x;
+        }
+        for(int k=0;k&lt;2;k++)if(targets[k]){
+            unordered_set&lt;int&gt; seen;
+            vector&lt;int&gt; q={start[k]};
+            seen.insert(start[k]);
+            for(size_t i=0;i&lt;q.size();i++){
+                int x=q[i];
+                for(int m:masks)if(!(x&amp;m)||(x&amp;m)==m)
+                    if(seen.insert(x^m).second) q.push_back(x^m);
+            }
+            assert((int)q.size()==targets[k]);
+            classes++;
+            boards+=targets[k];
+        }
+    }
+    cout&lt;&lt;&quot;representative signatures &quot;&lt;&lt;classes&lt;&lt;&quot;, boards covered &quot;&lt;&lt;boards
+        &lt;&lt;&quot;; with permutation symmetry: &quot;&lt;&lt;(1&lt;&lt;25)&lt;&lt;&quot; boards&quot;&lt;&lt;endl;
+}
+</code></pre><p>出力：representative signatures 36, boards covered 1179648; with permutation symmetry: 33554432 boards</p></details>
+</details><p class="small">検証：2試行とも全4例、N≤4の全66,066盤面および5×5の18代表組の1,179,648盤面を独立探索と比較し一致。最大N=2000の3形状以上でも一致。有限補題を親が再実行し成功。既出調査：<a href="https://codeforces.com/problemset/problem/1119/C">CF 1119C</a> は同色制約なしの四隅反転・到達判定で、操作制約と数え上げの目的が異なる。日英検索で同一設定は未発見（新規性保証ではない）。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
