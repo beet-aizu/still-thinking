@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>最初はどのランプ | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p041" data-seconds="103" data-core-seconds="34.786"><div class="meta"><a class="number permalink" href="#p041">#041</a><span>2026-12-16</span><span class="time">約 1m 43s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">最初はどのランプ</h2>
+<p>木の各頂点に、点灯または消灯しているランプが一つずつあります。</p>
+<p>すべての頂点を一回ずつ、好きな順に訪れます。訪れた頂点のランプが点灯していれば、それを消して、隣接する全頂点のランプの状態を反転します。消灯していれば何もしません。訪問済みの頂点のランプも反転の対象になります。</p>
+<p>すべての訪問後の状態が指定の文字列 B になるような訪問順が、一つでも存在する初期状態は何通りあるでしょうか。998244353 で割った余りを求めてください。同じ初期状態は、該当する訪問順が複数あっても一通りと数えます。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 20000</li><li>B は長さ N の01文字列。B_i は頂点 i の最終状態、1が点灯、0が消灯。</li><li>入力されるグラフは N 頂点の木。</li><li>実行時間制限2秒、メモリ制限256 MiB。</li></ul>
+<h3>入力</h3><pre>N
+B
+u_1 v_1
+...
+u_{N-1} v_{N-1}</pre><p>各辺の頂点番号は1以上N以下。</p><h3>出力</h3><p>初期状態の個数を 998244353 で割った余りを出力してください。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
+00
+1 2</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><p>最初に両方が消灯している場合と、両方が点灯している場合の二通りです。</p><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+010
+1 2
+2 3</pre></div><div class="sample"><h4>出力</h4><pre>5</pre></div></div><h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+1001
+1 2
+2 3
+3 4</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
+<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心34.786秒、証明約53.143秒、実装・全例一致80.717秒、検証完了102.897秒。第2試行：核心35.913秒、証明約41.492秒、実装・全例一致68.166秒、検証完了114.849秒。いずれも事前認識なしと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>訪問時刻そのものではなく、各辺の訪問前後関係と、各頂点が実際に点灯していたかだけを考えればよい。初期状態ごとにその条件を満たす境界の選択肢をすべて一つの集合にまとめると、訪問順の重複を数えずに済む。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>順序を辺の向きに変換</h3>
+<p>初期状態を A_v、頂点 v の訪問時に点灯していたかを x_v とする。辺を訪問が早い方から遅い方へ向ける。先に訪問した隣の x の XOR を E_v、後に訪問する隣の x の XOR を L_v とすると、必要条件は</p><pre>x_v = A_v XOR E_v
+B_v = L_v</pre><p>である。訪問直後にはその頂点が必ず消灯しているため、後続の訪問だけで B_v が決まる。逆にこれらを満たす向きと x があれば、木の任意の向き付けは有向閉路を作らないので、トポロジカル順に訪問できる。その順番の帰納により実際の訪問直前の状態が x となり、最終状態は B。従って必要十分である。</p>
+<h3>可能な境界条件の集合を持つ</h3>
+<p>木を根付きにする。頂点 v の子を集約する途中で、処理済みの子部分木の初期状態の割当を一つ固定する。v が点灯訪問するかを x、v より早い子の点灯訪問の偶奇を e、遅い子のそれを f とする。子以下の条件をすべて満たせる (x,e,f) の組の集合 S を、8ビットで表す。まだ v 自身の条件は課さない。S が同じ初期割当をまとめて個数を持つ。</p>
+<p>子がなければ S={(0,0,0),(1,0,0)}。子からは親の x、早い子の寄与 e、遅い子の寄与 f の可能集合 T が届く。両集合の同じ x の組を全て選んで e,f をそれぞれ XOR し、その結果を一つの集合にまとめる。別の子の部分木の間には辺がなく、向き付けも独立なので過不足なく合成できる。</p>
+<p>子を全て処理したら、A_v=a を0,1と別々に選ぶ。親の点灯訪問の有無を y、v が親より遅いかどうかを l（0または1）と置く。v 自身の条件は</p><pre>e = a XOR x XOR (y·l)
+f = B_v XOR (y·(1−l))</pre>
+<p>である。これを満たす (x,e,f) が S にあれば、親へ渡す集合 T に (y,(1−l)·x,l·x) を含める。全ての x,y,l を試して同じ a の結果を一つの集合にする。根は発火しないダミー親を付けたとみなして y=0 の可能性が一つでもあれば成功。</p>
+<h3>重複しない理由と計算量</h3>
+<p>初期状態そのものを固定すれば以上の集合は一意である。子同士の初期割当の組は互いに素な領域の割当に一対一で対応するので、個数を掛けて遷移先へ足せる。訪問順や向きが何通りあっても遷移先の集合は一つだけであり、目撃情報を別々に足さないことが重要。</p>
+<p>ビットの添字を 4x+e+2f とすれば、状態は最大256種類。集合の併合と親への送信をテーブル化し、非零の状態だけ掛ける。子集約の状態は有限な遷移閉包を全列挙すると38種、送信は18種に収まると確認できるが、定数上界256の時点で線形時間である。時間 O(N)、空間 O(N)。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+constexpr int MOD=998244353;
+using Counts=array&lt;int,256&gt;;
+struct Tables{
+    unsigned char merge[256][256]={}, send[2][2][256]={};
+    Tables(){
+        for(int s=0;s&lt;256;s++){
+            for(int t=0;t&lt;256;t++)
+                for(int i=0;i&lt;8;i++) if(s&gt;&gt;i&amp;1)
+                    for(int j=i&amp;4;j&lt;(i&amp;4)+4;j++) if(t&gt;&gt;j&amp;1)
+                        merge[s][t]|=1&lt;&lt;(i^(j&amp;3));
+            for(int a=0;a&lt;2;a++)for(int b=0;b&lt;2;b++)
+                for(int x=0;x&lt;2;x++)for(int y=0;y&lt;2;y++)for(int l=0;l&lt;2;l++){
+                    int e=a^x^(y*l), f=b^(y*(1-l));
+                    if(s&gt;&gt;(4*x+2*f+e)&amp;1)
+                        send[a][b][s]|=1&lt;&lt;(4*y+(1+l)*x);
+                }
+        }
+    }
+} tab;
+void add(int &amp;a,int b){a+=b;if(a&gt;=MOD)a-=MOD;}
+int solve(int n,const string &amp;B, const vector&lt;pair&lt;int,int&gt;&gt;&amp; edges){
+    vector&lt;vector&lt;int&gt;&gt; g(n);
+    for(auto [u,v]:edges){g[u].push_back(v);g[v].push_back(u);}
+    vector&lt;int&gt; order{0},p(n,-1);
+    for(int i=0;i&lt;n;i++){
+        int v=order[i];
+        for(int u:g[v])if(u!=p[v])p[u]=v,order.push_back(u);
+    }
+    vector&lt;Counts&gt; dp(n,Counts{});
+    for(int i=n-1;i&gt;=0;i--){
+        int v=order[i], b=B[v]-&#x27;0&#x27;;
+        Counts cur{};cur[17]=1;
+        for(int u:g[v]) if(u!=p[v]){
+            Counts nxt{};
+            int list[256],k=0;
+            for(int t=1;t&lt;256;t++)if(dp[u][t])list[k++]=t;
+            for(int s=1;s&lt;256;s++)if(cur[s])
+                for(int j=0;j&lt;k;j++){
+                    int t=list[j],w=tab.merge[s][t];
+                    if(w)add(nxt[w],1LL*cur[s]*dp[u][t]%MOD);
+                }
+            cur=nxt;
+        }
+        for(int s=1;s&lt;256;s++)if(cur[s])
+            for(int a=0;a&lt;2;a++){
+                int t=tab.send[a][b][s];
+                if(t)add(dp[v][t],cur[s]);
+            }
+    }
+    int ans=0;
+    for(int t=1;t&lt;256;t++)if(t&amp;15)add(ans,dp[0][t]);
+    return ans;
+}
+#ifndef TEST
+int main(){
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    int n; string B;cin&gt;&gt;n&gt;&gt;B;
+    vector&lt;pair&lt;int,int&gt;&gt; edges(n-1);
+    for(auto &amp;[u,v]:edges){cin&gt;&gt;u&gt;&gt;v;--u;--v;}
+    cout&lt;&lt;solve(n,B,edges)&lt;&lt;&#x27;\n&#x27;;
+}
+#endif
+</code></pre></details>
+<p class="small"><strong>検証：</strong> 初回7,102標的、第2試行9,590標的（10,785,130通りの初期状態と全訪問順）と直接一致。最大4/3形状完走、最長0.042秒。親側150小入力を両解と逐語シミュレーションで照合。追加で N=20,000 と19,999の星・全消灯の閉形式（偶数なら2^(N−1)、奇数なら2^(N−1)+2^(N−2)）および全点灯不可能を両解で確認。初期状態数や各向きごとの原像空間の列挙は指数で、汎用の射影数え上げも境界の可否集合を持つ同じ核心が必要。原制約維持。</p>
+<p class="small"><strong>既出調査：</strong> <a href="https://www.sciencedirect.com/science/article/pii/S0304397507004707">Minimum light number of lit-only σ-game on a tree</a> や <a href="https://link.springer.com/article/10.1007/s10801-014-0540-7">Lit-only sigma-game on nondegenerate graphs</a> は点灯時の近隣反転を扱うが、反復操作や到達・最小点灯数が主題。本問は各頂点の訪問が一度、自らも消灯し、固定最終状態の異なる初期状態を数える。同一出題は日英で確認できなかったが新規性保証ではない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
