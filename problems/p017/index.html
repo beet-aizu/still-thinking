@@ -1,25 +1,71 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>残りの二色 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p017" data-seconds="291"><div class="meta"><a class="number permalink" href="#p017">#017</a><span>2026-12-16</span><span class="time">約 4m 51s · Astra persistent</span></div><h2 class="problem-title">残りの二色</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>残りの二色 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p017" data-seconds="167"><div class="meta"><a class="number permalink" href="#p017">#017</a><span>2026-12-16</span><span class="time">約 2m 47s · Astra persistent（改訂版）</span></div><h2 class="problem-title">残りの二色</h2>
 <p>0,1,2,3 で表された四つの色があります。長さ N の色の列 S を T に変えたいです。</p>
 <p>1 回の操作では、色が異なる二つの位置を選びます。それらを、選んだ二色以外の残り二色に一つずつ塗り替えます。残り二色をどちらの位置に置くかは自由です。必要な最小操作回数を求めてください。不可能なら −1 を出力してください。</p>
-<h3>制約</h3><ul><li>2 ≤ N ≤ 2000</li><li>S,T は 0,1,2,3 のみからなる長さ N の文字列。</li></ul>
+<p class="revision"><strong>改訂版。</strong> 2026-12-16：N≤2000 から N≤200000 に変更。初版4分51秒、改訂版の新規初見試行2分47秒。順位は改訂版の計測。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 200000</li><li>S,T は 0,1,2,3 のみからなる長さ N の文字列。</li><li>想定時間制限2秒、メモリ256MB。</li></ul>
 <h3>入力</h3><pre>N
 S
 T</pre><h3>出力</h3><p>必要な最小操作回数。不可能なら −1。</p>
-<h3>入出力例 1</h3><div class="examples"><pre>4
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
 0001
-0010</pre><pre>2</pre></div>
-<h3>入出力例 2</h3><div class="examples"><pre>6
+0010</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
 000123
-321000</pre><pre>6</pre></div>
-<h3>入出力例 3</h3><div class="examples"><pre>6
+321000</pre></div><div class="sample"><h4>出力</h4><pre>6</pre></div></div>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
 001122
-332211</pre><pre>4</pre></div>
-<h3>入出力例 4</h3><div class="examples"><pre>4
+332211</pre></div><div class="sample"><h4>出力</h4><pre>4</pre></div></div>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
 0001
-0012</pre><pre>-1</pre></div>
+0012</pre></div><div class="sample"><h4>出力</h4><pre>-1</pre></div></div>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>不一致を色と色を結ぶ辺にすると、1手は各色の次数を高々1しか減らせない。到達可能なら原則として最大次数ぴったりの手数で直せ、二色だけで全変更が同じ向きの場合に限り2手余分に必要になる。</p></details>
-<details><summary>解説（ネタバレ）</summary>
+<details><summary>解説（ネタバレ）</summary><h3>不一致を辺とする</h3><p>異なる位置 i を有向辺 S<sub>i</sub>→T<sub>i</sub> とし、色 v の次数を d<sub>v</sub>、最大を D とする。1手で各色の次数は±1 だけ変化し、単色列は孤立する。従って S=T なら0、それ以外で S,T の片方が単色または4つの次数の偶奇が揃わないなら −1、残りでは D が下界。例外は不一致が全て同じ向き a→b で S,T が二色 a,b のみを使う場合。初手で一致済みの b の位置も変更するため d<sub>b</sub> が D+1 となり合計 D+2 手以上。</p>
+<h3>互いに素な辺・三角形・星</h3><p>端点が重ならない2辺は1手ずつで同時に直せる。全色の次数が1ずつ減る。これ以上そのような対がなければ、残りは星または三角形の中にある。三角形の3辺種を一つずつ取る組は向きによらず2手で直せる（4色目 z を使い、巡回型 (a,b,c)→(b,b,z)→(b,c,a)、非巡回型 (a,b,a)→(a,c,z)→(b,c,c)）。最大次数も2減る。従って残る星の辺数を m として、星以外は D−m 手。</p>
+<h3>相方の色のグラフを一周する</h3><p>星の中心を o、葉を x,y,z とする。星の辺 ox を直す際には残り二色 yz の間を動く位置が一つ必要。そこで各辺 ox に対応して3葉上の補助無向グラフ H に yz を張る。葉 x の H での次数は m−d<sub>x</sub>、全次数の偶奇が揃っているため偶数。3頂点なので非孤立部分は連結で、オイラー閉路がある。星の外に H の正次数頂点の色をもつ位置があれば、その位置を閉路に沿って動かして星を m 手ですべて直せる。借りた位置は元に戻る。取り除いた対または三角形があれば、その始点・終点を合わせて3色以上現れ、H の正次数頂点は2色以上なので、処理前後のどちらかで借りられる。</p>
+<p>星の外に借りられる位置がない場合を考える。</p><ul><li>入辺 x→o と出辺 o→y があり x≠y：対応する二つの補助辺を外すと H の奇数次数頂点は x,y のみ。x→y のオイラー路に沿って x→o の位置を移動し、残り m−2 本を直す。選んだ二位置は (y,o) から (o,y) に2手で交換でき合計 m 手。</li><li>入辺と出辺が同じ葉 x：選んだ二位置をまず残り2色へ変更。対応する平行二辺を外した H はオイラー閉路を持ち、新しい2色のどちらかを借りて残り m−2 本を直してから選んだ二位置を交換完了できる。合計 m 手。</li><li>入辺のみまたは出辺のみ：辺種が2つ以上なら H の全葉が正次数で、一致済み位置は全て中心色なので始点か終点が単色となり矛盾。1辺種なら二色だけの同方向例外である。元から一致している a と b の位置を1手で残り2色へ変更、閉路で星を直し、1手でこの2位置を復元する。合計 m+2 手。</li></ul><p>全場合で下界が達成できる。必要なのは次数、登場色、不一致の向きが1種類かのみ。時間 O(N)、入力を除いた補助空間 O(1)。</p><details><summary>参考実装（C++17）</summary><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int solve(const string&amp; s, const string&amp; t) {
+    int degree[4] = {};
+    int maskS = 0, maskT = 0;
+    int first = -1;
+    bool oneDirection = true;
+    for (int i = 0; i &lt; (int)s.size(); ++i) {
+        int a = s[i] - &#x27;0&#x27;, b = t[i] - &#x27;0&#x27;;
+        maskS |= 1 &lt;&lt; a;
+        maskT |= 1 &lt;&lt; b;
+        if (a == b) continue;
+        ++degree[a];
+        ++degree[b];
+        if (first == -1) first = i;
+        if (s[i] != s[first] || t[i] != t[first]) oneDirection = false;
+    }
+    if (first == -1) return 0;
+    if ((maskS &amp; (maskS - 1)) == 0 || (maskT &amp; (maskT - 1)) == 0) return -1;
+    for (int d : degree)
+        if (d % 2 != degree[0] % 2) return -1;
+
+    int ans = *max_element(degree, degree + 4);
+    int twoColors = (1 &lt;&lt; (s[first] - &#x27;0&#x27;)) | (1 &lt;&lt; (t[first] - &#x27;0&#x27;));
+    if (oneDirection &amp;&amp; (maskS | maskT) == twoColors) ans += 2;
+    return ans;
+}
+
+#ifndef VERIFY
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n;
+    string s, t;
+    cin &gt;&gt; n &gt;&gt; s &gt;&gt; t;
+    cout &lt;&lt; solve(s, t) &lt;&lt; &#x27;\n&#x27;;
+}
+#endif
+</code></pre></details><p>改訂版初見試行167秒。N≤10 の色と位置の対称性で圧縮した30,043,616順序対の直接BFSと一致（D+2 型972件を含む）。N=200000 の13種と全サンプルも一致、最大約0.004秒（起動・入出力込み）。</p></details>
+<details><summary>初版の解説・参考実装（ネタバレ）</summary>
 <p>不一致位置 i に対して、色 S<sub>i</sub> と T<sub>i</sub> を結ぶ無向多重辺を引く。この4頂点のグラフの最大次数を D とすると、答えは原則 D。到達不能条件と一つの例外（D+2）がある。</p>
 <h3>1. 下界と不可能条件</h3>
 <p>1操作では、選んだ二位置の変更前後を合わせて四色がちょうど一度ずつ出現する。色 u に関して、現在色または目標色が u である不一致位置の数（u の次数）は高々1しか減らない。全次数を0にしなければならないので D が下界。四色の XOR は0なので列全体の XOR は不変。また単色列は合法手を持たず、操作は逆向きにも合法。S=T なら0だが、それ以外で全XORが異なるか片方が単色なら −1。</p>

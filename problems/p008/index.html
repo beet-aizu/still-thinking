@@ -9,30 +9,30 @@ u_1 v_1
 u_N v_N
 P_1 … P_N</pre>
 <h3>出力</h3><p>条件を満たす辺の順番の個数を998244353で割った余りを出力してください。</p>
-<h3>入出力例 1</h3><div class="examples"><pre>4
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
 1 2
 2 3
 3 4
 4 1
-3 4 1 2</pre><pre>8</pre></div>
-<h3>入出力例 2</h3><div class="examples"><pre>6
-1 2
-2 3
-3 4
-4 1
-1 5
-5 6
-3 4 5 2 6 1</pre><pre>56</pre></div>
-<h3>入出力例 3</h3><div class="examples"><pre>6
+3 4 1 2</pre></div><div class="sample"><h4>出力</h4><pre>8</pre></div></div>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
 1 2
 2 3
 3 4
 4 1
 1 5
 5 6
-2 1 5 6 4 3</pre><pre>0</pre></div>
+3 4 5 2 6 1</pre></div><div class="sample"><h4>出力</h4><pre>56</pre></div></div>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6
+1 2
+2 3
+3 4
+4 1
+1 5
+5 6
+2 1 5 6 4 3</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>唯一の閉路から1辺を外し、そこで交換される2枚を仮定すると、残りは経路が一意な木上の問題となる。札の経路から各頂点の交換順が決まるため、操作を直接探す代わりに先後関係を満たす順序を数えればよい。</p></details>
-<details><summary>解説（ネタバレ）</summary>
+<details><summary>解説（ネタバレ）</summary><p>補足：全辺を一度ずつ使った最終順列は必ずちょうど2つのサイクルを持つ。辺が初めて連結成分を結ぶ N−1 回の交換は置換のサイクルを併合し、唯一の閉路を閉じる交換だけがサイクルを分割する。これは必要条件に過ぎない。</p>
 <h3>辺を1本だけ除く</h3>
 <p>連結で頂点数と辺数が同じなので、グラフにはちょうど1個の単純閉路がある。その閉路上に任意の辺 e=(u,v) を固定する。e を選ぶ直前、u に札 a、v に札 b が置かれていると仮定し、相異なる a,b を全列挙する。</p>
 <p>e の交換だけを省略して他の交換を同じ順番で行うと、それ以降の札 a,b の動きが入れ替わる。よって残りの木の辺で最終的に達成すべき順列 Q は、P の a,b 番目を入れ替えたものである。</p>

@@ -1,26 +1,282 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>四列の入れ替え | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p003" data-seconds="251"><div class="meta"><a class="number permalink" href="#p003">#003</a><span>2026-12-16</span><span class="time">約 4m 11s · Astra persistent</span></div><h2 class="problem-title">四列の入れ替え</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>四列の入れ替え | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p003" data-seconds="188"><div class="meta"><a class="number permalink" href="#p003">#003</a><span>2026-12-16</span><span class="time">約 3m 8s · Astra persistent（改訂版）</span></div><h2 class="problem-title">四列の入れ替え</h2>
 <p>N 行4列の盤面があり、最初はどの行も左から 1,2,3,4 です。目標の j 行目は、左から整数列 P<sub>j</sub> の順になっている必要があります。</p>
 <p>1回の操作で 1 ≤ i ≤ 3 と 1 ≤ L ≤ N を選び、上から L 行目までのすべての行で、i 列目と i+1 列目の値を交換します。</p><p>目標の盤面にするための最小操作回数を求めてください。</p>
-<h3>制約</h3><ul><li>1 ≤ N ≤ 400</li><li>各 P<sub>j</sub> は 1,2,3,4 の順列であり、入力では長さ4の数字列で与えられる。</li></ul>
+<p class="revision"><strong>改訂版。</strong> 2026-12-16：N≤400 から N≤200000 に変更し、新規初見ソルバーで再計測。初版は4分11秒、改訂版は3分8秒。順位には改訂版の計測を使います。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 200000</li><li>各 P<sub>j</sub> は 1,2,3,4 の順列であり、入力では長さ4の数字列で与えられる。</li><li>想定時間制限3秒、メモリ256MB。</li></ul>
 <h3>入力</h3><pre>N
 P_1
 P_2
 …
 P_N</pre><h3>出力</h3><p>最小操作回数を整数で1行に出力してください。</p>
-<h3>入出力例 1</h3><div class="examples"><pre>2
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
 4213
-1324</pre><pre>4</pre></div><p>(i,L)=(1,1),(3,1),(2,2),(1,1) の順に操作できます。</p>
-<h3>入出力例 2</h3><div class="examples"><pre>2
+1324</pre></div><div class="sample"><h4>出力</h4><pre>4</pre></div></div><p>(i,L)=(1,1),(3,1),(2,2),(1,1) の順に操作できます。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
 3214
-1243</pre><pre>5</pre></div>
-<h3>入出力例 3</h3><div class="examples"><pre>4
+1243</pre></div><div class="sample"><h4>出力</h4><pre>5</pre></div></div>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
 3412
 2143
 1324
-1243</pre><pre>8</pre></div>
-<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>下の行から作ると、上の行にだけ届く交換は、すでにある交換列の好きな位置への挿入になる。特定の「万能状態」では任意の2値を1回で入れ替えて万能性も保てるため、それ以降は長い操作履歴を覚える必要がない。</p></details>
-<details><summary>解説（ネタバレ）</summary>
+1243</pre></div><div class="sample"><h4>出力</h4><pre>8</pre></div></div>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>下の行から作ると、上の行にだけ届く交換はすでにある交換列の好きな位置への挿入になる。次の挿入先で他に劣る状態を捨てる規則を機械的に繰り返すと、あらゆる長さの交換列を87状態の有限グラフで正確に扱える。</p></details>
+<details><summary>解説（ネタバレ）</summary><h3>挿入と状態の支配関係</h3><p>列 i,i+1 の交換を文字 i で表す。各行に作用した交換の語 w<sub>j</sub> を時系列に並べると、w<sub>j+1</sub> は w<sub>j</sub> の部分列。逆に空語から下の行→上の行の順に任意位置へ文字を挿入していけば、挿入時の行番号を操作の L とすることで実際の操作列を再現できる。最小化するのは挿入文字数の総和である。</p><p>同じ順列でも空語と 11 では、次に挿入できる結果が異なる。状態 x の出力順列を p(x)、末尾に c を読む遷移を T<sub>c</sub>(x)、一文字挿入先の候補集合を I(x) とする。x≼y は x を y で代用できるという向きの半順序。集合 B が A を覆うとは、任意の a∈A に対し a≼b となる b∈B があること。M(A) は極大元の集合、D(x)={T<sub>1</sub>(x),T<sub>2</sub>(x),T<sub>3</sub>(x)}、e は初期状態とする。</p>
+<h3>有限表に要求する三条件</h3><ol><li>x≼y なら p(x)=p(y)、各 T<sub>c</sub>(x)≼T<sub>c</sub>(y)、かつ I(y) は I(x) を覆う。</li><li>I(e)=M(D(e))。</li><li>I(T<sub>c</sub>(x))=M(D(T<sub>c</sub>(x)) ∪ {T<sub>c</sub>(t):t∈I(x)})。</li></ol><p>語 w を読んだ状態 x と、w に任意の一文字を挿入した状態全体 J(w) について、I(x)⊆J(w) かつ I(x) が J(w) を覆うことを語長帰納で示す。空語は条件2。w の末尾に c を付けた語では、挿入位置が最後の c より前か後かによって J(wc)=D(T<sub>c</sub>(x)) ∪ {T<sub>c</sub>(t):t∈J(w)}。単調性と帰納仮定から J(w) を I(x) に替え、極大元だけ残しても包含と被覆を保つ。条件3で帰納が閉じる。</p><p>従って I(x) の各元への辺は実際の挿入で実現できる。逆に実際の挿入列は、条件1により毎時点で出力順列が等しく実状態を支配する状態の道に置き換えられる。よって候補を捨てても最適値は変わらない。</p>
+<h3>表を構成し、三条件を全件検証する</h3><p>24順列の通常遷移と等号の半順序から始める。新状態 (x,A) は x と挿入先の極大元集合の対。初期状態は (e,M(D(e)))。文字 c で z=T<sub>c</sub>(x) として (z,M(D(z) ∪ {T<sub>c</sub>(t):t∈A})) へ移る。到達可能な状態のみを BFS で番号付けし、(x,A)≼′(y,B) は x≼y かつ B が A を覆うこととする。4回更新すると状態数 24→47→75→87→87、最終の関係238組、通常遷移261本、挿入辺477本。4回目の表の I の番号を含め、三条件と半順序、出力を直接全件検査する。収束や経験則を仮定せず、有限表が必要条件を満たすこと自体を確認するので任意長の語に対する証明になる。</p><p>各挿入辺の費用を1とし、全点間最短距離 d を求める。f<sub>j</sub>(y)=min<sub>x</sub>(f<sub>j+1</sub>(x)+d(x,y)) を p(y)=P<sub>j</sub> の状態だけで更新する。始点は e、下から上へ進む。表と距離計算は定数規模、各順列の状態数は最大14、時間 O(87³+14²N)、入力込み空間 O(N+87²)。答えは高々6N。</p><details><summary>参考実装（C++17、有限表検証つき）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using Edge = array&lt;int,3&gt;;
+using Set = vector&lt;int&gt;;
+using Rel = vector&lt;vector&lt;char&gt;&gt;;
+constexpr int INF = 100000000;
+struct Automaton {
+    vector&lt;string&gt; out;
+    vector&lt;Edge&gt; go;
+    Rel le;
+    vector&lt;Set&gt; ins;     // maximal one-insertion successor states at a fixed point
+};
+Set maximal(Set a,const Rel&amp; le) {
+    sort(a.begin(),a.end());
+    a.erase(unique(a.begin(),a.end()),a.end());
+    Set b;
+    for(int i:a) {
+        bool ok=true;
+        for(int j:a) if(i!=j &amp;&amp; le[i][j]) { ok=false; break; }
+        if(ok) b.push_back(i);
+    }
+    return b;
+}
+bool covered(const Set&amp; a,const Set&amp; b,const Rel&amp; le) {
+    for(int i:a) {
+        bool ok=false;
+        for(int j:b) if(le[i][j]) { ok=true; break; }
+        if(!ok) return false;
+    }
+    return true;
+}
+Automaton base() {
+    Automaton a;
+    string p=&quot;1234&quot;;
+    do a.out.push_back(p); while(next_permutation(p.begin(),p.end()));
+    a.go.resize(24);
+    a.le.assign(24,vector&lt;char&gt;(24));
+    for(int i=0;i&lt;24;i++) {
+        a.le[i][i]=true;
+        for(int c=0;c&lt;3;c++) {
+            p=a.out[i];
+            swap(p[c],p[c+1]);
+            a.go[i][c]=lower_bound(a.out.begin(),a.out.end(),p)-a.out.begin();
+        }
+    }
+    return a;
+}
+Automaton refine(const Automaton&amp; a) {
+    Automaton b;
+    vector&lt;int&gt; old;
+    map&lt;pair&lt;int,Set&gt;,int&gt; id;
+    auto add=[&amp;](int x,Set t) {
+        t=maximal(t,a.le);
+        int k=old.size();
+        auto [it,fresh]=id.emplace(make_pair(x,t),k);
+        if(fresh) {
+            old.push_back(x);
+            b.ins.push_back(t);
+            b.out.push_back(a.out[x]);
+        }
+        return it-&gt;second;
+    };
+    add(0,Set(a.go[0].begin(),a.go[0].end()));
+    for(int i=0;i&lt;(int)old.size();i++) {
+        Edge row;
+        for(int c=0;c&lt;3;c++) {
+            int x=a.go[old[i]][c];
+            Set t(a.go[x].begin(),a.go[x].end());
+            for(int j:b.ins[i]) t.push_back(a.go[j][c]);
+            row[c]=add(x,t);
+        }
+        b.go.push_back(row);
+    }
+    int m=old.size();
+    b.le.assign(m,vector&lt;char&gt;(m));
+    for(int i=0;i&lt;m;i++) for(int j=0;j&lt;m;j++)
+        b.le[i][j]=a.le[old[i]][old[j]] &amp;&amp; covered(b.ins[i],b.ins[j],a.le);
+    return b;
+}
+// Check the final finite certificate directly; this does not depend on refinement.
+bool verify(const Automaton&amp; a) {
+    int m=a.go.size();
+    if(m!=87 || a.out[0]!=&quot;1234&quot;) return false;
+    if(a.ins[0]!=maximal(Set(a.go[0].begin(),a.go[0].end()),a.le)) return false;
+    for(int i=0;i&lt;m;i++) {
+        if(!a.le[i][i]) return false;
+        for(int j=0;j&lt;m;j++) if(a.le[i][j]) {
+            if(i!=j &amp;&amp; a.le[j][i]) return false;
+            if(a.out[i]!=a.out[j] || !covered(a.ins[i],a.ins[j],a.le)) return false;
+            for(int k=0;k&lt;m;k++) if(a.le[j][k] &amp;&amp; !a.le[i][k]) return false;
+            for(int c=0;c&lt;3;c++) if(!a.le[a.go[i][c]][a.go[j][c]]) return false;
+        }
+        for(int c=0;c&lt;3;c++) {
+            int x=a.go[i][c];
+            string s=a.out[i];
+            swap(s[c],s[c+1]);
+            if(s!=a.out[x]) return false;
+            Set t(a.go[x].begin(),a.go[x].end());
+            for(int j:a.ins[i]) t.push_back(a.go[j][c]);
+            if(a.ins[x]!=maximal(t,a.le)) return false;
+        }
+    }
+    return true;
+}
+struct Solver {
+    Automaton a;
+    vector&lt;vector&lt;int&gt;&gt; d;
+    vector&lt;Set&gt; states;
+    int code(const string&amp; p) const {
+        return 16*(p[0]-&#x27;1&#x27;)+4*(p[1]-&#x27;1&#x27;)+(p[2]-&#x27;1&#x27;);
+    }
+    Solver():a(base()),states(64) {
+        for(int m:{47,75,87,87}) {
+            Automaton b=refine(a);
+            if((int)b.go.size()!=m) abort();
+#ifdef REPORT
+            int nle=0;
+            for(auto&amp; r:b.le) nle+=count(r.begin(),r.end(),1);
+            cerr &lt;&lt; &quot;states=&quot;&lt;&lt;m&lt;&lt;&quot; le=&quot;&lt;&lt;nle&lt;&lt;&#x27;\n&#x27;;
+#endif
+            a=move(b);
+        }
+        if(!verify(a)) abort();
+        int m=a.go.size();
+        d.assign(m,vector&lt;int&gt;(m,INF));
+        for(int i=0;i&lt;m;i++) {
+            states[code(a.out[i])].push_back(i);
+            d[i][i]=0;
+            for(int j:a.ins[i]) d[i][j]=1;
+        }
+        for(int k=0;k&lt;m;k++) for(int i=0;i&lt;m;i++) for(int j=0;j&lt;m;j++)
+            d[i][j]=min(d[i][j],d[i][k]+d[k][j]);
+#ifdef REPORT
+        cerr&lt;&lt;&quot;certificate OK\n&quot;;
+        for(auto&amp; s:states) if(!s.empty()) cerr&lt;&lt;a.out[s[0]]&lt;&lt;&#x27;:&#x27;&lt;&lt;s.size()&lt;&lt;&#x27; &#x27;;
+        cerr&lt;&lt;&#x27;\n&#x27;;
+#endif
+    }
+    int solve(const vector&lt;int&gt;&amp; rows) const {
+        Set last={0};
+        int f[87],g[87];
+        f[0]=0;
+        for(int t=(int)rows.size()-1;t&gt;=0;t--) {
+            auto&amp; next=states[rows[t]];
+            for(int j:next) {
+                g[j]=INF;
+                for(int i:last) g[j]=min(g[j],f[i]+d[i][j]);
+            }
+            for(int j:next) f[j]=g[j];
+            last=next;
+        }
+        int value=INF;
+        for(int i:last) value=min(value,f[i]);
+        return value;
+    }
+};
+#ifndef UNIT_TEST
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    Solver solver;
+    int n;
+    cin&gt;&gt;n;
+    vector&lt;int&gt; rows(n);
+    for(int&amp; x:rows) {
+        string p;
+        cin&gt;&gt;p;
+        x=solver.code(p);
+    }
+    cout&lt;&lt;solver.solve(rows)&lt;&lt;&#x27;\n&#x27;;
+}
+#endif
+</code></pre></details><details><summary>独立の有限表検証（Python 3）</summary><pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Reference finite construction and independent checks. Run python3 certificate.py.&quot;&quot;&quot;
+from itertools import permutations
+from collections import Counter
+
+
+def swap(p, c):
+    return p[:c]+p[c+1]+p[c]+p[c+2:]
+
+
+def maximal(A, le):
+    return frozenset(x for x in A if all(y == x or (x,y) not in le for y in A))
+
+
+def covers(A, B, le):
+    return all(any((x,y) in le for y in B) for x in A)
+
+
+def refine(out, go, le):
+    start = (0, maximal(set(go[0]), le))
+    states = [start]
+    ids = {start:0}
+    next_go = []
+    for x, A in states:
+        row = []
+        for c,y in enumerate(go[x]):
+            B = set(go[y]) | {go[t][c] for t in A}
+            z = (y, maximal(B, le))
+            if z not in ids:
+                ids[z] = len(states)
+                states.append(z)
+            row.append(ids[z])
+        next_go.append(row)
+    next_le = {(i,j) for i,(x,A) in enumerate(states) for j,(y,B) in enumerate(states)
+               if (x,y) in le and covers(A,B,le)}
+    return [out[x] for x,A in states], next_go, next_le, [A for x,A in states]
+
+
+def check(out, go, le, ins):
+    &quot;&quot;&quot;No reliance on refine() or maximal(): all checks on the finite graph.&quot;&quot;&quot;
+    V = set(range(len(out)))
+    assert out[0] == &#x27;1234&#x27; and len(ins) == len(go) == len(V)
+    assert all(len(row) == 3 and set(row) &lt;= V for row in go)
+    assert all(row &lt;= V for row in ins)
+    assert all(i in V and j in V for i,j in le)
+    assert all((i,i) in le for i in V)
+    for i,j in le:
+        assert i == j or (j,i) not in le
+        assert all((i,k) in le for k in V if (j,k) in le)
+        assert out[i] == out[j]
+        assert all((u,v) in le for u,v in zip(go[i],go[j]))
+        for u in ins[i]:
+            assert any((u,v) in le for v in ins[j])
+
+    def local(i, S):
+        # ins[i] need not actually be maximal: a cofinal subset suffices.
+        assert ins[i] &lt;= S
+        for x in S:
+            assert any((x,y) in le for y in ins[i])
+
+    local(0,set(go[0]))
+    for i in V:
+        for c,j in enumerate(go[i]):
+            assert swap(out[i],c) == out[j]
+            local(j,set(go[j]) | {go[t][c] for t in ins[i]})
+
+
+if __name__ == &quot;__main__&quot;:
+    if not __debug__:
+        raise RuntimeError(&quot;Run without -O&quot;)
+    out = [&#x27;&#x27;.join(p) for p in permutations(&#x27;1234&#x27;)]
+    go = [[out.index(swap(p,c)) for c in range(3)] for p in out]
+    le = {(i,i) for i in range(24)}
+    for _ in range(4):
+        out,go,le,ins = refine(out,go,le)
+        print(&#x27;states:&#x27;,len(out),&#x27;ordered pairs:&#x27;,len(le))
+    check(out,go,le,ins)
+    print(&#x27;certificate OK&#x27;)
+    print(&#x27;DFA edges&#x27;,len(go)*3,&#x27;insertion graph edges&#x27;,sum(map(len,ins)))
+    print(&#x27;largest class&#x27;,Counter(out).most_common(1)[0])
+</code></pre></details><p>改訂版の独立盲検：188秒。N≤5 の全8,308,824面で盤面を直接探索した最短距離と一致。N=200000 の3種の最大テストは0.018〜0.043秒。初版コードも N=200000 の4形状で0.3秒前後（今回の実測）。</p></details>
+<details><summary>初版の解説・参考実装（ネタバレ）</summary>
 <h3>下から見て、操作を語に挿入する</h3><p>隣接する列の交換を 1,2,3 と表す。最下行から1行ずつ処理する。すでに下側の行を作った操作の相対順序は保ち、新しい行までの交換を任意の位置へ挿入できる。最終順列は語を左から実行して得た4文字の順列である。</p><p>挿入した交換は、その位置で隣接する2つの値の名前を最終順列中で入れ替える効果を持つ。文字1と3は異なる列を交換するので、高さ L が違っても可換である。したがって語を <code>B₀ 2 B₁ 2 … 2 Bₖ</code>（B は1または3だけのブロック）に分け、各ブロック内で1と3を並べ替えてよい。</p>
 <h3>万能状態</h3><p>以下のいずれかに該当する語を万能とみなす。万能状態なら任意の2値の交換を1文字の挿入で実現でき、挿入後も万能状態にできる。</p>
 <ul><li>1と3をともに含む混合ブロックがあり、語の長さが3以上。</li><li>すべて単色のブロックで、k ≥ 3、奇数長の内部ブロックが存在する。</li><li>すべて単色のブロックで、k=2、奇数長の内部ブロックと同じ文字が端の少なくとも一方にある。</li></ul>

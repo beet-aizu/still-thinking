@@ -2,30 +2,30 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>石を置いたあと | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p021" data-seconds="131"><div class="meta"><a class="number permalink" href="#p021">#021</a><span>2026-12-16</span><span class="time">約 2m 11s · Astra persistent</span></div><h2 class="problem-title">石を置いたあと</h2>
 <p>整数を座標とするマスが数直線上にあり、初めはすべて空です。Q 個のクエリを順に処理します。</p>
 <p>各クエリでは座標 X に石を K 個加え、それから、石が 2 個以上あるマスを一つ選んでそこから石を 2 個取り除き、その両隣のマスに 1 個ずつ置く操作を、できなくなるまで繰り返します。</p>
-<p>このクエリの間に、座標 Y が選ばれた回数を出力してください。操作は有限回で終わり、答えはマスを選ぶ順番によらないことが証明できます。</p>
+<p>このクエリの間に座標 Y が選ばれた回数を出力してください。操作が終わった配置はそのまま次のクエリへ引き継ぎます。操作は有限回で終わり、答えはマスを選ぶ順番によらないことが証明できます。</p>
 <h3>制約</h3><ul><li>1 ≤ Q ≤ 200000</li><li>|X|,|Y| ≤ 10<sup>18</sup></li><li>1 ≤ K ≤ 10<sup>12</sup></li><li>入力は全て整数。答えは64ビット整数に収まらない場合がある。</li></ul><h3>入力</h3><pre>Q
 X K Y
 …</pre><h3>出力</h3><p>各クエリの答えを1行ずつ出力。</p>
-<h3>入出力例 1</h3><div class="examples"><pre>5
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
 0 1 0
 0 1 0
 0 1 1
 0 3 -1
-1 4 2</pre><pre>0
+1 4 2</pre></div><div class="sample"><h4>出力</h4><pre>0
 1
 0
 3
-5</pre></div>
-<h3>入出力例 2</h3><div class="examples"><pre>5
+5</pre></div></div>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
 0 3 0
 4 3 4
 2 2 2
 -2 4 -2
-2 3 0</pre><pre>1
+2 3 0</pre></div><div class="sample"><h4>出力</h4><pre>1
 1
 4
 6
-7</pre></div>
+7</pre></div></div>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>積んだ石は安定化すると穴が高々一つの区間になり、重なった区間も同じ形にまとまる。座標 z の石を max(0,Y−z) で重み付けすると、Y での操作だけが和を1増やすので、前後の配置を比べれば操作回数が出る。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <p>安定化した石を、両端が埋まっていて内部の穴が高々1個の区間（パケットと呼ぶ）として管理できる。新しい山のパケットと重なる既存のパケットを次々に併合し、操作回数は前後の配置の座標重み付き和の差から求める。</p>
@@ -49,7 +49,7 @@ X K Y
 <p>互いに区間が交差しないパケットを、左端をキーとする平衡二分探索木に保存する（隣接は構わない）。新しい投入だけをパケットに安定化し、この区間と重なる既存パケットを探して順に併合・削除する。新しい併合パケットが更に重なれば繰り返し、重なりがなくなれば挿入する。部分だけの発火を先に行うことは全体でも合法であり、終了時は全体が安定なので正しい。</p>
 <p>変更前の重み付き和は投入した K 個の寄与と、消去された既存パケットの和。変更後は最後に挿入したパケットの寄与のみ。それ以外は相殺される。第1節の差を O(1) ずつ足し引きする。</p>
 <p>1クエリで追加するパケットは1個だけで、各削除は過去に追加したパケット一つに対応するため、全削除数は Q 以下。従って償却 O(Q log Q) 時間、O(Q) 領域。総石数≤2×10<sup>17</sup>、パケット内の座標の絶対値≤1.2×10<sup>18</sup>、重み付き和や座標総和の中間結果には符号付き128ビットで十分。負の座標を含むため Euclid 除法の剰余補正を忘れないこと。</p>
-<details><summary>参考実装（C++17）</summary><pre><code>#include&lt;bits/stdc++.h&gt;
+<details><summary>参考実装（C++17、GCC/Clang の128ビット整数を使用）</summary><pre><code>#include&lt;bits/stdc++.h&gt;
 using namespace std; using I=__int128_t; using L=long long;
 struct P {
  I n,s; L a,b,h; bool gap;

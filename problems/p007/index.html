@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>辺はどちらと消えたか | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p007" data-seconds="133"><div class="meta"><a class="number permalink" href="#p007">#007</a><span>2026-12-16</span><span class="time">約 2m 13s · Astra persistent</span></div><h2 class="problem-title">辺はどちらと消えたか</h2>
-<p>連結な単純無向グラフがあり、どの辺も高々1個の単純閉路に含まれます。各頂点 v には K<sub>v</sub> と R<sub>v</sub> が与えられます。現在の次数を K<sub>v</sub> で割った余りが R<sub>v</sub> である頂点 v を1個選び、その頂点と接続している辺をすべて取り除けます。</p>
+<p>頂点 1,…,N と M 本の辺からなる連結な単純無向グラフがあり、どの辺も高々1個の単純閉路に含まれます。各頂点 v には K<sub>v</sub> と R<sub>v</sub> が与えられます。現在の次数を K<sub>v</sub> で割った余りが R<sub>v</sub> である頂点 v を1個選び、その頂点と接続している辺をすべて取り除けます。</p>
 <p>すべての頂点を取り除いたとき、各辺について「どちらの端点と同時に取り除かれたか」を記録します。得られる異なる記録の個数を2で割った余りを求めてください。記録が同じなら、頂点を取り除く順序が違っても区別しません。</p>
-<h3>制約</h3><ul><li>1 ≤ N ≤ 300000</li><li>2 ≤ K<sub>v</sub> ≤ 10<sup>9</sup>、0 ≤ R<sub>v</sub> &lt; K<sub>v</sub></li><li>グラフは連結であり、自己ループ・多重辺はなく、各辺は高々1個の単純閉路に含まれる。</li></ul>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 300000</li><li>N−1 ≤ M ≤ ⌊3(N−1)/2⌋、各辺の端点は 1,…,N。</li><li>2 ≤ K<sub>v</sub> ≤ 10<sup>9</sup>、0 ≤ R<sub>v</sub> &lt; K<sub>v</sub></li><li>グラフは連結であり、自己ループ・多重辺はなく、各辺は高々1個の単純閉路に含まれる。</li></ul>
 <h3>入力</h3><pre>N M
 K_1 R_1
 …
@@ -10,20 +10,20 @@ K_N R_N
 u_1 v_1
 …
 u_M v_M</pre><h3>出力</h3><p>異なる記録の個数を2で割った余り（0または1）を出力してください。</p>
-<h3>入出力例 1</h3><div class="examples"><pre>3 2
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 2
 2 0
 2 0
 2 0
 1 2
-2 3</pre><pre>1</pre></div><p>最初に頂点2を取り除く必要があります。残った頂点1と3の順序を入れ替えても、辺の記録は同じです。</p>
-<h3>入出力例 2</h3><div class="examples"><pre>3 3
+2 3</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><p>最初に頂点2を取り除く必要があります。残った頂点1と3の順序を入れ替えても、辺の記録は同じです。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 3
 2 0
 2 0
 2 1
 1 2
 2 3
-3 1</pre><pre>0</pre></div>
-<h3>入出力例 3</h3><div class="examples"><pre>6 7
+3 1</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6 7
 6 5
 3 1
 3 0
@@ -36,7 +36,7 @@ u_M v_M</pre><h3>出力</h3><p>異なる記録の個数を2で割った余り（
 1 4
 4 5
 5 1
-1 6</pre><pre>1</pre></div>
+1 6</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>辺を先に消える頂点から後に消える頂点へ向けると、記録は出次数条件付きの非巡回な向き付けになる。カクタスでは最初の有向閉路を反転すれば出次数を保ったまま2個ずつ対になるので、偶奇だけなら非巡回条件を捨てられる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>閉路があっても、偶奇だけなら困らない</h3>

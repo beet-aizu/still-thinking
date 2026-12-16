@@ -75,8 +75,8 @@ ART = re.compile(r'<article\b[^>]*>.*?</article>', re.S)
 HEADER = re.compile(r'<header>.*?</header>', re.S)
 STYLE = re.compile(r'<style>(.*?)</style>', re.S)
 FOOTER = '<footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer>'
-DESCRIPTION = ('ここの「未完答」は、Astra がその試行で制約内の完全解を得られなかったという意味です。'
-               '人類にとっての未解決や、難易度、制約内の解法の存在を保証するものではありません。')
+DESCRIPTION = ('「未完答」は、Astra がこの試行で掲載の入力上限に対応する完全解を得られなかったという意味です。'
+               '上限は探索時の設定です。人類にとって未解決であること、難易度、上限を満たす解法の存在は保証しません。')
 TOOLBAR = """
 <div class="toolbar" id="problem-tools" hidden>
 <label>並び順<select id="problem-sort"><option value="long">所要時間が長い順</option><option value="short">所要時間が短い順</option><option value="published">掲載順（新しい順）</option></select></label>

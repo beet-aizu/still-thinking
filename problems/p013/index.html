@@ -5,18 +5,18 @@
 <h3>制約</h3><ul><li>1 ≤ N ≤ 120</li><li>S,T は重さを表す1,2,3からなる長さNの文字列。</li><li>両文字列には3がちょうど一つずつあり、各数字の出現回数は両方で等しい。</li><li>想定実行時間制限4秒。</li></ul><h3>入力</h3><pre>N
 S
 T</pre><h3>出力</h3><p>最小操作回数、または不可能なら −1 を出力してください。</p>
-<h3>入出力例 1</h3><div class="examples"><pre>5
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
 23111
-11321</pre><pre>3</pre></div>
-<h3>入出力例 2</h3><div class="examples"><pre>4
+11321</pre></div><div class="sample"><h4>出力</h4><pre>3</pre></div></div>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
 2223
-3222</pre><pre>-1</pre></div>
-<h3>入出力例 3</h3><div class="examples"><pre>7
+3222</pre></div><div class="sample"><h4>出力</h4><pre>-1</pre></div></div>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>7
 3112112
-1122311</pre><pre>5</pre></div>
-<h3>入出力例 4</h3><div class="examples"><pre>5
+1122311</pre></div><div class="sample"><h4>出力</h4><pre>5</pre></div></div>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5
 11223
-31122</pre><pre>4</pre></div>
+31122</pre></div><div class="sample"><h4>出力</h4><pre>4</pre></div></div>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>3を取り除いた重さ座標では、1回の操作が一つの座標しか動かさない。3の左にある2の枚数が同じなら移動距離から厳密な手数が出るので、最短手順では3が2をまたいで引き返す必要がなく、交差時の座標だけを最小カットで選べる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <p>一つの3を境に、左側にある2の枚数に注目する。この枚数が変わらない範囲での正確な距離を求めると、最適経路の3と2の交差を単調化できる。残る問題は交差するたびに各2がどの位置にいるかという多変数の同時最適化だが、閾値を二値変数にすると最小カットで解ける。</p>
@@ -67,9 +67,9 @@ x_{i−1}+2 ≤ c,  c ≤ x_i ≤ c+1,  c+3 ≤ x_{i+1}
 <p>U≤V は U の全許容値 z（最小値を含む）で [U≥z]→[V≥z] の容量 INF 辺を張る。</p>
 <p>これで必要十分なのは z=U を選べるから。間隔 d と剰余が一致する U,V の |U−V|/d は共通の等差目盛上で</p>
 <p>[U≥z] と [V≥z] が食い違う個数なので、各対を双方向容量1で結ぶ。</p>
-<p>従って有限カットと可能な交差行の列が対応し、最小カットが追加費用そのもの。</p>
+<p>従ってペナルティ INF の辺を横切らないカットと可能な交差行の列が対応し、最小カットが追加費用そのもの。</p>
 <p>INF=10^8 は十分：各行各2の費用は最大59、行間および両端で高々120組×119枚、c は1組あたり80以下。</p>
-<p>有限カットが無ければ −1。</p>
+<p>ペナルティ INF の辺を横切らないカットが無ければ −1。</p>
 <p>V,E=O(N³)。Dinic を使用。整数容量で、INF 辺だけの経路が無いときは有限辺容量総和 O(N³) 以下のフロー。</p>
 <p>あるときも有限容量の辺を通る増加の回数は各ブロッキングフロー内で制限され、標準的な一般上界 O(V²E) も適用できる。</p>
 <p>メモリ O(N³)。下記に実測を記載。</p>

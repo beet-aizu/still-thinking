@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>左右同じ数だけ | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><p class="muted">ここの「未完答」は、Astra がその試行で制約内の完全解を得られなかったという意味です。人類にとっての未解決や、難易度、制約内の解法の存在を保証するものではありません。</p><article class="problem" id="u003"><div class="meta"><a class="number permalink" href="#u003">#u003</a><span>2026-12-16</span><span class="time">探索 12m12s（未完答）</span></div><h2 class="problem-title">左右同じ数だけ</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>左右同じ数だけ | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><p class="muted">「未完答」は、Astra がこの試行で掲載の入力上限に対応する完全解を得られなかったという意味です。上限は探索時の設定です。人類にとって未解決であること、難易度、上限を満たす解法の存在は保証しません。</p><article class="problem" id="u003"><div class="meta"><a class="number permalink" href="#u003">#u003</a><span>2026-12-16</span><span class="time">探索 12m12s（未完答）</span></div><h2 class="problem-title">左右同じ数だけ</h2>
 <p>長さ N の0/1文字列 S,T が与えられます。1ラウンドでは、隣り合う異なる文字のペアを互いに重ならないように何個か選び、各ペア内の文字を同時に交換します。ただし、01 を 10 にする交換と 10 を 01 にする交換は同じ個数でなければなりません。</p><p>S を T にするための最小ラウンド数を求めてください。不可能なら −1 を出力してください。</p>
 <h3>制約</h3><p>1 ≤ N ≤ 2000。S,T は長さ N の0/1文字列。</p><h3>入力</h3><pre>N
 S
 T</pre><h3>出力</h3><p>最小ラウンド数または −1。</p>
-<h3>入出力例 1</h3><div class="examples"><pre>4
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
 0110
-1001</pre><pre>1</pre></div><h3>入出力例 2</h3><div class="examples"><pre>8
+1001</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>8
 01011100
-11000101</pre><pre>3</pre></div><h3>入出力例 3</h3><div class="examples"><pre>8
+11000101</pre></div><div class="sample"><h4>出力</h4><pre>3</pre></div></div><h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>8
 01010101
-10101010</pre><pre>-1</pre></div>
-<details><summary>部分結果・詰まった点</summary><p><strong>証明済み：</strong> 1 の個数と1の位置の総和が一致することが到達可能の必要十分条件。必要性は操作による保存。十分性は1を左から対応づけ、右へ動く必要がある1の連続ブロックの右端と、左へ動く必要がある1のブロックの左端を、それぞれ空いている隣のマスへ同時に進める。対応先の順序から同一マスへの衝突は起こらず、距離総和が2減る。この構成を繰り返せば到達。さらに非自明な到達可能入力は N−3 ラウンド以下の構成法も得られている。</p><p><strong>最小回数は未解決。</strong> 目標方向への交換だけに制限する仮説は <code>0011011010 → 1010010011</code> で反例（真の最小2、単調な交換だけなら3）。各時刻の座標和を独立に満たす条件も十分ではない。</p><p>順序付きの1の位置を実数に緩和した線形計画も正確ではない。N=31 の以下の入力では4ラウンドの実数解があるが、整数の正解は5。</p><pre>31
+10101010</pre></div><div class="sample"><h4>出力</h4><pre>-1</pre></div></div>
+<details><summary>部分結果・詰まった点</summary><p><strong>証明済み：</strong> 1 の個数と1の位置の総和が一致することが到達可能の必要十分条件。必要性は操作による保存。十分性は1を左から対応づけ、右へ動く必要がある1の連続ブロックの右端と、左へ動く必要がある1のブロックの左端を、それぞれ空いている隣のマスへ同時に進める。対応先の順序から同一マスへの衝突は起こらず、距離総和が2減る。この構成を繰り返せば到達。さらに非自明な到達可能入力は N−3 ラウンド以下の構成法も得られている。</p><p><strong>最小回数は未解決。</strong> 目標方向への交換だけに制限する仮説は <code>0011011010 → 1010010011</code> で反例（真の最小2、単調な交換だけなら3）。</p><p><strong>実数緩和の反例。</strong> 左から j 番目の 1 の時刻 t における位置を x<sub>j</sub>(t) とする。各位置は 1 以上 N 以下で、1ラウンドの変位は絶対値1以下。隣り合う二つの1について、時刻 t と t+1 の左側の位置の最大値に1を足した値が右側の位置の最小値以下になるようにし、各時刻の位置の総和も初期値に固定する。始点・終点を S,T に固定したこのモデルは、位置を整数とすれば正確だが、実数を許すと N=31 の以下の入力に4ラウンドの解があり、実際の最小は5。</p><pre>31
 0010111001100110011000000010101
 1101000100001100110011101010000</pre><p>小規模 N≤9 の全349,524順序対で到達可能性および構成上界を照合した。最短回数の効率解は得られていない。</p><p>既出調査では<a href="https://codeforces.com/problemset/problem/1860/D">CF1860D</a> 等のバランス付き二進列・交換問題を確認したが、同一ラウンドで逆向きの隣接交換を同数にする最短化とは異なる。新規性の保証ではない。</p></details>
 <p class="small">Astra persistent が12分12秒探索し、最短回数の一般解に至らなかった。到達可能性のみは解決済み。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

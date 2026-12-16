@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>いちばん遠い赤 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p023" data-seconds="139"><div class="meta"><a class="number permalink" href="#p023">#023</a><span>2026-12-16</span><span class="time">約 2m 19s · Astra persistent</span></div><h2 class="problem-title">いちばん遠い赤</h2>
-<p>辺に長さがある N 頂点の木が与えられます。1 個以上の頂点を赤く塗ります。</p>
+<p>頂点 1,…,N の木が与えられます。辺 i は頂点 u<sub>i</sub> と v<sub>i</sub> を結び、長さは w<sub>i</sub> です。1 個以上の頂点を赤く塗ります。</p>
 <p>M 個の条件 (V<sub>i</sub>,D<sub>i</sub>) が与えられます。条件 i は、頂点 V<sub>i</sub> から最も遠い赤い頂点までの距離が D<sub>i</sub> に等しい、というものです。</p>
 <p>全条件を満たす赤い頂点集合の個数を 998244353 で割った余りを求めてください。</p>
 <h3>制約</h3><ul><li>1 ≤ M ≤ N ≤ 300000</li><li>1 ≤ V<sub>i</sub> ≤ N、V<sub>i</sub> は相異なる</li><li>辺長は1以上10<sup>9</sup>以下</li><li>0 ≤ D<sub>i</sub> ≤ 10<sup>15</sup></li><li>すべて整数。想定時間制限6秒、メモリ512MB</li></ul>
@@ -11,24 +11,24 @@ uₙ₋₁ vₙ₋₁ wₙ₋₁
 V₁ D₁
 …
 Vₘ Dₘ</pre><h3>出力</h3><p>答えを1行に出力。</p>
-<h3>入出力例 1</h3><div class="examples"><pre>4 1
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 1
 1 2 1
 2 3 1
 3 4 1
-1 2</pre><pre>4</pre></div>
-<h3>入出力例 2</h3><div class="examples"><pre>4 2
+1 2</pre></div><div class="sample"><h4>出力</h4><pre>4</pre></div></div>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 2
 1 2 2
 1 3 2
 1 4 2
 1 2
-2 4</pre><pre>12</pre></div>
-<h3>入出力例 3</h3><div class="examples"><pre>5 2
+2 4</pre></div><div class="sample"><h4>出力</h4><pre>12</pre></div></div>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5 2
 1 2 2
 2 3 1
 2 4 3
 4 5 1
 1 5
-3 3</pre><pre>0</pre></div>
+3 3</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>木の上では、赤にできる範囲は最も強く押し合う二つの距離上限が作る一つの球に一致する（矛盾なら空）。等号を作るには、中心以外の観測点と別の枝に境界の赤が必要で、内部の赤は自由に選べる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <p>赤くできる頂点はすべての距離上限を満たす必要がある。実は木の上では、それらの上限を一つの球に集約できる。距離が等号になるには球の境界を、どの枝から選ぶかだけが重要になる。</p>
@@ -43,7 +43,7 @@ Vₘ Dₘ</pre><h3>出力</h3><p>答えを1行に出力。</p>
 <p>任意の x から a,b の少なくとも一方への道は c を通る。三角不等式と合わせて</p><pre>d(c,x) = max(d(a,x)−d(a,c), d(b,x)−d(b,c))</pre>
 <p>。a,i または b,i が選んだ最大値 T を超えないことから、この式に x=i を代入すれば d(c,i)≤D<sub>i</sub>−R。従って d(c,x)≤R なら全 i で d(i,x)≤D<sub>i</sub> を満たす。逆に a,b の上限を同時に満たすなら式から d(c,x)≤R。よって赤にできる点の集合はちょうどこの閉球の頂点全体。</p>
 <h3>3. 球の境界を選ぶ</h3>
-<p>任意の条件 i と赤にできる x について d(i,x)≤d(i,c)+d(c,x)≤d(i,c)+R≤D<sub>i</sub> が成り立つ。最遠距離 D<sub>i</sub> を達成するには全て等号となる x が必要。d(i,c)+R≠D<sub>i</sub> の条件があれば0で終了する。それ以外では、境界にある頂点（d(c,x)=R）を少なくとも1個選ぶこと、そして各 i≠c について c を除いた木で i と違う連結成分に境界の赤があることが必要十分。i=c の条件では任意の境界の赤でよい。</p>
+<p>任意の条件 i と赤にできる x について d(i,x)≤d(i,c)+d(c,x)≤d(i,c)+R≤D<sub>i</sub> が成り立つ。最遠距離 D<sub>i</sub> を達成するには全て等号となる x が必要。d(i,c)+R≠D<sub>i</sub> の条件があれば0で終了する。それ以外では、境界にある頂点（d(c,x)=R）を少なくとも1個選ぶこと、そして各観測頂点 i≠c について、i からその赤い頂点への道が c を通る境界の赤（x=c の場合を含む）があることが必要十分。R&gt;0 なら、c を除いた木で i と違う連結成分にあることと同値。i=c の条件では任意の境界の赤でよい。</p>
 <p>球の内部の頂点数を I、境界頂点数を B、c から出る各枝 j の境界頂点数を B<sub>j</sub>、観測頂点を含む枝番号の集合を J とする。境界の非空部分集合は 2<sup>B</sup>−1 通り。このうち失敗するのは、観測のある枝 j の内側だけから境界を選んだ場合で、そのような集合は枝ごとに互いに素。内部は自由に選べるので答えは</p><pre>2^I × (2^B − 1 − Σ_{j∈J}(2^{B_j}−1))</pre>
 <p>。R=0 でも、境界になれるのは c 自身のみ（c が辺内なら0個）でいずれの枝にも属さないため同じ式が使える。</p>
 <h3>4. 実装</h3>
