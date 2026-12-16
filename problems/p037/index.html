@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>一つの町を二つに | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p037" data-seconds="131" data-core-seconds="38.307"><div class="meta"><a class="number permalink" href="#p037">#037</a><span>2026-12-16</span><span class="time">約 2m 11s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">一つの町を二つに</h2>
+<p>N 個の町が M 本の道路で結ばれています。道路にはそれぞれ維持費があります。</p>
+<p>町 v を二つの町 v_A, v_B に分けます。もともと v につながっていた各道路について、その端を v_A, v_B のどちらにつなぐか個別に選びます。それ以外の道路や維持費は変えず、道路を新しく作ることもしません。</p>
+<p>道路のつなぎ方を一つ決めたとき、全町を行き来できるように残す道路の維持費の最小合計を、そのつなぎ方の費用とします。どのように道路を残しても全町を行き来できないとき、費用は0とします。</p>
+<p>v=1,…,N それぞれについて、その町だけを分けたときのすべてのつなぎ方の費用の総和を 998244353 で割った余りを求めてください。v_A と v_B は区別します。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 200000</li><li>N−1 ≤ M ≤ 300000</li><li>1 ≤ U_i &lt; V_i ≤ N、1 ≤ W_i ≤ 300000</li><li>同じ2町につながる道路は高々1本。はじめは連結。</li><li>実行時間制限2秒、メモリ制限256 MiB。</li></ul>
+<h3>入力</h3><pre>N M
+U_1 V_1 W_1
+...
+U_M V_M W_M</pre><p>i 番目の道路は町 U_i, V_i を双方向に結び、維持費は W_i です。</p>
+<h3>出力</h3><p>町1から町Nの答えを順に、空白で区切って一行に出力してください。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 3
+1 2 1
+2 3 2
+1 3 3</pre></div><div class="sample"><h4>出力</h4><pre>12 12 12</pre></div></div><p>どの町でも、二本の道路を別々の新しい町につなぐ2通りだけが連結になり、どちらも三本の道路が必要です。</p><h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 6
+1 2 1
+1 3 1
+1 4 1
+2 3 2
+3 4 3
+2 4 4</pre></div><div class="sample"><h4>出力</h4><pre>32 34 32 38</pre></div></div><h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 3
+1 2 2
+2 3 2
+3 4 2</pre></div><div class="sample"><h4>出力</h4><pre>0 0 0 0</pre></div></div>
+<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心・証明約38秒、オーバーフロー修正後の実装・全例一致167.414秒、全検証171.529秒。第2試行：核心27〜47秒、証明47〜56秒、実装・全例一致約78秒、全検証約131秒（開始は秒精度、核心・証明は時刻区間）。核心の最短値は保守的に初回約38秒を採用。どちらも事前認識なしと申告。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>町をどう分けても、元のKruskal法が採用した道路はすべて残る。追加されるのは、分けた町の両側を初めて結ぶ道路1本だけなので、それ以前の道路が連結しない条件は「二つの道路を同じ側に置く」という等式の集まりになる。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>共通の最小全域木</h3>
+<p>道路を重みの昇順（同重みは任意の固定順）に処理する Kruskal 法で元の最小全域木 T を一つ決め、その重みの合計を C とする。分割後も同じ順で Kruskal 法を実施する。元のグラフである道路が両端を未連結のまま結ぶなら、分割後も両端は未連結である（分割した2点を縮約すれば元に戻る）。したがって T の全道路が採用される。</p>
+<p>分割後の T は、N+1 頂点を N−1 辺で結ぶ森で、ちょうど2成分。その2成分の間を結ぶ最初の非木辺 e が存在すれば、これだけを追加して連結になる。T の各辺は採用され、全域木は N 辺なので追加はこれ1本である。費用は C+W_e。そのような道路がなければ非連結、費用0。</p>
+<h3>初めに追加される辺ごとの割当数</h3>
+<p>非木辺 e=(a,b) を固定する。元の T の a–b パス上で分割頂点 v を通過する場合、そのパスと e からできる閉路で v に接する二本の道路が異なる側に振り分けられていれば、e は分割後の T の成分間を横切る。v がパス上にない場合は横切らない。Kruskal 順で e より前に T のパス上の全辺が処理済みであるため、初めてこの条件を満たす e が追加される。</p>
+<p>各 v で割当を2色の変数として扱う。先行する非木辺が追加されない条件は、対応する二変数が同色であること。g 個の独立な等式成分が残っているとき、次の等式が異なる成分を併合するなら 2^g 通りのうちちょうど半分 2^(g−1) が初めて非連結条件を破り、費用 C+W_e を受け取る。答えに (C+W_e)·2^(g−1) を足して g を1減らす。同一成分内の等式なら何も変わらない。初期 g は v の次数。最後まで残った割当は非連結で寄与0。</p>
+<h3>すべての町をまとめて処理</h3>
+<p>非木辺の端点では、その非木辺自身の色はまだどの等式にも使われていない。従って端点ごとに必ず新規併合1回を数えられる。パスの内部頂点では二つの木辺の同色条件を管理する。木辺を要素とする一つの DSU で十分である。理由は、ある頂点 v 以外の等式は、T から v を除いた各成分とその成分への接続辺の内部だけで生じること。従って異なる枝の木辺同士が v 以外を経由して同じ成分になることはなく、局所的な等式連結性が保たれる。</p>
+<p>T を根付き木にする。各非木辺の閉路の内部等式は、LCA での二つの子辺の併合（LCA が端点ならなし）と、両端から LCA へ向かう親子の木辺対の併合に分かれる。LCA は倍加で求める。親子の木辺対は一度同色にすると何度処理しても意味がないため、別の jump 配列と経路圧縮で未処理の対まで飛ぶ。全体で各親子対を高々1回処理する。</p>
+<p>時間計算量は O(M log M+M log N+N log N)、空間 O(M+N log N)。重みの合計は64ビットで保持し、掛け算の前に剰余を取る。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using ll = long long;
+constexpr int MOD = 998244353, LG = 18;
+struct Edge { int a,b,w; };
+struct UF {
+    vector&lt;int&gt; t;
+    UF(int n):t(n,-1){}
+    int get(int x){ return t[x]&lt;0 ? x : t[x]=get(t[x]); }
+    bool join(int x,int y){
+        x=get(x); y=get(y);
+        if(x==y) return false;
+        if(t[x]&gt;t[y]) swap(x,y);
+        t[x]+=t[y]; t[y]=x; return true;
+    }
+};
+vector&lt;int&gt; solve(int n,vector&lt;Edge&gt; edges){
+    vector&lt;int&gt; rem(n), ans(n), p2(n+1,1);
+    for(int i=1;i&lt;=n;++i) p2[i]=p2[i-1]*2%MOD;
+    sort(edges.begin(),edges.end(),[](Edge x,Edge y){return x.w&lt;y.w;});
+    UF mst(n), d(n);
+    vector&lt;vector&lt;int&gt;&gt; G(n);
+    ll base=0;
+    int k=0;
+    for(Edge e:edges){
+        ++rem[e.a]; ++rem[e.b];
+        if(mst.join(e.a,e.b)){
+            base+=e.w;
+            G[e.a].push_back(e.b);
+            G[e.b].push_back(e.a);
+        }else edges[k++]=e;
+    }
+    vector&lt;array&lt;int,LG&gt;&gt; up(n);
+    vector&lt;int&gt; dep(n),q={0};
+    up[0].fill(0);
+    for(int i=0;i&lt;n;i++){
+        int v=q[i];
+        for(int u:G[v]) if(u!=up[v][0]){
+            dep[u]=dep[v]+1; up[u][0]=v;
+            for(int j=1;j&lt;LG;++j) up[u][j]=up[up[u][j-1]][j-1];
+            q.push_back(u);
+        }
+    }
+    vector&lt;int&gt; jump(n);
+    iota(jump.begin(),jump.end(),0);
+    auto skip=[&amp;](int x){
+        while(jump[x]!=x) x=jump[x]=jump[jump[x]];
+        return x;
+    };
+    for(int i=0;i&lt;k;i++){
+        auto [a,b,w]=edges[i];
+        ll cost=(base+w)%MOD;
+        auto add=[&amp;](int v){
+            ans[v]=(ans[v]+cost*p2[--rem[v]])%MOD;
+        };
+        add(a); add(b);
+        auto link=[&amp;](int v,int x,int y){
+            if(d.join(x,y)) add(v);
+        };
+        int x=a,y=b;
+        if(dep[x]&lt;dep[y]) swap(x,y);
+        int delta=dep[x]-dep[y];
+        for(int j=LG-1;j&gt;=0;--j) if(delta&gt;&gt;j&amp;1) x=up[x][j];
+        int l=x;
+        if(x!=y){
+            for(int j=LG-1;j&gt;=0;--j) if(up[x][j]!=up[y][j]){
+                x=up[x][j]; y=up[y][j];
+            }
+            l=up[x][0];
+            link(l,x,y);
+        }
+        for(int z:{a,b}){
+            z=skip(z);
+            while(dep[z]&gt;dep[l]+1){
+                int p=up[z][0];
+                link(p,z,p);
+                z=jump[z]=skip(p);
+            }
+        }
+    }
+    return ans;
+}
+#ifndef TEST
+int main(){
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n,m; cin&gt;&gt;n&gt;&gt;m;
+    vector&lt;Edge&gt; e(m);
+    for(auto &amp;[a,b,w]:e){ cin&gt;&gt;a&gt;&gt;b&gt;&gt;w; --a; --b; }
+    auto ans=solve(n,move(e));
+    for(int i=0;i&lt;n;i++) cout&lt;&lt;ans[i]&lt;&lt;(i+1==n?&#x27;\n&#x27;:&#x27; &#x27;);
+}
+#endif
+</code></pre></details>
+<p class="small"><strong>検証：</strong> 初回58,894グラフ、第2試行33,475グラフ（2,050,060個の分割割当）を直接 Prim 法で比較。最大制約3形状ずつ全出力一致、最長0.345秒。親も100個の重み付きグラフで両実装と独立逐語解を照合。単純なパス逐次走査を用いる比較実装は長鎖・弦の最大形状で7秒を超えて中止、参照0.122秒。同一制約を維持。</p>
+<p class="small"><strong>既出調査：</strong> MSTの辺変更感度問題（<a href="https://atcoder.jp/contests/past202004-open/tasks/past202004_o?lang=ja">PAST 可変全域木</a>）は指定辺を含む最小全域木のコストを問う。<a href="https://atcoder.jp/contests/diverta2019/tasks/diverta2019_f">diverta 2019 F</a> は重みの割当を数える別問題。本問の頂点分割と割当全体の費用総和との同一出題は日英検索で確認できないが、新規性を保証するものではない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
