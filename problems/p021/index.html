@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>石を置いたあと | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p021" data-seconds="131"><div class="meta"><a class="number permalink" href="#p021">#021</a><span>2026-12-16</span><span class="time">約 2m 11s · Astra persistent</span></div><h2 class="problem-title">石を置いたあと</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>石を置いたあと | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p021" data-seconds="72"><div class="meta"><a class="number permalink" href="#p021">#021</a><span>2026-12-16</span><span class="time">約 1m 12s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">石を置いたあと</h2>
 <p>整数を座標とするマスが数直線上にあり、初めはすべて空です。Q 個のクエリを順に処理します。</p>
 <p>各クエリでは座標 X に石を K 個加え、それから、石が 2 個以上あるマスを一つ選んでそこから石を 2 個取り除き、その両隣のマスに 1 個ずつ置く操作を、できなくなるまで繰り返します。</p>
 <p>このクエリの間に座標 Y が選ばれた回数を出力してください。操作が終わった配置はそのまま次のクエリへ引き継ぎます。操作は有限回で終わり、答えはマスを選ぶ順番によらないことが証明できます。</p>
@@ -26,6 +26,7 @@ X K Y
 4
 6
 7</pre></div></div>
+<p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約131秒、2回目約72秒（核心発見約15秒、一般証明確定約29秒、実装・全例一致約50秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（72秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>積んだ石は安定化すると穴が高々一つの区間になり、重なった区間も同じ形にまとまる。座標 z の石を max(0,Y−z) で重み付けすると、Y での操作だけが和を1増やすので、前後の配置を比べれば操作回数が出る。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <p>安定化した石を、両端が埋まっていて内部の穴が高々1個の区間（パケットと呼ぶ）として管理できる。新しい山のパケットと重なる既存のパケットを次々に併合し、操作回数は前後の配置の座標重み付き和の差から求める。</p>
