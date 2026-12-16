@@ -2052,6 +2052,83 @@ int main(){
 </details><p class="small">検証：独立ソルバーが261秒で証明・C++実装・検証完了。文字通りの順列全探索73,424ケース、N=300000の3最大ケース（約0.023〜0.035秒）。作問側別解は直接探索545,479初期値、実バイナリとの1,400混合乱択および8最大ケース、さらに掲載C++と独立ソルバーの12,000高ビット乱択比較すべて一致。</p>
 <p class="small">既出調査：<a href="https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ESA.2016.71">Stock Size Problem（ESA 2016）</a>と操作が近いが、一般の増減量から必要容量を最小化する問題や交互操作の変種が主題。本問は2の累乗に限定し、指定容量に対する初期値の個数を求める。<a href="https://codeforces.com/problemset/problem/1809/E">CF1809E</a>は順序固定の二タンクの操作結果を求める。日英検索で同一の問題は確認されなかった（新規性を保証しない）。</p>
 </article>
+<article class="problem" id="p017" data-seconds="291"><div class="meta"><a class="number permalink" href="#p017">#017</a><span>2026-12-16</span><span class="time">約 4m 51s · Astra persistent</span></div><h2 class="problem-title">残りの二色</h2>
+<p>0,1,2,3 で表された四つの色があります。長さ N の色の列 S を T に変えたいです。</p>
+<p>1 回の操作では、色が異なる二つの位置を選びます。それらを、選んだ二色以外の残り二色に一つずつ塗り替えます。残り二色をどちらの位置に置くかは自由です。必要な最小操作回数を求めてください。不可能なら −1 を出力してください。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 2000</li><li>S,T は 0,1,2,3 のみからなる長さ N の文字列。</li></ul>
+<h3>入力</h3><pre>N
+S
+T</pre><h3>出力</h3><p>必要な最小操作回数。不可能なら −1。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>4
+0001
+0010</pre><pre>2</pre></div>
+<h3>入出力例 2</h3><div class="examples"><pre>6
+000123
+321000</pre><pre>6</pre></div>
+<h3>入出力例 3</h3><div class="examples"><pre>6
+001122
+332211</pre><pre>4</pre></div>
+<h3>入出力例 4</h3><div class="examples"><pre>4
+0001
+0012</pre><pre>-1</pre></div>
+<details><summary>解説（ネタバレ）</summary>
+<p>不一致位置 i に対して、色 S<sub>i</sub> と T<sub>i</sub> を結ぶ無向多重辺を引く。この4頂点のグラフの最大次数を D とすると、答えは原則 D。到達不能条件と一つの例外（D+2）がある。</p>
+<h3>1. 下界と不可能条件</h3>
+<p>1操作では、選んだ二位置の変更前後を合わせて四色がちょうど一度ずつ出現する。色 u に関して、現在色または目標色が u である不一致位置の数（u の次数）は高々1しか減らない。全次数を0にしなければならないので D が下界。四色の XOR は0なので列全体の XOR は不変。また単色列は合法手を持たず、操作は逆向きにも合法。S=T なら0だが、それ以外で全XORが異なるか片方が単色なら −1。</p>
+<p>例外は、S,T に使われる色が合わせて二色 a,b だけで、不一致が全て同方向 a→b の場合。M=D 個の不一致があるとする。初手は必ず a,b を一つずつ選ぶ。b の位置は元々正しく、操作により色 b の次数に新たに寄与する。一方、元からあった M 個の寄与は失われない。初手後の次数 b は M+1 以上、初手込みで M+2 が下界。</p>
+<h3>2. D のコストを持つタスクに分割</h3>
+<p>以下はS,Tがともに非単色で同XORとする。位置を互いに素な小タスクへ分割し、実行順序を後で決める。他タスクから借りる補助位置は必ず元へ戻す。</p>
+<ul><li>端点が互いに交わらない不一致辺2本は1手で両方直せる。取り除くと全色の次数が1ずつ減る。</li><li>このような組を取り尽くすとどの2辺も交わる。残りの辺の台は星（全辺が一頂点を共有）か三角形に含まれる。実際、異なる2辺 uv,uw と交わりながら u を含まない辺は vw に限られ、vw もあるなら他の辺も同じ三角形に限られる。</li><li>三角形の各辺を1本ずつまとめたタスクは2手で直せる。向きは色・位置の置換と逆向きを許せば有向閉路 <code>012→322→120</code> と推移的な向き <code>001→302→122</code> の二通り。残りの辺数 M'、最小重複度 k とすると最大次数は M'−k。k 組を取り除くと星だけが残るので、三角形と星のコスト割当合計は 2k+(M'−3k)=M'−k。</li></ul>
+<p>星部分の辺数は最大次数に等しい。各辺の両端の XOR を d∈{1,2,3} とする。既に分割した組の XOR 総和は0なので残りも0、ゆえに3種の d の個数の偶奇は全て同じ。星内で同じ d は同一無向辺を表す。同じ辺を2本ずつ組にし、端数があれば3種を1本ずつ組にする。</p>
+<ul><li>同じ辺の逆向き2本は単独で2手：<code>01→23→10</code>。</li><li>同方向 a→b の2本は、{a,b} 外の色を持つ位置を借りれば2手で直せる。各 a と補助位置を順に操作して a を b にし、補助位置をもう一つの外色に変える。2手で補助位置は元に戻る。</li><li>星の3本が中心への入辺と出辺を共に持つなら3手。代表形 <code>100→230→010→023</code> の色・位置置換と逆転で全てを覆う。</li><li>全て中心から出る3本星は、中心色以外の補助位置を借りて3手。代表例 <code>0001→2003→1033→1231</code>。補助色に合わせて葉を置換できる。中心への入辺のみなら逆向きに使う。</li></ul>
+<p>星部分の割当コストは辺数に等しい。以上の全タスクのコストは D。</p>
+<h3>3. 実行順序</h3>
+<p>残タスクの両端の列（始点と終点）を持つ。どちらか一端から実行してその端の列を更新する。終点側から行った操作は最後に逆向きの逆順でつなぐ。非単色性は操作で保たれ、局所単色の三本星にはいつでも別の色の補助位置がある。</p>
+<p>非例外状態なら、次の方法で全タスクを消化できる。</p>
+<ol><li>両端から全タスクが実行不能だとする。残るのは同方向二辺だけでなければならない。始点列が非単色なので補助色のない全タスクは同じ二色を使い、終点側も同じ二色のみである。両方向のタスクがあれば二組の同方向二辺を二組の逆方向二辺に組み替え、同じコストで実行できる。一方向だけなら例外状態だった。よって非例外には実行できるタスクがある。</li>
+<li>実行可能な G を実行すると残りが例外状態（全て a→b、両端の色は a,b のみ）になる場合、順序を入れ替える。反対側の列は G の前から {a,b} だけを使う。実行側に {a,b} 外の色があるなら、その位置は G に属する。その外色を毎回復元する補助にして、残り全ての同方向二辺を先に直す。実行側も二色だけなら G は逆方向二辺に限られる。この場合 G の1手目で二位置を外の二色に変え、2手目を保留する。外色の一つを補助に残り全ての同方向二辺を直し、保留した2手目を行えば同じコストで完了する。</li>
+<li>外色のある G をまだ実行していない場合にも、その後 G を実行できる。補助不要なら自明、局所単色三本星は全体の非単色性から補助色がある。G 自身が同方向 c→e の二辺なら c は {a,b} 外、e は {a,b} 内。G 以外の全位置は既に目標色で {a,b} に属する。{c,e} 外の補助色がないなら G 以外は全て e となり、G の後の終点列も単色 e となる。これは仮定に反する。</li></ol>
+<p>従って非例外から進めるか、例外直前に順序を変えて完了できる。コストは D。</p>
+<p>初めから例外なら、不一致の a と存在する現在色 b を選んで一操作する。不一致が M+1 個になり外色も出現するため非例外。最大次数は高々 M+1 なので残り M+1 手以下、合計 M+2 手以下。下界と一致する。</p>
+<p>四つの次数と例外判定だけを計算する。時間 O(N)、補助領域 O(1)（入力を除く）。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;algorithm&gt;
+#include &lt;array&gt;
+#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int minimum_ops(const string&amp; s, const string&amp; t) {
+    array&lt;int, 4&gt; degree{};
+    int mismatch = 0, source = 0, target = 0, from = -1, to = -1, xr = 0;
+    bool uniform_orientation = true;
+    for (int i = 0; i &lt; (int)s.size(); ++i) {
+        int x = s[i] - '0', y = t[i] - '0', d = x ^ y;
+        source |= 1 &lt;&lt; x;
+        target |= 1 &lt;&lt; y;
+        xr ^= d;
+        if (!d) continue;
+        if (!mismatch) from = x, to = y;
+        uniform_orientation &amp;= x == from &amp;&amp; y == to;
+        ++mismatch;
+        ++degree[x];
+        ++degree[y];
+    }
+    if (!mismatch) return 0;
+    auto mono = [](int mask) { return !(mask &amp; (mask - 1)); };
+    if (xr || mono(source) || mono(target)) return -1;
+    bool exceptional = uniform_orientation &amp;&amp; (source | target) == ((1 &lt;&lt; from) | (1 &lt;&lt; to));
+    return *max_element(degree.begin(), degree.end()) + (exceptional ? 2 : 0);
+}
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n; string s,t;
+    if (cin &gt;&gt; n &gt;&gt; s &gt;&gt; t) cout &lt;&lt; minimum_ops(s,t) &lt;&lt; '\n';
+}</code></pre></details>
+</details>
+<p class="small">検証：初見ソルバー291秒で証明・実装・検証完了。N=2..7、位置対称性で始点をソート済みに限り任意目標と文字通りのBFSを2,377,888件比較し全一致。N=2000の4ケースを各100,000回実行し1回約4.2〜4.6μs。作問側の当初の最適解は未確立。追加独立BFS 26,087,680比較、実C++111件一致、逆方向二辺の実行順序に関する証明の欠落を修正済み。</p>
+<p class="small">既出調査：<a href="https://nrich.maths.org/problems/chameleons">三色カメレオン問題</a>や<a href="https://www.cip.ifi.lmu.de/~grinberg/t/23f/lec6.pdf#page=29">四色で三者が第四色に変わる変種</a>と不変量の発想は近いが、二位置を別々の残り二色へ変更する操作、位置ごとの目標列、最小手数は異なる。AtCoder・Codeforces・ICPC等の日英検索で同一問題は確認されなかった（新規性を保証しない）。</p>
+</article>
 <!-- PROBLEMS_END -->
 </section><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a> · AI-generated, independently tested.</footer></main><script>
 (() => {
