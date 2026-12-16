@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>四列の入れ替え | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p003" data-seconds="251"><div class="meta"><a class="number permalink" href="#p003">#003</a><span>2026-12-16</span><span class="time">約 4m 11s · Astra persistent</span></div><h2 class="problem-title">四列の入れ替え</h2>
+<p>N 行4列の盤面があり、最初はどの行も左から 1,2,3,4 です。目標の j 行目は、左から整数列 P<sub>j</sub> の順になっている必要があります。</p>
+<p>1回の操作で 1 ≤ i ≤ 3 と 1 ≤ L ≤ N を選び、上から L 行目までのすべての行で、i 列目と i+1 列目の値を交換します。</p><p>目標の盤面にするための最小操作回数を求めてください。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 400</li><li>各 P<sub>j</sub> は 1,2,3,4 の順列であり、入力では長さ4の数字列で与えられる。</li></ul>
+<h3>入力</h3><pre>N
+P_1
+P_2
+…
+P_N</pre><h3>出力</h3><p>最小操作回数を整数で1行に出力してください。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>2
+4213
+1324</pre><pre>4</pre></div><p>(i,L)=(1,1),(3,1),(2,2),(1,1) の順に操作できます。</p>
+<h3>入出力例 2</h3><div class="examples"><pre>2
+3214
+1243</pre><pre>5</pre></div>
+<h3>入出力例 3</h3><div class="examples"><pre>4
+3412
+2143
+1324
+1243</pre><pre>8</pre></div>
+<details><summary>解説（ネタバレ）</summary>
+<h3>下から見て、操作を語に挿入する</h3><p>隣接する列の交換を 1,2,3 と表す。最下行から1行ずつ処理する。すでに下側の行を作った操作の相対順序は保ち、新しい行までの交換を任意の位置へ挿入できる。最終順列は語を左から実行して得た4文字の順列である。</p><p>挿入した交換は、その位置で隣接する2つの値の名前を最終順列中で入れ替える効果を持つ。文字1と3は異なる列を交換するので、高さ L が違っても可換である。したがって語を <code>B₀ 2 B₁ 2 … 2 Bₖ</code>（B は1または3だけのブロック）に分け、各ブロック内で1と3を並べ替えてよい。</p>
+<h3>万能状態</h3><p>以下のいずれかに該当する語を万能とみなす。万能状態なら任意の2値の交換を1文字の挿入で実現でき、挿入後も万能状態にできる。</p>
+<ul><li>1と3をともに含む混合ブロックがあり、語の長さが3以上。</li><li>すべて単色のブロックで、k ≥ 3、奇数長の内部ブロックが存在する。</li><li>すべて単色のブロックで、k=2、奇数長の内部ブロックと同じ文字が端の少なくとも一方にある。</li></ul>
+<p>混合ブロックでは1,3によってそれぞれの2値組内を交換でき、文字2を任意の場所へ挿入することで2組をまたぐ4種類も交換できる。重複文字があれば指定した接頭辞の偶奇を保ったまま混合ブロックをどちらかに残せる。混合がちょうど1と3の2文字なら、k≥2では両者の間に2を挿入すると奇数長の内部ブロックが残る。k=1では、既存の2を越えた側で適切な外側の交換（1または3）を挿入すればよい。端を反転した場合も対称である。</p>
+<p>内部に奇数長の単色ブロックがある場合は、前後の2を合わせた <code>212</code> または <code>232</code> の局所経路に6種類の隣接が現れる。2を挿入しても少なくとも1つの奇数長内部ブロックが残る。唯一の奇数内部を偶数にしてしまう1,3の挿入については、k≥3なら途中の偶数ブロックと2を通った別の位置で同じ2値を交換できる。k=2なら一致する外側ブロックで隣り合う同じ文字の前後に2を挿入する。したがって万能性を保てる。</p>
+<p>同じ順列なら、万能状態は他の状態以上に有利である。以降の行で必要な任意の互換を1回で実行し、万能性を維持できるからである。</p>
+<h3>まだ万能でない状態を圧縮する</h3><p>k≥3で非万能なら、全ブロックは単色で内部はすべて偶数長。最初の2の直前の左端・右端の値を a,d とする。内部ブロック開始時の順列は最初の2の直前とその中央交換後を交互に繰り返す。単色ブロック内では外側の組の一方しか交換されないので a,d は一度も隣接しない。</p><p>残る中央の2値は2を挿入し、内部ブロックの偶数性と a,d を保って交換できる。実際その2値の挿入で万能状態に変わることも、a,d が変わることもない。他の4組は第一または第二内部ブロックの1,3の挿入で交換し、万能状態にできる。よって最終順列と a,d だけで表せる。</p>
+<p>k≤2 の場合、混合語の例外 <code>13</code>（<code>31</code>と等価）は直接扱う。その他は単色ブロックの長さを、空でないことと偶奇を保ったまま上限 C=2<sup>3−k</sup>（8,4,2）に圧縮する。C を超える長さは C または C−1 にする。</p>
+<p>1,3を挿入した場合、圧縮後の長さ・混合の有無・偶奇は実際の任意の長さで一致する。2の挿入では単色ブロックを2分割する。次の上限 D=C/2 で表した2つの長さの組は、元の長さを C 以下に圧縮した場合と同じである。元の長さが C を超えるなら、分割の少なくとも一方はその偶奇の上限に達しており、余った偶数個をそこへ移せる。k=2から3になるときは、分割の偶奇の組だけが必要で、上限2ですべて表現できる。従って圧縮状態に対して1文字の挿入を全列挙すればよい。</p>
+<h3>最短路</h3><p>空語から上の規則で状態を生成すると234状態、1645有向辺になる。各辺の費用は1。最下行から最上行へ行を処理し、現在のDP値を初期距離とする多始点Dijkstraを行う。目標の4文字の順列に一致する状態だけ残し、次の行へ進む。</p><p>実際の操作列から対象の行まで届く操作だけを残した語は、挿入の列として表せる。反対に、抽象状態の各挿入は実際の語に持ち上げられる（万能状態に置き換えたときは同じ順列の実現可能な万能語を選ぶ）。1と3の交換順序の変更も既処理行を壊さない。従って最短路の値が最適。状態数と辺数は N に依存しないため時間 O(N)、入力を除いた空間 O(1)。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using State = pair&lt;string,string&gt;;
+string eval(string w){
+    string p="1234";
+    for(char c:w) swap(p[c-'1'],p[c-'1'+1]);
+    return p;
+}
+string sw(string p,char a,char b){
+    swap(p[p.find(a)],p[p.find(b)]);
+    return p;
+}
+State compress(string w){
+    string p=eval(w);
+    vector&lt;string&gt; b(1);
+    for(char c:w) {
+        if(c=='2') b.emplace_back();
+        else b.back()+=c;
+    }
+    int k=(int)b.size()-1;
+    for(auto &amp;s:b){
+        sort(s.begin(),s.end());
+        if(s.size() &amp;&amp; s.front()!=s.back())
+            return {p, w.size()==2?"13":"*"};
+    }
+    bool odd=false;
+    for(int j=1;j&lt;k;j++) odd|=b[j].size()%2;
+    if(k&gt;=3){
+        if(odd) return {p,"*"};
+        string q=eval(b[0]);
+        return {p,string("#")+q[0]+q[3]};
+    }
+    if(k==2 &amp;&amp; odd){
+        for(int j:{0,2}) if(!b[j].empty() &amp;&amp; b[j][0]==b[1][0])
+            return {p,"*"};
+    }
+    string z;
+    int cap=1&lt;&lt;(3-k);
+    for(int j=0;j&lt;=k;j++){
+        if(j) z+='2';
+        auto &amp;s=b[j];
+        while((int)s.size()&gt;cap) s.resize(s.size()-2);
+        z+=s;
+    }
+    return {p,z};
+}
+struct Solver{
+    vector&lt;State&gt; states;
+    map&lt;State,int&gt; id;
+    vector&lt;vector&lt;int&gt;&gt; adj;
+    int add(State s){
+        auto [it,fresh]=id.emplace(s,(int)states.size());
+        if(fresh) states.push_back(s);
+        return it-&gt;second;
+    }
+    Solver(){
+        add(compress(""));
+        for(int u=0;u&lt;(int)states.size();u++){
+            auto [p,w]=states[u];
+            vector&lt;int&gt; edges;
+            if(w=="*" || (!w.empty() &amp;&amp; w[0]=='#')){
+                for(char a='1';a&lt;='4';a++) for(char b=a+1;b&lt;='4';b++){
+                    string v="*";
+                    if(w!="*"){
+                        int c=(a==w[1] || a==w[2])+(b==w[1] || b==w[2]);
+                        if(c==2) continue;
+                        if(c==0) v=w;
+                    }
+                    edges.push_back(add({sw(p,a,b),v}));
+                }
+            }else{
+                for(int rep=0;rep&lt;(w=="13"?2:1);rep++){
+                    string t=rep?"31":w;
+                    for(int i=0;i&lt;=(int)t.size();i++) for(char c='1';c&lt;='3';c++)
+                        edges.push_back(add(compress(t.substr(0,i)+c+t.substr(i))));
+                }
+            }
+            sort(edges.begin(),edges.end());
+            edges.erase(unique(edges.begin(),edges.end()),edges.end());
+            adj.push_back(edges);
+        }
+    }
+    int solve(const vector&lt;string&gt;&amp; a){
+        int n=states.size(),inf=1e8;
+        vector&lt;int&gt; d(n,inf);
+        d[0]=0;
+        for(int j=(int)a.size()-1;j&gt;=0;j--){
+            priority_queue&lt;pair&lt;int,int&gt;,vector&lt;pair&lt;int,int&gt;&gt;,greater&lt;pair&lt;int,int&gt;&gt;&gt; q;
+            for(int i=0;i&lt;n;i++) if(d[i]&lt;inf) q.push({d[i],i});
+            while(q.size()){
+                auto [du,u]=q.top();q.pop();
+                if(d[u]!=du) continue;
+                for(int v:adj[u]) if(d[v]&gt;du+1)
+                    q.push({d[v]=du+1,v});
+            }
+            for(int i=0;i&lt;n;i++) if(states[i].first!=a[j]) d[i]=inf;
+        }
+        return *min_element(d.begin(),d.end());
+    }
+};
+int main(){
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    int n; cin&gt;&gt;n;
+    vector&lt;string&gt; a(n);
+    for(auto &amp;p:a) cin&gt;&gt;p;
+    cout&lt;&lt;Solver().solve(a)&lt;&lt;'\n';
+    return 0;
+}
+</code></pre></details>
+<p class="muted">検証：解答側の全 N≤3 の14,424盤面、N=4の乱択3,000盤面を文字通りの盤面BFSと照合。さらに独立検証で長さ13以下の514,228個のブロック内正規化語と23,553,561通りの挿入候補を調べ、状態遷移の実現可能性と支配関係を確認。作問側は N=5 の全7,962,624盤面を独立DPと盤面BFSで照合し、解答実装も N=5 の12,000盤面、N=6〜16 の双方向BFSで解ける1,800盤面、N=400の600個の厳密な不変性試験で確認。任意の長さに対する状態圧縮証明の独立監査も通過。所要時間は gpt-6.3-astra / persistent、壁時計計測の上界約251秒（テストを含む）。</p>
+<p class="muted">既出チェック：<a href="https://atcoder.jp/contests/abc332/tasks/abc332_d">ABC332 D</a> は行・列全体の交換を扱う別問題。単独の順列で隣接部分列を交換する prefix transposition とも異なる。検索範囲内で同じ操作・目的の問題は見つからなかったが、完全な新規性は保証しない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

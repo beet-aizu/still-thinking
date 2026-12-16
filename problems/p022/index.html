@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ひとつの条件を外す | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p022" data-seconds="151"><div class="meta"><a class="number permalink" href="#p022">#022</a><span>2026-12-16</span><span class="time">約 2m 31s · Astra persistent</span></div><h2 class="problem-title">ひとつの条件を外す</h2>
+<p>1,…,N の順列 P に関する M 個の条件が与えられます。条件 j は「P の L<sub>j</sub> 番目から R<sub>j</sub> 番目までの最小値が X<sub>j</sub> である」です。</p>
+<p>各 j=1,…,M について、条件 j 以外の M−1 個をすべて満たす順列の個数を、998244353 で割った余りを出力してください。条件 j を満たす順列も数えます。</p>
+<h3>制約</h3><ul><li>1 ≤ N,M ≤ 100000</li><li>1 ≤ L<sub>j</sub> ≤ R<sub>j</sub> ≤ N</li><li>1 ≤ X<sub>j</sub> ≤ N</li><li>すべての入力値は整数</li><li>想定時間制限 12 秒、メモリ 512 MB</li></ul>
+<h3>入力</h3><pre>N M
+L₁ R₁ X₁
+…
+Lₘ Rₘ Xₘ</pre><h3>出力</h3><p>M 行。j 行目に条件 j を外したときの答えを出力。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>5 3
+1 3 2
+2 4 2
+4 5 1</pre><pre>18
+36
+12</pre></div>
+<h3>入出力例 2</h3><div class="examples"><pre>5 4
+1 3 2
+1 2 4
+3 5 1
+2 5 2</pre><pre>0
+0
+0
+4</pre></div>
+<h3>入出力例 3</h3><div class="examples"><pre>3 2
+1 2 1
+2 3 2</pre><pre>2
+4</pre></div>
+<details><summary>解説（ネタバレ）</summary>
+<h3>1. 条件が固定なら積で数えられる</h3>
+<p>各位置 i を覆う条件の X の最大値を b[i]（なければ1）とする。条件に現れる値 x を指定値とし、X=x の全区間の共通部分を I[x] とする。必要十分条件は、各 i で P[i]≥b[i] かつ各指定値 x の位置が I[x] に入ること。下限を満たし、その区間内に x 自身を置けば区間最小値は x になる。</p>
+<p>値を1から順番に置く。指定値 x は I[x] 内の b[i]=x の位置の個数 f[x] 通り。これらの位置に以前の小さい値は置かれていない。他の自由値 x は</p><pre>a[x] = #{i : b[i] ≤ x} − x + 1</pre><p>通りである。先の x−1 個は集合の中に置かれているからだ。自由値では f[x]=a[x] とすると、各段階の選択肢数は過去の選択に依存しないので、答えは ∏ f[x]（非正因子があれば 0）。</p>
+<h3>2. 一つの条件の削除が変える位置は全体で高々 N</h3>
+<p>位置を左から sweep し、区間に入る (X,条件番号) を平衡二分木で管理する。位置 i の下限が下がるのは最高の X を与える条件 j が唯一のときだけ。第二位 c（なければ1）が最高値より小さければリスト D[j] に (c,i) を追加する。従って全 D[j] のサイズ合計は N 以下である。同時に、b[i] ごとの昇順位置リストを作る。</p>
+<p>条件 j の X を x とする。削除後の指定値因子は次のように更新できる。</p>
+<ul><li>x について同値条件が他に残らないなら、b[i]≤x の位置数は変わらないので新因子は元の a[x]。残るなら、新しい共通部分内の元の b[i]=x の位置数が新因子。その共通部分内では他の x の条件が残るため下限は下がらない。左右端それぞれ極値と第二極値を条件番号付きで管理し、位置リストの二分探索で数える。</li>
+<li>別の指定値 y は共通部分が変わらず、D[j] の (y,i) のうち i∈I[y] の個数だけ因子が増える。</li></ul>
+<p>元から自由な値 z は、D[j] の (c,i) ごとに c≤z&lt;x のときだけ a[z] が1増える。D[j] を c の昇順に並べれば、各 j について互いに素な区間 [l,r] に分け、各区間内の自由値因子 a[z] に一定の整数 t を足す。区間数は全 j 合わせて N 以下。</p>
+<h3>3. 積の更新を加算量で平方分割</h3>
+<p>法 998244353 は素数で、実際の正因子は N 以下。積を「正因子のみの積」と「非正因子数」で持つ。因子を除くとき、正なら逆元を掛け、非正ならカウンタを減らす。追加はその逆。これにより元の答えが0でも差分更新ができる。</p>
+<p>B=⌊√N⌋ とする。t≤B の区間を t ごとに一括処理する。各 t について自由値のみの a[z]→a[z]+t による正因子の倍率、その逆数、非正因子数の差の累積配列を作ると、区間 [l,r] に対する変化を O(1) で取得できる。各 t の処理後に配列を使い回す。累積配列では実際に更新する区間以外も走査するため、逆元を 2N まで用意しておく。</p>
+<p>t&gt;B の区間は直接走査する。該当する j は |D[j]|&gt;B なので高々 N/B 個。各 j の区間は重ならず、走査長合計は高々 N。その他のソート、sweep、二分探索は O((N+M) log(N+M))。全体は O((N+M) log(N+M)+N√N) 時間、O(N+M) 空間である。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+constexpr int MOD=998244353;
+int mul(int a,int b) {return (long long)a*b%MOD;}
+struct Product {
+    int val=1, bad=0;
+    void change(int a,int sign,const vector&lt;int&gt;&amp; inv){
+        if(a&lt;=0) bad+=sign;
+        else val=mul(val,sign&gt;0?a:inv[a]);
+    }
+};
+struct Constraint {int l,r,x;};
+struct Query {int l,r,id;};
+vector&lt;int&gt; solve(int n,const vector&lt;Constraint&gt;&amp; q){
+    int m=(int)q.size();
+    vector&lt;int&gt; inv(2*n+1); inv[1]=1;
+    for(int i=2;i&lt;=2*n;i++) inv[i]=MOD-mul(MOD/i,inv[MOD%i]);
+    vector&lt;vector&lt;int&gt;&gt; start(n+2),stop(n+2),by(n+1),pos(n+1);
+    for(int j=0;j&lt;m;j++){
+        auto [l,r,x]=q[j]; start[l].push_back(j);stop[r+1].push_back(j);
+        by[x].push_back(j);
+    }
+    // Each position's bound falls under at most one deletion.
+    vector&lt;vector&lt;pair&lt;int,int&gt;&gt;&gt; drop(m);
+    set&lt;pair&lt;int,int&gt;&gt; active;
+    for(int i=1;i&lt;=n;i++){
+        for(int j:stop[i]) active.erase({q[j].x,j});
+        for(int j:start[i]) active.insert({q[j].x,j});
+        int b=1;
+        if(!active.empty()){
+            auto it=active.rbegin(); auto [x,j]=*it; b=x;
+            int c=(++it==active.rend()?1:it-&gt;first);
+            if(c&lt;b) drop[j].push_back({c,i});
+        }
+        pos[b].push_back(i);
+    }
+
+    vector&lt;int&gt; L(n+1,1),R(n+1,n),Ldel(m),Rdel(m);
+    for(int x=1;x&lt;=n;x++) if(!by[x].empty()){
+        auto &amp;v=by[x];
+        sort(v.begin(),v.end(),[&amp;](int a,int b){return q[a].l&gt;q[b].l;});
+        L[x]=q[v[0]].l;
+        for(int j:v) Ldel[j]=j!=v[0]?L[x]:(v.size()&gt;1?q[v[1]].l:1);
+        sort(v.begin(),v.end(),[&amp;](int a,int b){return q[a].r&lt;q[b].r;});
+        R[x]=q[v[0]].r;
+        for(int j:v) Rdel[j]=j!=v[0]?R[x]:(v.size()&gt;1?q[v[1]].r:n);
+    }
+    auto count_in=[&amp;](int x,int l,int r)-&gt;int{
+        if(l&gt;r) return 0;
+        auto &amp;v=pos[x];
+        return upper_bound(v.begin(),v.end(),r)-lower_bound(v.begin(),v.end(),l);
+    };
+    Product base;
+    vector&lt;int&gt; a(n+1),f(n+1);
+    int cnt=0;
+    for(int x=1;x&lt;=n;x++){
+        cnt+=pos[x].size();
+        a[x]=cnt-x+1;
+        f[x]=by[x].empty()?a[x]:count_in(x,L[x],R[x]);
+        base.change(f[x],1,inv);
+    }
+
+    int B=max(1,(int)sqrt(n));
+    vector&lt;vector&lt;Query&gt;&gt; tickets(B+1);
+    vector&lt;Product&gt; ans(m,base);
+    for(int j=0;j&lt;m;j++){
+        Product &amp;p=ans[j];
+        int x=q[j].x;
+        p.change(f[x],-1,inv);
+        p.change(by[x].size()==1?a[x]:count_in(x,Ldel[j],Rdel[j]),1,inv);
+        auto &amp;v=drop[j]; sort(v.begin(),v.end());
+        int k=(int)v.size();
+        for(int t=0;t&lt;k;){
+            int y=v[t].first, gain=0;
+            while(t&lt;k &amp;&amp; v[t].first==y){
+                int i=v[t++].second;
+                gain+=(L[y]&lt;=i &amp;&amp; i&lt;=R[y]);
+            }
+            if(!by[y].empty()){
+                p.change(f[y],-1,inv);
+                p.change(f[y]+gain,1,inv);
+            }
+            // For free values in [y,r] the number of new positions is t.
+            int r=(t&lt;k?v[t].first:x)-1;
+            if(t&lt;=B) tickets[t].push_back({y,r,j});
+            else for(int z=y;z&lt;=r;z++) if(by[z].empty()){
+                p.change(a[z],-1,inv);
+                p.change(a[z]+t,1,inv);
+            }
+        }
+    }
+    // Prefix products of ratios (new / old), tracking nonpositive factors separately.
+    vector&lt;int&gt; pref(n+1,1),ipref(n+1,1),zeros(n+1);
+    for(int t=1;t&lt;=B;t++) if(!tickets[t].empty()){
+        for(int i=1;i&lt;=n;i++){
+            pref[i]=pref[i-1]; ipref[i]=ipref[i-1]; zeros[i]=zeros[i-1];
+            if(!by[i].empty()) continue;
+            int old=a[i], nw=old+t;
+            zeros[i]+=(nw&lt;=0)-(old&lt;=0);
+            old=max(old,1); nw=max(nw,1);
+            pref[i]=mul(pref[i],mul(nw,inv[old]));
+            ipref[i]=mul(ipref[i],mul(old,inv[nw]));
+        }
+        for(auto [l,r,j]:tickets[t]){
+            ans[j].val=mul(ans[j].val,mul(pref[r],ipref[l-1]));
+            ans[j].bad+=zeros[r]-zeros[l-1];
+        }
+    }
+    vector&lt;int&gt; out;
+    for(auto p:ans) out.push_back(p.bad?0:p.val);
+    return out;
+}
+#ifndef TEST
+int main(){
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n,m; cin&gt;&gt;n&gt;&gt;m;
+    vector&lt;Constraint&gt; q(m);
+    for(auto &amp;[l,r,x]:q) cin&gt;&gt;l&gt;&gt;r&gt;&gt;x;
+    for(int answer:solve(n,q)) cout&lt;&lt;answer&lt;&lt;'\n';
+}
+#endif
+</code></pre></details>
+</details>
+<p class="small">検証：盲検ソルバー約151秒で完全解・実装・検証が揃った。全サンプル、独立な順列全列挙187,168入力・692,183出力一致（親も同コードを再コンパイルして確認。作問側が独立再計算と実バイナリを照合し、27,201出力一致；指定値因子・ゼロ因子の扱い・計算量も監査済み）。N=M=100,000の4ケースで最長0.462秒、最大39,288 KiB。</p>
+<p class="small">既出調査：<a href="https://atcoder.jp/contests/arc183/tasks/arc183_c">ARC183 C - Not Argmax</a> は区間の最大値の「位置」に関する禁止条件をすべて満たす順列の個数で、最小値そのものの指定と各条件の除外はない。<a href="https://atcoder.jp/contests/abc304/tasks_print?lang=ja">ABC304 Ex - Constrained Topological Sort</a> は順序・位置値の上下限制約を満たす一例の構成。本問の各条件除外ごとの積更新とは異なる。日英検索で同一問題は確認されなかった（新規性の保証ではない）。</p>
+</article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

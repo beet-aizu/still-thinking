@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>端が最大と最小 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p006" data-seconds="138"><div class="meta"><a class="number permalink" href="#p006">#006</a><span>2026-12-16</span><span class="time">約 2m 18s · Astra persistent</span></div><h2 class="problem-title">端が最大と最小</h2>
+<p>1,…,N の順列 P があります。区間 [l,r] (l&lt;r) を選び、P<sub>l</sub> が区間内の最大値、P<sub>r</sub> が区間内の最小値なら、その両端の整数だけを交換できます。区間の内側の整数は動きません。</p><p>順列を昇順にするための最小操作回数を求めてください。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 2000</li><li>P は 1,…,N の順列。</li></ul>
+<h3>入力</h3><pre>N
+P_1 … P_N</pre><h3>出力</h3><p>最小操作回数を出力してください。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>4
+3 4 1 2</pre><pre>4</pre></div>
+<h3>入出力例 2</h3><div class="examples"><pre>5
+3 4 5 1 2</pre><pre>6</pre></div>
+<h3>入出力例 3</h3><div class="examples"><pre>4
+4 3 2 1</pre><pre>2</pre></div><p>区間 [1,4]、[2,3] の両端をこの順に交換すれば達成できます。</p>
+<details><summary>解説（ネタバレ）</summary>
+<h3>貪欲法</h3><p>すでに昇順に並んだ最小値の接頭辞を無視する。残りの最小値 m の位置 r と、r の左側にある最大値 M の位置 l を取って交換する。m が先頭に来るまで繰り返し、次の最小値へ進む。この操作は合法。実は常に最適である。</p>
+<h3>二つの命題を同時に証明する</h3>
+<p>d(P) を最小操作回数とする。転倒数について以下の命題を同時帰納法で示す。</p>
+<ul><li><strong>A</strong>：上の貪欲操作 g=(l,r) から始まる最適解が存在する。</li><li><strong>B</strong>：転倒している両端 i&lt;j（a=P<sub>i</sub>&gt;b=P<sub>j</sub>）で、内部に b より大きく a より小さい値が一つもないとき、両端を交換した Q に対して d(Q)≤d(P)+1。この交換は合法でなくてもよい。</li></ul>
+<p>いずれの交換でも転倒数は減る。昇順なら自明。まず A を証明し、その後で B を証明する。</p>
+<h3>命題 A</h3>
+<p>最適解の初手 h を取る。h=g ならよい。h が g と端点を共有しないなら、両区間は互いに素か h が g の内部に含まれる。h が r をまたぐと最小値 m が内部にあり違反、l をまたいで r より前で終わると最大値 M が内部にあり違反となるからである。両操作を交換しても合法で、h の後も g は貪欲操作。帰納法により h,g と続けられるので、順序を変えて g から始められる。</p>
+<p>端点を共有する場合は次の2通り。下記は関係する3つの位置のみを記す。</p>
+<ul><li>h=(l,j)、j&lt;r。初期 (M,b,m) に g を適用すると (m,b,M)。h の後に貪欲操作を適用すると (b,m,M)。l,j の内部はすべて b より大きいので、後者から前者への交換に B が適用できる。</li><li>h=(i,r)、l&lt;i。初期 (M,a,m) に g を適用すると (m,a,M)。h の後に貪欲操作を適用すると (m,M,a)。i,r の内部はすべて a より小さいので、同様に B を適用できる。</li></ul>
+<p>帰納法 A により h の後に貪欲操作を行うのも最適。帰納法 B により、g 後の残りの最小回数はその2手後の最小回数より高々1大きい。従って g から始めても元の最適回数を超えない。</p>
+<h3>命題 B</h3>
+<p>P'=gP とおく。A より d(P)=1+d(P')。今度は P の i,j を交換した Q からの最小回数が d(P')+2 以下であることを示す。</p>
+<p>i,j が g と端点を共有しなければ Q に対して g は合法のまま（r より左に新たに入る値も M 以下）。gQ と P' は i,j の交換でのみ異なる。交換区間の内部に新たに入る m,M は (b,a) の外にある。m は最小、M が内部に入る場合 i&lt;r なので a≤M。よって帰納法 B を P' に適用でき、d(Q)≤1+d(gQ)≤2+d(P')。</p>
+<p>端点を共有するときは以下。各行は関係する3つの位置を昇順で記す。</p>
+<ul>
+<li>i=l,j&lt;r：Q=(b,M,m) → (b,m,M) → (m,b,M)=P'。両方合法（l,j の内部は b 未満）。</li>
+<li>i=l,j&gt;r：Q=(b,m,M) → (m,b,M) が合法。P'=(m,M,b) から後者へ B の交換ができる。</li>
+<li>j=r,i&gt;l：Q=(M,m,a) → (m,M,a) → (m,a,M)=P'。両方合法（i,r の内部は a より大きい）。</li>
+<li>j=r,i&lt;l：Q=(m,M,a) → (m,a,M) が合法。P'=(a,m,M) から後者へ B の交換ができる。</li>
+</ul>
+<p>同じ端点なら Q=P'、i=r または j=l は大小関係から不可能。よって Q から高々2回の合法操作で P' に到達するか、1回の合法操作で P' から帰納法 B を適用した状態に到達する。どの場合も d(Q)≤d(P')+2=d(P)+1 であり、同時帰納法が閉じる。</p>
+<h3>計算量</h3><p>毎回、最小値より手前の prefix maximum の更新位置を左から記録し、逆順で最小値と交換すればよい。各最小値で最大 O(N) 時間、全体で O(N²) 時間、O(N) 空間。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int solve(vector&lt;int&gt; p) {
+    const int n = (int)p.size();
+    vector&lt;int&gt; record;
+    int ans = 0;
+    for (int i = 0; i &lt; n; ++i) {
+        record.clear();
+        int r = i;
+        while (p[r] != i + 1) {
+            if (record.empty() || p[record.back()] &lt; p[r])
+                record.push_back(r);
+            ++r;
+        }
+        while (!record.empty()) {
+            int l = record.back();
+            record.pop_back();
+            swap(p[l], p[r]);
+            r = l;
+            ++ans;
+        }
+    }
+    return ans;
+}
+
+int main() {
+    int n;
+    cin &gt;&gt; n;
+    vector&lt;int&gt; p(n);
+    for (int &amp;x : p) cin &gt;&gt; x;
+    cout &lt;&lt; solve(p) &lt;&lt; '\n';
+    return 0;
+}</code></pre></details>
+<p class="muted">検証：昇順から全合法逆操作を列挙する BFS と、N=2〜9 の全409,112順列で最短回数を照合。別実装の独立監査も全409,112順列で一致し、命題 B の前提を満たす N≤8 の379,339組の不等式も最短距離表から直接確認。最大 N=2000 の乱数ケースと100万回の操作を要するケースも実行確認。作問側が解法未完成の状態から解答側が独立に解決。gpt-6.3-astra / persistent、壁時計計測上界約138秒（テストを含む）。</p>
+<p class="muted">既出チェック：<a href="https://codeforces.com/problemset/problem/1525/B">CF1525B</a> は全体以外の部分列を自由に並べ替える問題、<a href="https://codeforces.com/problemset/problem/2138/B">CF2138B</a> は距離2の交換を高々1回追加できるときの区間判定。両端が区間内の最大・最小の場合だけ交換する制約と、今回の最適性証明は異なる。検索範囲内では同一問題を確認できなかったが、新規性の完全保証はしない。</p>
+</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

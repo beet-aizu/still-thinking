@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>同じ重さの交換 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p013" data-seconds="124"><div class="meta"><a class="number permalink" href="#p013">#013</a><span>2026-12-16</span><span class="time">約 2m 4s · Astra persistent</span></div><h2 class="problem-title">同じ重さの交換</h2>
+<p>重さが1、2、3のタイルが一列に並んでいます。隣り合う二つの空でない区間を選びます。二つの区間の重さの合計が等しく、少なくとも片方がタイル一枚だけなら、各区間内の順番を保ったまま二つの区間を交換できます。</p>
+<p>初めの並び S を T にする最小操作回数を求めてください。不可能なら −1 を出力してください。</p>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 120</li><li>S,T は重さを表す1,2,3からなる長さNの文字列。</li><li>両文字列には3がちょうど一つずつあり、各数字の出現回数は両方で等しい。</li><li>想定実行時間制限4秒。</li></ul><h3>入力</h3><pre>N
+S
+T</pre><h3>出力</h3><p>最小操作回数、または不可能なら −1 を出力してください。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>5
+23111
+11321</pre><pre>3</pre></div>
+<h3>入出力例 2</h3><div class="examples"><pre>4
+2223
+3222</pre><pre>-1</pre></div>
+<h3>入出力例 3</h3><div class="examples"><pre>7
+3112112
+1122311</pre><pre>5</pre></div>
+<h3>入出力例 4</h3><div class="examples"><pre>5
+11223
+31122</pre><pre>4</pre></div>
+<details><summary>解説（ネタバレ）</summary>
+<p>一つの3を境に、左側にある2の枚数に注目する。この枚数が変わらない範囲での正確な距離を求めると、最適経路の3と2の交差を単調化できる。残る問題は交差するたびに各2がどの位置にいるかという多変数の同時最適化だが、閾値を二値変数にすると最小カットで解ける。</p>
+<h3>1. 座標</h3>
+<p>1が h 枚、2が m 枚とする。3を一旦取り除き、重さの累計で [0,2m+h) に並べる。</p>
+<p>2には左から 0..m-1 と番号をつけ、区間 [x_j,x_j+2) を占めるとする。</p>
+<p>3が挿入される切れ目を c、左側の2の枚数を k とする。1は残りの空間を埋めるので、これで状態は一意。</p>
+<p>同じ数字どうしの無意味な交換を除き、可能な操作は 2 と 11、3 と 111・12・21 の交換に尽きる。</p>
+<p>前者は一つの x_j だけを ±2 動かし、後者は c だけを ±3 動かす。2どうしは追い越せない。</p>
+<p>従って各 x_j の偶奇と c mod 3 が一致しなければ不可能。以後これらは一致するとし、p_j=x_j mod 2、r=c mod 3 と置く。</p>
+<h3>2. k が同じ2状態間の正確な距離</h3>
+<p>状態 A,B の k が同じなら、距離は</p>
+<pre>|c_A−c_B|/3 + Σ_j |x_Aj−x_Bj|/2
+</pre>
+<p>である。各操作が1座標しか動かさないため、途中で k が変わってもこれが下界。</p>
+<p>達成構成は、まず j&lt;k の各2を対応する始終座標の min へ、左から順に動かす。j≥k の各2は max へ右から順に動かす。</p>
+<p>左右とも元の2列は隣接座標差が2以上なので、成分別 min も max もその性質を保つ。</p>
+<p>左に動かす際は直前の2が既に目標にあり、その右端は今の2の目標始点以下。後続の2からは遠ざかる。</p>
+<p>右に動かす際も対称。偶奇が一致するのでいずれも 11 との交換だけで届き、3からは遠ざかるだけである。</p>
+<p>この共通配置では左の2の終端が全て min(c_A,c_B) 以下、右の2の始点は全て max(c_A,c_B) 以上。</p>
+<p>ゆえに c_A から c_B まで 111 を交換して直進できる。残りは B から同じ共通配置へ寄せる操作の逆。</p>
+<p>全座標が始終間を直進し、下界ちょうど。k は一定である。</p>
+<p>操作は可逆なので必要なら S,T を入れ替え、a=k_S≤k_T=b とする。</p>
+<p>最短経路のうち k の変化回数最小のものを取る。k の変化は 0,±1 のみ。</p>
+<p>増減が混じれば 0 を除いた変化列に隣接する逆向きの2歩がある。その直前と直後は同じ k なので、</p>
+<p>上記の最短構成でその区間を置換すれば、長さは増えず k の変化が減り矛盾。</p>
+<p>従って各 i=a,...,b−1 について、3が第 i 番の2を右へ一度だけ越える。</p>
+<h3>3. 交差時刻の全制約</h3>
+<p>第 i 番の2を越える直前に、全2の座標 x_{i,j} とカーソル c_i を記録する。</p>
+<p>行 i の変数を x_j,c と略記すると、必要十分条件は次のとおり（範囲外の隣は無視）。</p>
+<pre>2j ≤ x_j ≤ 2j+h,  x_j≡p_j (mod 2)
+x_{j−1}+2 ≤ x_j
+2i ≤ c ≤ 2i+h−1, c≡r (mod 3)
+x_{i−1}+2 ≤ c,  c ≤ x_i ≤ c+1,  c+3 ≤ x_{i+1}
+</pre>
+<p>実際、左には i 枚の2、右には当該2を含め m−i 枚の2と少なくとも1枚の1が必要。</p>
+<p>上の範囲と順序で盤面内に重ならない2列ができ、最後の行が [c,c+3) をちょうど 21 または 12 にする。</p>
+<p>よってその交換は可能。直後は x は変化せず c が c_i+3 になる。</p>
+<p>隣接する交差の間では k が同じなので、2節の距離が独立に達成できる。始点から初回直前、最終直後から終点も同様。</p>
+<p>従って費用は b−a に、各 x 列の S→交差行の列→T の絶対変化量合計を 2 で割ったもの、</p>
+<p>および c_S→c_a, c_i+3→c_{i+1}, c_{b−1}+3→c_T の各絶対差を 3 で割ったものを足す。</p>
+<p>a=b の場合は2節だけで終了する。</p>
+<h3>4. 閾値最小カット</h3>
+<p>各変数 v が L,L+d,...,L+qd を取るとき、[v≥L+dt] (1≤t≤q) を二値頂点として用意。</p>
+<p>真はソース側、偽はシンク側。より高い閾値から一つ下へ容量 INF の辺を張り、真の接頭辞を強制。</p>
+<p>[v≥z] は次の許容値へ切り上げ、常に真/偽なら直接ソース/シンクで表す。</p>
+<p>v+定数は値域をずらし頂点を共用する。定数は q=0。</p>
+<p>U≤V は U の全許容値 z（最小値を含む）で [U≥z]→[V≥z] の容量 INF 辺を張る。</p>
+<p>これで必要十分なのは z=U を選べるから。間隔 d と剰余が一致する U,V の |U−V|/d は共通の等差目盛上で</p>
+<p>[U≥z] と [V≥z] が食い違う個数なので、各対を双方向容量1で結ぶ。</p>
+<p>従って有限カットと可能な交差行の列が対応し、最小カットが追加費用そのもの。</p>
+<p>INF=10^8 は十分：各行各2の費用は最大59、行間および両端で高々120組×119枚、c は1組あたり80以下。</p>
+<p>有限カットが無ければ −1。</p>
+<p>V,E=O(N³)。Dinic を使用。整数容量で、INF 辺だけの経路が無いときは有限辺容量総和 O(N³) 以下のフロー。</p>
+<p>あるときも有限容量の辺を通る増加の回数は各ブロッキングフロー内で制限され、標準的な一般上界 O(V²E) も適用できる。</p>
+<p>メモリ O(N³)。下記に実測を記載。</p>
+
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+
+constexpr int INF=100000000;
+struct Flow {
+    struct Edge { int to,rev,cap; };
+    vector&lt;vector&lt;Edge&gt;&gt; g;
+    vector&lt;int&gt; dist,ptr;
+    Flow():g(2){} // source = 0 (true), sink = 1 (false)
+    int nodes(int k){
+        int id=g.size();
+        g.resize(id+k);
+        return id;
+    }
+    void arc(int u,int v,int c=INF,int rev=0){
+        if(u==v)return;
+        if(u==1||v==0){
+            if(rev)arc(v,u,rev);
+            return;
+        }
+        g[u].push_back({v,(int)g[v].size(),c});
+        g[v].push_back({u,(int)g[u].size()-1,rev});
+    }
+    bool bfs(){
+        dist.assign(g.size(),-1); ptr.assign(g.size(),0);
+        queue&lt;int&gt; q; q.push(0); dist[0]=0;
+        while(!q.empty()){
+            int u=q.front(); q.pop();
+            for(auto e:g[u])if(e.cap&amp;&amp;dist[e.to]==-1){
+                dist[e.to]=dist[u]+1;
+                q.push(e.to);
+            }
+        }
+        return dist[1]!=-1;
+    }
+    int send(int u,int limit){
+        if(u==1)return limit;
+        for(int &amp;i=ptr[u];i&lt;(int)g[u].size();++i){
+            Edge &amp;e=g[u][i];
+            if(e.cap&amp;&amp;dist[e.to]==dist[u]+1){
+                int f=send(e.to,min(limit,e.cap));
+                if(f){ e.cap-=f; g[e.to][e.rev].cap+=f; return f; }
+            }
+        }
+        return 0;
+    }
+    int cut(){
+        int total=0;
+        while(total&lt;INF&amp;&amp;bfs())
+            while(int f=send(0,INF-total)) total+=f;
+        return total;
+    }
+};
+
+struct Var {
+    int base,step,len=0,id=0; // possible values base + step * [0,len]
+    int top()const { return base+step*len; }
+    int ge(int z)const {
+        if(z&lt;=base)return 0;
+        if(z&gt;top())return 1;
+        return id+(z-base-1)/step;
+    }
+    Var plus(int d)const {return {base+d,step,len,id};}
+};
+struct State {
+    vector&lt;int&gt; x;
+    int c=0,k=0,h=0;
+    State(const string &amp;s) {
+        int w=0;
+        for(char ch:s){
+            if(ch=='3'){c=w;k=x.size();}
+            else {
+                if(ch=='2')x.push_back(w);
+                else ++h;
+                w+=ch-'0';
+            }
+        }
+    }
+};
+
+int solve(const string &amp;s,const string &amp;t){
+    State a(s),b(t);
+    if(a.k&gt;b.k)swap(a,b);
+    int m=a.x.size(),h=a.h,r=a.c%3;
+    if(b.c%3!=r)return -1;
+    for(int j=0;j&lt;m;j++)if((a.x[j]^b.x[j])&amp;1)return -1;
+    if(a.k==b.k){
+        int ans=abs(a.c-b.c)/3;
+        for(int j=0;j&lt;m;j++)ans+=abs(a.x[j]-b.x[j])/2;
+        return ans;
+    }
+    Flow f;
+    auto variable=[&amp;](int lo,int hi,int d){
+        int len=(hi-lo)/d;
+        Var v{lo,d,len,f.nodes(len)};
+        for(int i=1;i&lt;len;i++)f.arc(v.id+i,v.id+i-1);
+        return v;
+    };
+    auto le=[&amp;](Var u,Var v){ // u &lt;= v
+        for(int z=u.base;z&lt;=u.top();z+=u.step)
+            f.arc(u.ge(z),v.ge(z));
+    };
+    auto diff=[&amp;](Var u,Var v){ // |u-v| / common step
+        int d=u.step;
+        for(int z=min(u.base,v.base)+d;z&lt;=max(u.top(),v.top());z+=d)
+            f.arc(u.ge(z),v.ge(z),1,1);
+    };
+    vector&lt;Var&gt; prev(m);
+    for(int j=0;j&lt;m;j++)prev[j]={a.x[j],2};
+    Var cursor{a.c,3};
+    for(int i=a.k;i&lt;b.k;i++){
+        int lo=2*i+(r-2*i%3+3)%3,hi=2*i+h-1;
+        if(lo&gt;hi)return -1;
+        Var c=variable(lo,hi,3);
+        diff(cursor,c);
+        cursor=c.plus(3);
+        vector&lt;Var&gt; x(m);
+        for(int j=0;j&lt;m;j++){
+            x[j]=variable(2*j+a.x[j]%2,2*j+h,2);
+            if(j)le(x[j-1].plus(2),x[j]);
+            diff(prev[j],x[j]);
+        }
+        if(i)le(x[i-1].plus(2),c);
+        le(c,x[i]);
+        le(x[i],c.plus(1));
+        if(i+1&lt;m)le(c.plus(3),x[i+1]);
+        prev.swap(x);
+    }
+    diff(cursor,Var{b.c,3});
+    for(int j=0;j&lt;m;j++)diff(prev[j],Var{b.x[j],2});
+    int cost=f.cut();
+    return cost&gt;=INF ? -1 : cost+b.k-a.k;
+}
+#ifndef TESTING
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n;string s,t;
+    cin&gt;&gt;n&gt;&gt;s&gt;&gt;t;
+    cout&lt;&lt;solve(s,t)&lt;&lt;'\n';
+}
+#endif
+</code></pre></details>
+<p class="muted">検証：交換する二区間を文字通り全列挙してBFSを行う別実装と、N=1〜9の全1,318,599順序対（到達可能53,311対）で一致。N=120の27ケースの実測最長約0.914秒。変数数が最大になるケース（2が79枚、1が40枚、3が1枚、全125,795閾値）で0.811秒、出力1828。作問側による追加の独立BFS720問（N≤21）とN=120の38構成でも検証し、最長約0.929秒。これらは実測であり最大実行時間の保証ではない。gpt-6.3-astra / persistent、開始から通常の全検証完了まで約124秒（追加最大変数ケースまで143秒）。作問側は制約内の最短手数解法を作れていなかった段階で独立ソルバーに渡した。</p>
+<p class="muted">既出チェック：<a href="https://atcoder.jp/contests/arc203/tasks/arc203_b">ARC203 B Swap If Equal Sum</a> も等和の二区間の交換を扱うが、0,1の列・非隣接も含む二区間・片方一枚の制限なしで到達可能性を問う。今回の1,2,3の重さ、単一の3、隣接かつ片方一枚の制約のもとで最小手数を求める問題とは異なる。検索範囲内で同一競プロ問題は見つからなかったが、完全な新規性は保証しない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

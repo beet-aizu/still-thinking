@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>いちばん遠い赤 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p023" data-seconds="139"><div class="meta"><a class="number permalink" href="#p023">#023</a><span>2026-12-16</span><span class="time">約 2m 19s · Astra persistent</span></div><h2 class="problem-title">いちばん遠い赤</h2>
+<p>辺に長さがある N 頂点の木が与えられます。1 個以上の頂点を赤く塗ります。</p>
+<p>M 個の条件 (V<sub>i</sub>,D<sub>i</sub>) が与えられます。条件 i は、頂点 V<sub>i</sub> から最も遠い赤い頂点までの距離が D<sub>i</sub> に等しい、というものです。</p>
+<p>全条件を満たす赤い頂点集合の個数を 998244353 で割った余りを求めてください。</p>
+<h3>制約</h3><ul><li>1 ≤ M ≤ N ≤ 300000</li><li>1 ≤ V<sub>i</sub> ≤ N、V<sub>i</sub> は相異なる</li><li>辺長は1以上10<sup>9</sup>以下</li><li>0 ≤ D<sub>i</sub> ≤ 10<sup>15</sup></li><li>すべて整数。想定時間制限6秒、メモリ512MB</li></ul>
+<h3>入力</h3><pre>N M
+u₁ v₁ w₁
+…
+uₙ₋₁ vₙ₋₁ wₙ₋₁
+V₁ D₁
+…
+Vₘ Dₘ</pre><h3>出力</h3><p>答えを1行に出力。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>4 1
+1 2 1
+2 3 1
+3 4 1
+1 2</pre><pre>4</pre></div>
+<h3>入出力例 2</h3><div class="examples"><pre>4 2
+1 2 2
+1 3 2
+1 4 2
+1 2
+2 4</pre><pre>12</pre></div>
+<h3>入出力例 3</h3><div class="examples"><pre>5 2
+1 2 2
+2 3 1
+2 4 3
+4 5 1
+1 5
+3 3</pre><pre>0</pre></div>
+<details><summary>解説（ネタバレ）</summary>
+<p>赤くできる頂点はすべての距離上限を満たす必要がある。実は木の上では、それらの上限を一つの球に集約できる。距離が等号になるには球の境界を、どの枝から選ぶかだけが重要になる。</p>
+<h3>1. 二回の最遠探索で二つの条件を選ぶ</h3>
+<p>条件の頂点を i、指定距離を D<sub>i</sub> と略し、木の距離を d とする。i=j も許して</p><pre>T = max_{i,j} (d(i,j) − Dᵢ − Dⱼ)</pre>
+<p>を最大化する対 a,b を求める。任意の頂点 s から d(s,i)−D<sub>i</sub> が最大の a、次に d(a,i)−D<sub>i</sub> が最大の b を選べばよい。</p>
+<p>証明：木の4点 s,a,i,j について、3通りのペア分けによる距離和のうち最大の2つは等しい。4点を結ぶ部分木は、中央の道と4本の脚に分解でき、中央の道を横切る2種類のペア分けが同じ最大値（長さ0の道・脚も許せば重複点の場合を含む）になる。特に</p><pre>d(s,a)+d(i,j) ≤ max(d(s,i)+d(a,j), d(s,j)+d(a,i))</pre>
+<p>が成立。a の選び方より d(s,i)−d(s,a)≤D<sub>i</sub>−D<sub>a</sub>（j も同様）。代入して</p><pre>d(i,j)−Dᵢ−Dⱼ ≤ max(d(a,j)−Dₐ−Dⱼ, d(a,i)−Dₐ−Dᵢ)
+                 ≤ d(a,b)−Dₐ−Dᵦ</pre><p>となる。</p>
+<h3>2. 全距離上限を一つの球に集約</h3>
+<p>L=d(a,b)、R=(D<sub>a</sub>+D<sub>b</sub>−L)/2 とおく。R&lt;0 の場合、三角不等式から赤にできる点がない。R≥0 なら、道 ab 上の d(a,c)=D<sub>a</sub>−R、d(b,c)=D<sub>b</sub>−R を満たす点 c を取る。a,a と b,b も最大値の候補だったため両距離は非負、またその和は L なので c は存在する（辺の途中でもよい）。</p>
+<p>任意の x から a,b の少なくとも一方への道は c を通る。三角不等式と合わせて</p><pre>d(c,x) = max(d(a,x)−d(a,c), d(b,x)−d(b,c))</pre>
+<p>。a,i または b,i が選んだ最大値 T を超えないことから、この式に x=i を代入すれば d(c,i)≤D<sub>i</sub>−R。従って d(c,x)≤R なら全 i で d(i,x)≤D<sub>i</sub> を満たす。逆に a,b の上限を同時に満たすなら式から d(c,x)≤R。よって赤にできる点の集合はちょうどこの閉球の頂点全体。</p>
+<h3>3. 球の境界を選ぶ</h3>
+<p>任意の条件 i と赤にできる x について d(i,x)≤d(i,c)+d(c,x)≤d(i,c)+R≤D<sub>i</sub> が成り立つ。最遠距離 D<sub>i</sub> を達成するには全て等号となる x が必要。d(i,c)+R≠D<sub>i</sub> の条件があれば0で終了する。それ以外では、境界にある頂点（d(c,x)=R）を少なくとも1個選ぶこと、そして各 i≠c について c を除いた木で i と違う連結成分に境界の赤があることが必要十分。i=c の条件では任意の境界の赤でよい。</p>
+<p>球の内部の頂点数を I、境界頂点数を B、c から出る各枝 j の境界頂点数を B<sub>j</sub>、観測頂点を含む枝番号の集合を J とする。境界の非空部分集合は 2<sup>B</sup>−1 通り。このうち失敗するのは、観測のある枝 j の内側だけから境界を選んだ場合で、そのような集合は枝ごとに互いに素。内部は自由に選べるので答えは</p><pre>2^I × (2^B − 1 − Σ_{j∈J}(2^{B_j}−1))</pre>
+<p>。R=0 でも、境界になれるのは c 自身のみ（c が辺内なら0個）でいずれの枝にも属さないため同じ式が使える。</p>
+<h3>4. 実装</h3>
+<p>距離・半径を2倍して整数で処理する。c が頂点ならそこから探索して各枝番号を振る。辺の内部なら、頂点 x から道 ab への射影の a からの距離の2倍 d(a,x)+L−d(b,x) を 2d(a,c) と比較すれば2枝のどちらかを判別できる。距離探索は非再帰。全体 O(N+M) 時間、O(N) 空間。距離と費用の中間値には符号付き64ビットで十分。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using ll = long long;
+constexpr int MOD = 998244353;
+
+int solve(istream&amp; in){
+    int n,m;
+    in &gt;&gt; n &gt;&gt; m;
+    vector&lt;vector&lt;pair&lt;int,int&gt;&gt;&gt; g(n);
+    for(int j=1;j&lt;n;++j){
+        int u,v,w;
+        in &gt;&gt; u &gt;&gt; v &gt;&gt; w;
+        --u; --v;
+        g[u].push_back({v,w});
+        g[v].push_back({u,w});
+    }
+    vector&lt;pair&lt;int,ll&gt;&gt; q(m);
+    for(auto&amp; [v,d]:q){in &gt;&gt; v &gt;&gt; d; --v;}
+    auto dist=[&amp;](int s){
+        vector&lt;ll&gt; h(n,-1);
+        vector&lt;int&gt; ord{s};
+        h[s]=0;
+        for(int j=0;j&lt;n;++j){
+            int v=ord[j];
+            for(auto [u,w]:g[v]) if(h[u]&lt;0){
+                h[u]=h[v]+w;
+                ord.push_back(u);
+            }
+        }
+        return h;
+    };
+    auto far=[&amp;](const vector&lt;ll&gt;&amp; h){
+        auto best=q[0];
+        for(auto [v,d]:q)
+            if(h[v]-d&gt;h[best.first]-best.second) best={v,d};
+        return best;
+    };
+    auto [a,A]=far(dist(0));
+    auto da=dist(a);
+    auto [b,B]=far(da);
+    auto db=dist(b);
+    ll L=da[b], radius=A+B-L, offset=L+A-B; // doubled
+    if(radius&lt;0) return 0;
+    auto dc=[&amp;](int v){
+        return max(2*da[v]-offset, 2*db[v]-(2*L-offset));
+    };
+    int c=-1;
+    for(int v=0;v&lt;n;++v) if(dc(v)==0) c=v;
+    vector&lt;int&gt; group(n,-1);
+    if(c&lt;0){
+        for(int v=0;v&lt;n;++v) group[v]=(da[v]+L-db[v]&gt;offset);
+    }else{
+        vector&lt;int&gt; ord{c};
+        for(int j=0;j&lt;n;++j){
+            int v=ord[j];
+            for(auto [u,w]:g[v]) if(u!=c &amp;&amp; group[u]&lt;0){
+                group[u]=(v==c ? u : group[v]);
+                ord.push_back(u);
+            }
+        }
+    }
+    vector&lt;int&gt; cnt(n),bad(n),pow2(n+1,1);
+    for(auto [v,d]:q){
+        if(dc(v)+radius!=2*d) return 0;
+        if(v!=c) bad[group[v]]=1;
+    }
+    int inside=0, border=0;
+    for(int v=0;v&lt;n;++v){
+        pow2[v+1]=2*pow2[v]%MOD;
+        if(dc(v)&lt;radius) ++inside;
+        if(dc(v)==radius){
+            ++border;
+            if(v!=c) ++cnt[group[v]];
+        }
+    }
+    ll ways=pow2[border]-1;
+    for(int j=0;j&lt;n;++j) if(bad[j]) ways-=pow2[cnt[j]]-1;
+    return (ways%MOD+MOD)*pow2[inside]%MOD;
+}
+int main(){
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    cout &lt;&lt; solve(cin) &lt;&lt; '\n';
+    return 0;
+}
+</code></pre></details>
+</details>
+<p class="small">検証：初見ソルバー139秒で完全解・実装・検証完了。サンプル全件、Floyd–Warshall と赤集合文字通り全列挙46,377入力・17,316,811集合一致（親も再コンパイル・実行して確認）。作問側独立のPythonで1,300ケース・477,038集合一致。N=M=300,000・辺長10⁹の鎖0.163秒、星0.105秒、独立期待値にも一致。</p>
+<p class="small">既出調査：<a href="https://atcoder.jp/contests/abc221/tasks/abc221_f">ABC221 F - Diameter set</a> は全木の直径に等しい距離を持つ全赤ペアを数える問題で、枝ごと高々1点。本問では観測ごとの最遠距離が指定され、許可球を求めて内点任意・同枝複数選択を数える。<a href="https://atcoder.jp/contests/abc428/tasks/abc428_e">ABC428 E - Farthest Vertex</a>、<a href="https://atcoder.jp/contests/abc460/tasks/abc460_f">ABC460 F - Farthest Pair Query</a> は既知の直径端点性を用いる別の出力・操作。日英検索で同一問題は確認されなかった（新規性の保証ではない）。</p>
+</article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

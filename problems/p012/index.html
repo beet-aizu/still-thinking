@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>両端から見える山 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p012" data-seconds="134"><div class="meta"><a class="number permalink" href="#p012">#012</a><span>2026-12-16</span><span class="time">約 2m 14s · Astra persistent</span></div><h2 class="problem-title">両端から見える山</h2>
+<p>円形に N 個の山が並び、高さは1,…,Nが1回ずつ現れます。隣り合う山の間から K か所を選んで切り、円を K 本の列に分けます。各列で、左に自分より高い山がない山、または右に自分より高い山がない山を「見える」と数えます。同じ山は両方を満たしても1回だけ数えます。</p>
+<p>見える山の総数の最大値と、それを達成する切り方の個数を998244353で割った余りを求めてください（最大値は割りません）。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 300000</li><li>1 ≤ K ≤ N</li><li>P は 1,…,N の順列。</li><li>想定実行時間制限6秒。</li></ul>
+<h3>入力</h3><pre>N K
+P_1 … P_N</pre><h3>出力</h3><p>見える山の総数の最大値と、それを達成する切り方の個数を法998244353で求めた値を、空白区切りで出力してください。</p>
+<h3>入出力例 1</h3><div class="examples"><pre>5 2
+1 2 3 4 5</pre><pre>5 7</pre></div>
+<h3>入出力例 2</h3><div class="examples"><pre>6 2
+2 6 1 5 3 4</pre><pre>5 12</pre></div>
+<h3>入出力例 3</h3><div class="examples"><pre>7 2
+5 1 3 2 4 6 7</pre><pre>7 4</pre></div>
+<details><summary>解説（ネタバレ）</summary>
+<h3>切れ目を葉とする木</h3>
+<p>最高峰 N の直後から時計回りに N−1 個の山を並べ、N の前後の隙間を列の両端にする。隙間は N 個、間にある山は N−1 個となる。最初は隙間を各1個のブロックとし、山を低い順に高さ N−1 まで処理する。山の両隣のブロックを合わせるたびに、二つのブロックを子とし、その山を親とする二分木を作る。</p>
+<p>山 x を処理する時点で、左右それぞれ最初に x より高い山に当たるまでの隙間がちょうど両隣のブロックである。x が左あるいは右から見えるのは、その側のより高い山に到達する前に切れ目があるときに限る。従って x が見える条件は、木の x の部分木内に少なくとも一つ選んだ葉があること。最高峰 N は必ず見える。問題は K 枚の葉を選び、それらから根への経路の和集合に含まれる内部頂点の個数の最大値と選び方数を求めることに帰着する。見える山の総数はその個数+1である。</p>
+<h3>各高さの上界が同時に達成できる</h3>
+<p>木での高さ h(v) を子孫の葉までの最長辺数とする（山の標高とは別）。高さ i の頂点数を c<sub>i</sub> とすると c<sub>0</sub>=N。高さ i+1 の頂点は必ず高さ i の子を持ち、違う親の子は異なるので c<sub>i</sub> は広義単調減少である。葉から根への各経路で同じ高さは高々一度しか現れないから、最大値は次の値以下である。</p>
+<pre>1 + Σ_{i≥1} min(c_i,K)</pre>
+<p>c<sub>d</sub>≥K となる最大の d を取る。次の三条件がこの上界の達成と同値になる。</p>
+<ol><li>高さ d の頂点を異なる K 個選び、それぞれで葉を一つ選ぶ。</li><li>葉は選んだ頂点から距離 d の最深葉に限る。</li><li>高さ d+1 の各頂点について、高さ d の子を少なくとも一つ選ぶ。</li></ol>
+<p>必要性：高さ0では初めから K 枚の葉がある。高さ1から d までの各高さで K 個を通るためには、各経路がすべての高さをひとつずつ通り、かつ経路同士が高さ d まで重ならない必要がある（高さは親子間で一段以上変化する）。これが条件1,2である。高さ d+1 の頂点は全て通過する必要があり、経路は高さ d を飛ばせないから条件3も必要。</p>
+<p>十分性：1,2 により高さ d 以下では各高さに K 個の選択経路上の頂点がある。3 により高さ d+1 の全頂点を通る。さらに高い頂点は最深葉方向に高さ d+1 の子孫を必ず持つため全て通る。実現可能性は、高さ d+1 の各頂点から高さ d の子を一つずつ選んで c<sub>d+1</sub> 個とし、残りを任意に K 個まで増やせばよい（c<sub>d+1</sub>&lt;K≤c<sub>d</sub>）。d が木の最大高さなら c<sub>d+1</sub>=0 とする。</p>
+<h3>最適な切れ目の組を多項式で数える</h3>
+<p>頂点 v の最深葉数 w<sub>v</sub> は、最大の高さを持つ子の w の総和（葉では1）として計算できる。高さ d の頂点を、親の高さが d+1 ならその親ごとに、そうでなければ単独のグループに分ける。根も単独にする。グループで選ぶ葉の枚数を母関数の z の指数で表す。</p>
+<ul><li>単独の自由な頂点 v：1+w<sub>v</sub>z。</li><li>親の高さが d+1 で、高さ d の子が v のみ：w<sub>v</sub>z。</li><li>同じ親のもとに高さ d の子 v,u が二つ：(w<sub>v</sub>+w<sub>u</sub>)z+w<sub>v</sub>w<sub>u</sub>z²。</li></ul>
+<p>各グループの葉集合は互いに交わらないので、これらの積の z<sup>K</sup> 係数が答え。切れ目の組は選んだ葉集合そのものであり、回転による重複もない。後二者から z をくくり出すと、定数または一次式の積の z<sup>K−c_(d+1)</sup> 係数を求めればよい。d=0 の場合も同じ式になる。</p>
+<p>ブロックを両端の隙間に記録すれば、各併合は左右端を一度ずつ更新するだけで全体 O(N)。多項式積を分割統治とNTTで計算すると、総時間 O(N log² N)、空間 O(N)。</p>
+<details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using Poly = vector&lt;int&gt;;
+constexpr int P = 998244353;
+
+int mul(int a, int b) { return int(1LL*a*b % P); }
+int add(int a, int b) { return a+b &gt;= P ? a+b-P : a+b; }
+int pw(int a, int e) {
+    int r = 1;
+    for (; e; e &gt;&gt;= 1, a = mul(a,a)) if (e&amp;1) r = mul(r,a);
+    return r;
+}
+void ntt(Poly&amp; a, bool inv) {
+    int n = (int)a.size();
+    for (int i=1,j=0; i&lt;n; ++i) {
+        int b = n/2;
+        while (j&amp;b) j ^= b, b &gt;&gt;= 1;
+        j ^= b;
+        if (i&lt;j) swap(a[i],a[j]);
+    }
+    for (int l=1; l&lt;n; l*=2) {
+        int g = pw(3,(P-1)/(2*l));
+        if (inv) g = pw(g,P-2);
+        for (int i=0; i&lt;n; i+=2*l) {
+            int w=1;
+            for (int j=0; j&lt;l; ++j) {
+                int a0=a[i+j], a1=mul(a[i+j+l],w);
+                a[i+j]=add(a0,a1);
+                a[i+j+l]=add(a0,P-a1);
+                w=mul(w,g);
+            }
+        }
+    }
+    if (inv) {
+        int z = pw(n,P-2);
+        for (int&amp; x:a) x=mul(x,z);
+    }
+}
+using Factor = pair&lt;int,int&gt;;
+Poly product(const vector&lt;Factor&gt;&amp; f, int l, int r) {
+    if (r-l &lt;= 48) {
+        Poly a(r-l+1);
+        a[0]=1;
+        for (int i=l; i&lt;r; ++i) {
+            auto [u,v]=f[i];
+            for (int j=i-l+1; j&gt;=1; --j)
+                a[j]=add(mul(u,a[j]),mul(v,a[j-1]));
+            a[0]=mul(u,a[0]);
+        }
+        return a;
+    }
+    int m=(l+r)/2;
+    Poly a=product(f,l,m), b=product(f,m,r);
+    int n=1;
+    while (n&lt;r-l+1) n*=2;
+    a.resize(n); b.resize(n);
+    ntt(a,false); ntt(b,false);
+    for (int i=0; i&lt;n; ++i) a[i]=mul(a[i],b[i]);
+    ntt(a,true); a.resize(r-l+1);
+    return a;
+}
+
+pair&lt;int,int&gt; solve(const vector&lt;int&gt;&amp; a, int k) {
+    const int n=(int)a.size();
+    vector&lt;int&gt; pos(n+1);
+    for (int i=0; i&lt;n; ++i) pos[a[i]]=i;
+    // Rotate N to the last position. Leaves 0..n-1 are gaps.
+    // Insert mountains in increasing height, joining adjacent blocks of gaps.
+    vector&lt;int&gt; root(n), sz(2*n,1), h(2*n), ways(2*n,1), cnt(n+1);
+    vector&lt;int&gt; lc(2*n,-1), rc(2*n,-1), par(2*n,-1);
+    iota(root.begin(),root.end(),0);
+    cnt[0]=n;
+    for (int t=1; t&lt;n; ++t) {
+        int i=(pos[t]-pos[n]+n-1)%n;
+        int x=root[i], y=root[i+1], v=n+t-1;
+        lc[v]=x; rc[v]=y; par[x]=par[y]=v;
+        root[i+1-sz[x]]=root[i+sz[y]]=v;
+        sz[v]=sz[x]+sz[y];
+        h[v]=max(h[x],h[y])+1;
+        ways[v]= (h[x]&gt;=h[y] ? ways[x] : 0)
+                +(h[y]&gt;=h[x] ? ways[y] : 0);
+        ++cnt[h[v]];
+    }
+    int d=0, ans=1;
+    for (int i=1; i&lt;n; ++i) {
+        ans+=min(k,cnt[i]);
+        if (cnt[i]&gt;=k) d=i;
+    }
+    // Every height d+1 node requires one selected child. Factor out its z.
+    int scalar=1;
+    vector&lt;Factor&gt; f;
+    for (int v=0; v&lt;2*n-1; ++v) {
+        if (h[v]==d &amp;&amp; (par[v]==-1 || h[par[v]]&gt;d+1))
+            f.emplace_back(1,ways[v]);
+        if (h[v]!=d+1) continue;
+        int x=lc[v], y=rc[v];
+        if (h[x]&lt;h[y]) swap(x,y);
+        if (h[x]!=h[y]) scalar=mul(scalar,ways[x]);
+        else f.emplace_back(ways[x]+ways[y],mul(ways[x],ways[y]));
+    }
+    Poly p=product(f,0,(int)f.size());
+    return {ans,mul(scalar,p[k-cnt[d+1]])};
+}
+
+#ifndef TEST_SOLVER
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int n,k;
+    cin&gt;&gt;n&gt;&gt;k;
+    vector&lt;int&gt; a(n);
+    for (auto&amp; x:a) cin&gt;&gt;x;
+    auto [best,count]=solve(a,k);
+    cout&lt;&lt;best&lt;&lt;' '&lt;&lt;count&lt;&lt;'\n';
+}
+#endif
+</code></pre></details>
+<p class="muted">検証：N=2〜8の全順列・全K 362,878件、N=9〜14の乱択・全K 6,900件（合わせて14,196,168切り方を文字通り列挙）、独立の中規模DP 1,848件、合計371,626件と全サンプルで一致。作問側の別の閾値ペナルティ法とも650乱択入力とN=300,000の重いNTTケース2件で一致。N=300,000の7種類で実測最長0.855秒。gpt-6.3-astra / persistent、壁時計計測上界約134秒（テスト含む）。</p>
+<p class="muted">既出チェック：<a href="https://atcoder.jp/contests/arc230/editorial/24910">ARC230 C Buildings</a> も単一の隙間から見える建物をCartesian treeと結びつける。そちらは可視数からの高さ順列再構成・計数であり、今回の高さ列が与えられた状態でK個の切れ目を選ぶ最適化および同率計数とは異なる。<a href="https://atcoder.jp/contests/abc385/tasks/abc385_g">ABC385 G Counting Buildings</a> は左と右からの可視数の差がKの順列数を求める。また <a href="https://link.springer.com/article/10.1007/s00285-022-01779-3">Manson–Semple–Steel (2022), Counting and optimising maximum phylogenetic diversity sets</a> は、根付き木の葉を選ぶ経路和の最大化と、特に根から葉までの重み付き距離が等しい木での最適集合計数を母関数で扱う関連研究。本問の単位長Cartesian treeでは一般に葉の深さが異なり、円環の切断としての帰着と高さ別の最適化を行う。検索範囲内で同一競プロ問題は見つからなかったが、完全な新規性は保証しない。</p>
+</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
