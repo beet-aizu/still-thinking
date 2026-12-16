@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>いちばん長いケーブル | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p051" data-seconds="67" data-core-seconds="10.805" data-core-trials="1"><div class="meta"><a class="number permalink" href="#p051">#051</a><span>2026-12-16</span><span class="time">約 1m 7s · Astra persistent（1試行）</span></div><h2 class="problem-title">いちばん長いケーブル</h2>
+<p>直線に沿って N 戸の家があり、家 i の座標は X<sub>i</sub> です。</p><p>これらの家を、一様ランダムな順番で一戸ずつ通信網に参加させます。最初の家には何もしません。それ以降の家は、すでに参加した家のうち最も近い家と一本のケーブルで結びます。ケーブルの長さは両端の家の座標の差の絶対値です。最も近い家が複数あってもケーブルの長さは等しいので、どれを選んでも構いません。</p><p>使われたケーブルのうち、最も長いものの長さの期待値を求めてください。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 500</li><li>0 ≤ X<sub>i</sub> ≤ 1000000</li><li>座標は相異なる整数。</li><li>実行時間2秒、メモリ256 MiB。</li></ul><h3>入力</h3><pre>N
+X_1 ... X_N</pre><h3>出力</h3><p>求める期待値を既約分数 p/q としたとき、p q<sup>−1</sup> を 998244353 で割った余りを出力してください。この制約で q は 998244353 の倍数になりません。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
+0 1 2</pre></div><div class="sample"><h4>出力</h4><pre>332748119</pre></div></div><p>最初の二戸が両端の家だった場合に限り、最長のケーブルは長さ2になります。6通りの順番のうち2通りが長さ2、残り4通りが長さ1で、期待値は4/3です。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+0 1 2 4</pre></div><div class="sample"><h4>出力</h4><pre>83187032</pre></div></div><p>24通りのうち最長2は14通り、3は6通り、4は4通りです。期待値は (14×2+6×3+4×4)/24=31/12。例えば座標0,1,4,2の順なら、最初のケーブルは長さ1ですが、次は長さ3が必要です。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+0 1 3 4</pre></div><div class="sample"><h4>出力</h4><pre>831870297</pre></div></div><p>例2と隣り合う家の間隔の多重集合は同じ（1,1,2）です。しかし今回は最長2が8通り、3が12通り、4が4通りで、期待値は17/6です。間隔の並び方にも答えが依存します。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
+0 1000000</pre></div><div class="sample"><h4>出力</h4><pre>1000000</pre></div></div><p>どちらが最初に参加しても、もう一戸を結ぶ一本のケーブルの長さは1000000です。</p>
+<p class="small timing-retest">1回の新規独立試行：核心約10.805秒、証明約32.342秒、実装・全例一致49.799秒、検証完了67.440秒。開始時の過去情報認識なしと申告。掲載時に例の説明・例4と同距離の扱いを明記（計測は追記前の版）。直前の利用者指示による中断試行は計測に含めない。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>すでに参加した家の最左端と最右端の間に追加される家は、最長ケーブルの記録を更新しません。最初の家を決めれば左右の端の更新は独立な記録過程となり、最長距離の累積確率を二本の短い漸化式で計算できます。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>最長記録を更新するのは外側への追加だけ</h3><p>ある距離 d を固定します。参加中の家の座標の最左端または最右端が更新されるとき、新しい家は元の同じ側の端とつながります。そのケーブルの長さは端の移動幅そのものです。</p><p>逆に、端を広げる長さがいつも d 以下なら、参加済みの隣り合う家の間隔は常に d 以下です。外側の追加で d 以下の隙間が増え、内側の追加は既存の隙間を分割するだけだからです。内側の家が使うケーブルも d 以下になります。したがって最長が d 以下であることと、左右の端の更新幅がすべて d 以下であることは同値です。</p>
+<h3>最初の家を固定して左右を独立に</h3><p>座標を昇順 x<sub>0</sub>&lt;…&lt;x<sub>N−1</sub> に並べます。i 番目の家が最初の場合、左と右の家の相対的な参加順序は独立かつ一様です。左端の更新は左の順序だけ、右端の更新は右の順序だけで決まります。</p><p>L[i] を i から左側へ広げる全更新幅が d 以下になる確率とします。L[0]=1。左の i 戸のうち最初に参加する家 j は一様であり、最初の移動幅が d 以下で、さらに j より左側で成功する必要があります。その間にある家の参加順は無関係です。</p><pre>L[i] = (1/i) ∑ L[j]   (j&lt;i, x[i]−x[j]≤d)
+R[i] = (1/(N−1−i)) ∑ R[j]   (j&gt;i, x[j]−x[i]≤d)
+R[N−1] = 1</pre><p>最初の家も一様なので、最長を M とすると F(d)=Pr(M≤d)=(1/N)∑ L[i]R[i]。和は連続区間の累積和で取れるので、距離 d 一つにつき O(N) で計算できます。</p>
+<h3>距離をすべて調べる</h3><p>M の候補は家の対距離のいずれかです。昇順に距離を処理して同じ距離をまとめ、左右への許される範囲を更新します。前の距離での F を F(prev) とすると、その距離 d で M がちょうど d となる確率は F(d)−F(prev)。d 倍して合計すれば期待値になります。分母は N! の約数で N は法より小さいため、すべての除算を逆元で計算できます。</p><p>対距離は O(N²) 種類、各距離 O(N) なので全体の時間計算量は O(N³+N² log N)、空間 O(N²)。</p>
+<h3>C++17</h3><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+constexpr int P = 998244353;
+int addm(int a,int b){ int c=a+b; return c&gt;=P ? c-P:c; }
+int subm(int a,int b){ int c=a-b; return c&lt;0 ? c+P:c; }
+int mul(int a,int b){ return (long long)a*b%P; }
+struct Edge{ int d,i,j; };
+int solve(vector&lt;int&gt; x){
+    int n=x.size();
+    sort(x.begin(),x.end());
+    vector&lt;Edge&gt; e;
+    e.reserve(n*(n-1)/2);
+    for(int i=0;i&lt;n;i++) for(int j=i+1;j&lt;n;j++) e.push_back({x[j]-x[i],i,j});
+    sort(e.begin(),e.end(),[](Edge a,Edge b){return a.d&lt;b.d;});
+    vector&lt;int&gt; lo(n),hi(n),inv(n+1),sl(n+1),sr(n+1),L(n),R(n);
+    iota(lo.begin(),lo.end(),0);
+    hi=lo;
+    inv[1]=1;
+    for(int i=2;i&lt;=n;i++) inv[i]=P-mul(P/i,inv[P%i]);
+    L[0]=sl[1]=R[n-1]=sr[n-1]=1;
+    int ans=0, prev=0;
+    for(size_t k=0;k&lt;e.size();){
+        int d=e[k].d;
+        do{
+            int i=e[k].i, j=e[k].j;
+            lo[j]=i; hi[i]=j;
+            k++;
+        }while(k&lt;e.size() &amp;&amp; e[k].d==d);
+        for(int i=1;i&lt;n;i++){
+            int j=n-1-i;
+            L[i]=mul(subm(sl[i],sl[lo[i]]),inv[i]);
+            R[j]=mul(subm(sr[j+1],sr[hi[j]+1]),inv[i]);
+            sl[i+1]=addm(sl[i],L[i]);
+            sr[j]=addm(sr[j+1],R[j]);
+        }
+        int c=0;
+        for(int i=0;i&lt;n;i++) c=addm(c,mul(L[i],R[i]));
+        c=mul(c,inv[n]);
+        ans=addm(ans,mul(d,subm(c,prev)));
+        prev=c;
+    }
+    return ans;
+}
+int main(){
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int n;
+    cin&gt;&gt;n;
+    vector&lt;int&gt; x(n);
+    for(int&amp; v:x) cin&gt;&gt;v;
+    cout&lt;&lt;solve(x)&lt;&lt;&#x27;\n&#x27;;
+    return 0;
+}
+</code></pre>
+<p class="small"><strong>検証：</strong> 初見ソルバーの直接全列挙3,289入力・4,765,332順列、最大3形状（全対距離が異なる配置を含む、最大0.73秒）。作問側1,162入力・6,681,948順列の独立検査、親側の乱択180入力の逐語全順列比較でも一致。全掲載例を検算。乱択なしの厳密解。</p>
+<p class="small"><strong>既出調査：</strong> <a href="https://doi.org/10.1016/j.spa.2008.09.006">Asymptotic theory for the multidimensional random on-line nearest-neighbour graph</a> は同じ接続モデルでランダム点の全辺の加重長と漸近分布を研究。本問は固定座標で順序のみランダムにしたときの最長辺の有限の期待値を求める。日英の検索で同一の競プロ問題は確認できなかったが、新規性を保証するものではない。</p>
+</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
