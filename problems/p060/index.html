@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>二つの棚で長く待つ | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p060" data-seconds="195" data-core-seconds="92.636" data-core-trials="2"><div class="meta"><a class="number permalink" href="#p060">#060</a><span>2026-12-17</span><span class="time">3分15秒</span></div><h2 class="problem-title">二つの棚で長く待つ</h2>
+<p>赤と青の棚があり、各棚にはカードを C 枚まで積めます。どちらの棚も最初は空です。</p><p>時刻 T₁ &lt; T₂ &lt; … &lt; T₂ₙ に、順に 2N 回の操作を行います。各操作の記号は <code>+</code> または <code>-</code> です。</p><ul><li><code>+</code>：赤の棚の一番上にカードを1枚置くか、青の棚の一番上のカードを1枚取り出す。</li><li><code>-</code>：青の棚の一番上にカードを1枚置くか、赤の棚の一番上のカードを1枚取り出す。</li></ul><p>空の棚から取り出したり、満杯の棚に置いたりすることはできません。時刻 t に置いたカードを時刻 u に取り出すと、得点 (u−t)² を得ます。</p><p>最後に両方の棚を空にし、赤の棚に置く操作をちょうど K 回行うとき、得点の合計の最大値を求めてください。不可能なら −1 を出力してください。</p><h3>制約</h3><ul><li>1 ≤ N ≤ 150</li><li>1 ≤ C ≤ N、0 ≤ K ≤ N</li><li>0 ≤ T₁ &lt; T₂ &lt; … &lt; T₂ₙ ≤ 10⁶、すべて整数</li><li>S は長さ2Nの文字列で、+ と - をN個ずつ含む。</li><li>実行時間制限4秒、メモリ512 MiB。</li></ul><h3>入力</h3><pre>N C K
+S
+T_1 ... T_(2N)</pre><h3>出力</h3><p>得点の合計の最大値。不可能なら -1。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 1 2
++-+-+-
+0 1 2 3 4 5</pre></div><div class="sample"><h4>出力</h4><pre>11</pre></div></div><p>時刻 0 と 4 に赤の棚へ、時刻 1 に青の棚へカードを置きます。青のカードは時刻 2 に、赤のカードは時刻 3 と 5 に取り出せます。得点は 9+1+1=11 です。赤に置く回数が 1 回なら最大 27 点、3 回なら最大 3 点ですが、この例では 2 回に限ります。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 2 2
++++---
+0 1 2 3 4 5</pre></div><div class="sample"><h4>出力</h4><pre>-1</pre></div></div><p>最初の三つの操作中は青の棚が空のままなので、すべて赤の棚にカードを置く必要があります。赤の棚には 2 枚しか置けません。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 2 2
+++--+-
+0 1 3 7 10 11</pre></div><div class="sample"><h4>出力</h4><pre>206</pre></div></div><p>時刻 0 と 1 に赤の棚に置き、時刻 3 に青の棚に置きます。時刻 7 に赤、時刻 10 に青、時刻 11 に赤から取り出します。時刻 7 に取り出す赤のカードは時刻 1 に置いたものです。得点は 36+49+121=206 です。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 3 3
++-++--+-
+0 1 2 3 5 7 8 13</pre></div><div class="sample"><h4>出力</h4><pre>247</pre></div></div><p>時刻 0、2、3 に赤の棚に、時刻 1 に青の棚に置きます。時刻 5、7 に赤から、8 に青から、13 に赤から取り出すと、得点は 4+25+49+169=247 です。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>両棚に置いた累計枚数を最大化する基準の操作列を作ると、指定回数 K のためにそこから外れる区間はすべて片方の棚だけで操作する区間にできる。しかもその区間は、基準で反対色のカードが棚にある期間と一致する。カードの時刻を丸ごと持つ探索が、基準の入れ子区間を選ぶ問題に変わる。</p></details>
+<details><summary>解説（ネタバレ）</summary><h3>両棚の高さと得点</h3><p>i 手後までの +, − の個数を pᵢ,mᵢ、置いた累計回数を xᵢ とする。赤は xᵢ−mᵢ、青は xᵢ−pᵢ 枚。したがって実行可能性は x が 0 から N への各手 0/1 増加列で、max(pᵢ,mᵢ) ≤ xᵢ ≤ Vᵢ=min(i,N,C+min(pᵢ,mᵢ)) を満たすことと同値。V 自体も各手 0/1 増加なので、下限を満たさなければ不可能、そうでなければ基準実行になる。</p><p>gᵢ=Tᵢ₊₁−Tᵢ とする。一つの棚の得点は Σᵢⱼ gᵢgⱼ min_{min(i,j)≤k≤max(i,j)} Hₖ である。後入れ先出しだから、両方の時間区間にまたがって棚に残っているカード数はその間の最小高さに一致する。カードごとの滞在時間の二乗を展開すれば式が得られる。このため x を一点でも増やし他を減らさなければ、得点は厳密に増える。</p><h3>基準の片色区間だけ変更すればよい</h3><p>最適実行 x&lt;V が連続する区間を両端で V に接する操作列として取る。最初の操作は取り出し、最後は置く操作である。区間内に同符号の取り出し→置く操作があれば、二つの選択を反転すれば途中の x が1増え V 以下のまま、赤の置く回数も不変で改善する。従って両端の符号は異なり、最初と同符号の操作は全て取り出し、最後と同符号の操作は全て置く操作となる。つまり各変更区間では片方の棚しか使わない。</p><p>赤のみの区間と青のみの区間が混在したら、それぞれの区間に存在する隣接した取り出し→置く操作を反転する。二つの赤への置く回数変化は +1 と −1 で相殺し、x が増えて得点も増えるため最適性に反する。基準の赤への置く回数 K₀ と K を比べ、必要なら色と符号を交換して K を N−K とし、K≥K₀ とする。変更区間は赤のみでよい。</p><p>赤のみの区間で青高さは一定。基準の青高さは両端で同じ、中間では厳密に高い。従ってこの区間は基準である青カードを置いて取り出すまでの区間そのもの。内部の青の全操作を赤に変えると K は内部の青ペア数だけ増える。そのような互いに素な区間を選び、赤が負にならない場合のみ許す。上限は基準の高さ以下なので満たされる。残った青ペアは基準と同じである。</p><h3>区間グラフの高さ順DP</h3><p>各基準操作を単独頂点、各許される変更区間を区間頂点として、有向辺で隣接するものをつなぐ。両端に高さ0の番兵を置く。始点から終点への経路は重ならない変更区間の選択に対応する。頂点には増える赤ペア数、残る青ペアおよび頂点内部で完結する赤ペアの得点、赤の最小高さ h、開始終了高さ、外部カードを取り出す時刻と外部へ残すカードを置く時刻を各層ごとに保存する。</p><p>赤の高さ d のカードが頂点 i で置かれ別の頂点 j で取り出される条件は、hᵢ,hⱼ&lt;d、i の終了高さと j の開始高さが d 以上で、間の頂点の最小高さが全て d 以上であること。そこで d=C,C−1,…,1 の順に、h=d の頂点を全て消去する。辺 i→j のDPは、すでに消去した頂点を中継して進む経路の最大得点を、中継頂点の増加ペア数別に保存する（両端の頂点の得点は含まない）。頂点 x を消すときは全ての入辺・出辺のDPを max-plus 畳み込みし、x の得点とペア数を足して i→j を更新する。</p><p>その高さの頂点を消し終えたら、残った各辺の両端について上の条件を判定し、該当する高さ d のカードの得点を全ての到達可能なペア数の値に足す。経路の中身によらず両端の頂点だけで得点が決まるため、同じペア数では最善の経路だけ残せばよい。各赤ペアの点は、その高さでちょうど一度加算される。最後に残る高さ0の実頂点も消し、番兵間の K−K₀ の値を返す。</p><p>頂点は O(N) 個、各辺に O(N) のDPを持つ。素朴な畳み込みで時間 O(N⁵)、空間 O(N³)。実装は到達可能なペア数の範囲だけを畳み込む。得点は N×10¹² 以下で64ビット整数に収まる。</p><h3>独立測定と検証</h3><p>Astra persistent 初見2試行、同一問題文：核心確定 102.094秒、92.636秒、完全検証 195.456秒、228.654秒。初回は高さ順のDAG消去、2回目は最小高さの境界区間DPを独立導出した。初回は逐語DFS 240,240件、最大5形状（最大0.071秒）、2回目は逐語DFS 91,648件、最大4形状（最大0.030秒未満）。追加独立検算は乱数1,200件。日英既出確認では同型を特定できず（<a href="https://atcoder.jp/contests/arc194/editorial/12407">ARC194 A</a> は単一スタックの残る要素で別問題）。</p><h3>C++17</h3><pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std;
+using ll=long long;
+static constexpr int L=151;
+struct Node{
+    int l,r,in,out,h,w=0;
+    ll score=0;
+    int put[L],get[L];
+    Node(int l,int r,int in):l(l),r(r),in(in),out(in),h(in){
+        fill(put,put+L,-1);
+        fill(get,get+L,-1);
+    }
+};
+struct Edge {
+    vector&lt;ll&gt; a;
+    int lo=L,hi=-1;
+    void reserve(int lim){if(a.empty())a.assign(lim+1,-1);}
+};
+static ll sq(ll x){return x*x;}
+ll solve(int n,int c,int k,string s,const vector&lt;int&gt;&amp; t){
+    int m=n*2;
+    vector&lt;int&gt; v(m+1),p(m+1),b(m+1),r(m+1),mate(m,-1),stack;
+    int k0=0;
+    for(int i=0;i&lt;m;i++){
+        p[i+1]=p[i]+(s[i]==&#x27;+&#x27;);
+        int u=i+1-p[i+1];
+        v[i+1]=min({i+1,n,c+min(p[i+1],u)});
+        if(v[i+1]&lt;max(p[i+1],u))return -1;
+        if(v[i+1]&gt;v[i] &amp;&amp; s[i]==&#x27;+&#x27;)k0++;
+    }
+    if(k&lt;k0){
+        k=n-k;k0=n-k0;
+        for(char&amp; x:s)x=(x==&#x27;+&#x27;?&#x27;-&#x27;:&#x27;+&#x27;);
+    }
+    int lim=k-k0;
+    for(int i=0;i&lt;m;i++){
+        r[i+1]=r[i]+(v[i+1]-v[i])-(s[i]==&#x27;-&#x27;);
+        b[i+1]=b[i]+(v[i+1]-v[i])-(s[i]==&#x27;+&#x27;);
+        if(b[i+1]&gt;b[i])stack.push_back(i);
+        if(b[i+1]&lt;b[i]){mate[stack.back()]=i;stack.pop_back();}
+    }
+    vector&lt;Node&gt; z;
+    z.emplace_back(0,0,0);
+    for(int l=0;l&lt;m;l++){
+        for(int change=0;change&lt;=1;change++){
+            if(change &amp;&amp; (mate[l]&lt;0 || lim==0))continue;
+            int e=change?mate[l]+1:l+1;
+            Node x(l,e,r[l]);
+            bool ok=true;
+            for(int i=l;i&lt;e;i++){
+                if(b[i+1]!=b[i]){
+                    if(!change){
+                        if(mate[i]&gt;=0)x.score+=sq(t[mate[i]]-t[i]);
+                        continue;
+                    }
+                    if(mate[i]&gt;=0)x.w++;
+                }
+                if(s[i]==&#x27;+&#x27;){
+                    x.put[++x.out]=t[i];
+                }else{
+                    if(!x.out){ok=false;break;}
+                    int d=x.out--;
+                    if(x.put[d]==-1)x.get[d]=t[i];
+                    else{x.score+=sq(t[i]-x.put[d]);x.put[d]=-1;}
+                    x.h=min(x.h,x.out);
+                }
+            }
+            if(ok &amp;&amp; x.w&lt;=lim)z.push_back(x);
+        }
+    }
+    z.emplace_back(m,m,0);
+    int M=z.size();
+    vector&lt;Edge&gt; e(M*M);
+    vector&lt;vector&lt;int&gt;&gt; by(c+1);
+    for(int i=1;i&lt;M-1;i++)by[z[i].h].push_back(i);
+    for(int i=0;i&lt;M;i++)for(int j=i+1;j&lt;M;j++)if(z[i].r==z[j].l){
+        Edge&amp; q=e[i*M+j];q.reserve(lim);
+        q.lo=q.hi=0;q.a[0]=0;
+    }
+    vector&lt;bool&gt; alive(M,true);
+    for(int d=c;d&gt;=0;d--){
+        for(int x:by[d]){
+            alive[x]=false;
+            int w=z[x].w;
+            vector&lt;int&gt; after;
+            for(int j=x+1;j&lt;M;j++)if(alive[j] &amp;&amp; e[x*M+j].hi&gt;=0)after.push_back(j);
+            for(int i=0;i&lt;x;i++)if(alive[i] &amp;&amp; e[i*M+x].hi&gt;=0){
+                Edge&amp; A=e[i*M+x];
+                for(int j:after){
+                    Edge&amp; B=e[x*M+j];
+                    if(A.lo+B.lo+w&gt;lim)continue;
+                    Edge&amp; D=e[i*M+j];
+                    D.reserve(lim);
+                    D.lo=min(D.lo,A.lo+B.lo+w);
+                    D.hi=max(D.hi,min(lim,A.hi+B.hi+w));
+                    for(int a=A.lo;a&lt;=A.hi &amp;&amp; a+w+B.lo&lt;=lim;a++){
+                        if(A.a[a]&lt;0)continue;
+                        ll q=A.a[a]+z[x].score;
+                        int end=min(B.hi,lim-a-w);
+                        ll *res=D.a.data()+a+w;
+                        for(int y=B.lo;y&lt;=end;y++)if(B.a[y]&gt;=0)
+                            res[y]=max(res[y],q+B.a[y]);
+                    }
+                }
+            }
+        }
+        if(!d)break;
+        for(int i=0;i&lt;M;i++)if(alive[i] &amp;&amp; z[i].out&gt;=d)
+            for(int j=i+1;j&lt;M;j++)if(alive[j] &amp;&amp; z[j].in&gt;=d){
+                Edge&amp; D=e[i*M+j];
+                if(D.hi&lt;0)continue;
+                ll q=sq(z[j].get[d]-z[i].put[d]);
+                for(int a=D.lo;a&lt;=D.hi;a++)if(D.a[a]&gt;=0)D.a[a]+=q;
+            }
+    }
+    Edge&amp; ans=e[M-1];
+    return ans.hi&lt;lim?-1:ans.a[lim];
+}
+#ifndef VERIFY
+int main(){
+    ios::sync_with_stdio(false);cin.tie(nullptr);
+    int n,c,k;string s;cin&gt;&gt;n&gt;&gt;c&gt;&gt;k&gt;&gt;s;
+    vector&lt;int&gt; t(2*n);for(int&amp; x:t)cin&gt;&gt;x;
+    cout&lt;&lt;solve(n,c,k,s,t)&lt;&lt;&#x27;\n&#x27;;
+}
+#endif
+</code></pre></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
