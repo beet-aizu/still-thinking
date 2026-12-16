@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ならして同じに | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p009" data-seconds="369"><div class="meta"><a class="number permalink" href="#p009">#009</a><span>2026-12-16</span><span class="time">約 6m 9s · Astra persistent</span></div><h2 class="problem-title">ならして同じに</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ならして同じに | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">完答した問題</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p009" data-seconds="318"><div class="meta"><a class="number permalink" href="#p009">#009</a><span>2026-12-16</span><span class="time">約 5m 18s · Astra persistent（2試行の最短）</span></div><h2 class="problem-title">ならして同じに</h2>
 <p>一列に N 個の箱があり、箱 i には A<sub>i</sub> 個の石が入っています。隣接する二つの箱の石の個数の差が2以上なら、多い方から少ない方へ石を1個移せます。</p>
 <p>すべての箱の石の個数を等しくできるか判定してください。</p>
 <h3>制約</h3><ul><li>2 ≤ N ≤ 100</li><li>0 ≤ A<sub>i</sub> ≤ 10<sup>9</sup></li><li>Σ A<sub>i</sub> は N の倍数。</li></ul>
@@ -11,6 +11,7 @@ A_1 … A_N</pre><h3>出力</h3><p>すべての箱の石の個数を等しくで
 0 0 6 2</pre></div><div class="sample"><h4>出力</h4><pre>No</pre></div></div>
 <h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
 4 0 0 4</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div>
+<p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約369秒、2回目約318秒（核心発見約162秒、一般証明確定約288秒、実装・全例一致約302秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（318秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>累積偏差を一つずつ0へ近づけるだけでは解けないが、到達可能性は偏差の正負を使った静的な証明書に置き換えられる。0の印を挟まずに並ぶ非零の印は符号が交互になり、距離0,1,2,…だけずらすために必要な偏差の大きさは1,3,6,…になる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <p>単に貪欲で石を移しても解けない。入力に対して「等しくできること」と同値になる、累積偏差の符号と大きさに関する証明書を構成し、その存在だけを動的計画法で判定する。</p>
