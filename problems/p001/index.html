@@ -1,7 +1,7 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>一文字だけ直して | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p001" data-seconds="225"><div class="meta"><a class="number permalink" href="#p001">#001</a><span>2026-12-15</span><span class="time">約 3m 45s · Astra persistent</span></div><p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p><h2 class="problem-title">一文字だけ直して</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>一文字だけ直して | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p001" data-seconds="225"><div class="meta"><a class="number permalink" href="#p001">#001</a><span>2026-12-15</span><span class="time">旧版で計測 · 約 3m 45s · Astra persistent</span></div><p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p><h2 class="problem-title">一文字だけ直して</h2>
 <p><code>A</code>, <code>B</code>, <code>C</code> からなる長さ N の文字列 S が与えられます。</p><p>1 ≤ l ≤ r ≤ N を満たす整数の組 (l,r) のうち、次の手順で部分文字列 S<sub>l</sub>S<sub>l+1</sub>…S<sub>r</sub> を空にできるものの個数を求めてください。</p><ol><li>何もしないか、1文字を選び、<code>A</code>, <code>B</code>, <code>C</code> のうち元と異なる文字に書き換える。</li><li>現在の文字列で隣り合う同じ文字2個を選び、まとめて削除する操作を0回以上行う。</li></ol>
-<h3>制約</h3><ul><li>1 ≤ N ≤ 300000</li><li>N は整数。S の各文字は <code>A</code>, <code>B</code>, <code>C</code> のいずれか。</li><li>実行時間・メモリ上限：確認できた原問題文では未設定。</li></ul>
+<h3>制約</h3><ul><li>1 ≤ N ≤ 300000</li><li>N は整数。S の各文字は <code>A</code>, <code>B</code>, <code>C</code> のいずれか。</li><li>実行時間制限2秒、メモリ256 MiB。</li></ul>
 <h3>入力</h3><pre>N
 S</pre><h3>出力</h3><p>答えを整数で1行に出力してください。答えは符号付き32ビット整数に収まらないことがあります。</p>
 <h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
@@ -72,4 +72,4 @@ int main() {
 </code></pre></details>
 <p class="muted">追加検証：上の同期DFS実装を掲載後に復元し、長さ12以下の全797,160語を独立の文字操作逆列挙および旧解と照合。N=300000 の直線・分岐・長い対称経路・乱数等でも旧実装と一致。</p>
 <p class="muted">検証：作問側の参照解は長さ12以下の全797,160語を独立DPと照合。解答側のコードは90,192件の独立テストを再実行して一致。解答時間は gpt-6.3-astra / persistent、壁時計計測の上界約225秒（テスト時間を含む）。</p></details>
-</article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+<details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="revision"><strong>2026-12-17：現在の採点条件を新規設定。</strong> 時間2秒、メモリ256 MiB。以前の原問題文に上限の記録はなかったので、旧計測から逆算した値ではない。現掲載解N=300000の全同字・周期・乱数で最大0.011秒、RSS8704KiB。全区間列挙は450億。 数学的入力制約は維持（#033は座標上限の既述の改訂後）。新しい版の核心計測を別に実施する。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

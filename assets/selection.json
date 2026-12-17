@@ -3,7 +3,8 @@
     "core_seconds": 51.0,
     "scope": "second",
     "editorial_tier": "provisional",
-    "review_date": "2026-12-17"
+    "review_date": "2026-12-17",
+    "measurement_scope": "prior_constraints"
   },
   "p006": {
     "core_seconds": 25.1,
@@ -13,7 +14,8 @@
     "core_seconds": 56.013,
     "scope": "second",
     "editorial_tier": "provisional",
-    "review_date": "2026-12-17"
+    "review_date": "2026-12-17",
+    "measurement_scope": "prior_constraints"
   },
   "p007": {
     "core_seconds": 7.765,
@@ -26,14 +28,15 @@
   "p011": {
     "core_seconds": 62.499,
     "scope": "second",
-    "editorial_tier": "provisional",
+    "editorial_tier": "archive",
     "review_date": "2026-12-17"
   },
   "p009": {
     "core_seconds": 162.0,
     "scope": "second",
     "editorial_tier": "provisional",
-    "review_date": "2026-12-17"
+    "review_date": "2026-12-17",
+    "measurement_scope": "prior_constraints"
   },
   "p012": {
     "core_seconds": 18.435,
@@ -47,18 +50,20 @@
     "core_seconds": 99.0,
     "scope": "second",
     "editorial_tier": "provisional",
-    "review_date": "2026-12-17"
+    "review_date": "2026-12-17",
+    "measurement_scope": "prior_constraints"
   },
   "p016": {
     "core_seconds": 53.29,
     "scope": "second",
     "editorial_tier": "provisional",
-    "review_date": "2026-12-17"
+    "review_date": "2026-12-17",
+    "measurement_scope": "prior_constraints"
   },
   "p018": {
     "core_seconds": 67.0,
     "scope": "second",
-    "editorial_tier": "provisional",
+    "editorial_tier": "archive",
     "review_date": "2026-12-17"
   },
   "p021": {
@@ -80,8 +85,9 @@
   "p026": {
     "core_seconds": 77.427,
     "scope": "second",
-    "editorial_tier": "provisional",
-    "review_date": "2026-12-17"
+    "editorial_tier": "archive",
+    "review_date": "2026-12-17",
+    "measurement_scope": "prior_constraints"
   },
   "p028": {
     "core_seconds": 41.19,
@@ -99,7 +105,8 @@
     "core_seconds": 52.069,
     "scope": "min",
     "editorial_tier": "provisional",
-    "review_date": "2026-12-17"
+    "review_date": "2026-12-17",
+    "measurement_scope": "prior_constraints"
   },
   "p032": {
     "core_seconds": 34.517,
@@ -121,8 +128,10 @@
     "review_date": "2026-12-17"
   },
   "p056": {
-    "editorial_tier": "provisional",
-    "review_date": "2026-12-17"
+    "editorial_tier": "selected",
+    "review_date": "2026-12-17",
+    "core_seconds": 87.841,
+    "scope": "min"
   },
   "p061": {
     "editorial_tier": "selected",
@@ -133,12 +142,13 @@
     "review_date": "2026-12-17"
   },
   "p003": {
-    "editorial_tier": "provisional",
+    "editorial_tier": "archive",
     "review_date": "2026-12-17"
   },
   "p020": {
-    "editorial_tier": "provisional",
-    "review_date": "2026-12-17"
+    "editorial_tier": "archive",
+    "review_date": "2026-12-17",
+    "measurement_scope": "contamination_excluded"
   },
   "p059": {
     "editorial_tier": "archive",
@@ -146,19 +156,23 @@
   },
   "p035": {
     "editorial_tier": "provisional",
-    "review_date": "2026-12-17"
+    "review_date": "2026-12-17",
+    "measurement_scope": "prior_constraints"
   },
   "p017": {
-    "editorial_tier": "provisional",
-    "review_date": "2026-12-17"
+    "editorial_tier": "selected",
+    "review_date": "2026-12-17",
+    "core_seconds": 73.643,
+    "scope": "min"
   },
   "p057": {
-    "editorial_tier": "provisional",
+    "editorial_tier": "archive",
     "review_date": "2026-12-17"
   },
   "p001": {
     "editorial_tier": "provisional",
-    "review_date": "2026-12-17"
+    "review_date": "2026-12-17",
+    "measurement_scope": "prior_constraints"
   },
   "p043": {
     "editorial_tier": "selected",
@@ -169,7 +183,7 @@
     "review_date": "2026-12-17"
   },
   "p024": {
-    "editorial_tier": "provisional",
+    "editorial_tier": "archive",
     "review_date": "2026-12-17"
   },
   "p045": {
@@ -181,7 +195,7 @@
     "review_date": "2026-12-17"
   },
   "p027": {
-    "editorial_tier": "provisional",
+    "editorial_tier": "archive",
     "review_date": "2026-12-17"
   },
   "p039": {
@@ -201,7 +215,7 @@
     "review_date": "2026-12-17"
   },
   "p010": {
-    "editorial_tier": "provisional",
+    "editorial_tier": "archive",
     "review_date": "2026-12-17"
   },
   "p015": {
