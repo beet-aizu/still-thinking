@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>掛け算の括り直し | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p062" data-seconds="537" data-core-seconds="372.965" data-core-trials="2"><div class="meta"><a class="number permalink" href="#p062">#062</a><span>2026-12-17</span><span class="time">8分57秒</span></div><h2 class="problem-title">掛け算の括り直し</h2>
+<p>N 個の因子を並べた積があります。最初は左から順に括られています。例えば N=4 なら <code>(((xx)x)x)</code> です。</p><p>1回の操作で式のどこかに現れる <code>((AB)C)</code> を <code>(A(BC))</code> に変えられます。A,B,C はそれぞれ一つの因子でも、すでに括られた部分式でも構いません。C に ℓ 個の因子が含まれているとき、操作には K+ℓ² の費用がかかります。逆向きの操作はできません。</p><p>指定された括り方 T に変える費用の合計の最小値を求めてください。因子の並び順は変わりません。</p>
+<h3>制約</h3><ul><li>2 ≤ N ≤ 400</li><li>0 ≤ K ≤ 10⁹</li><li>T は N 個の <code>x</code> を含む正しい括り方。</li><li>正しい括り方は <code>x</code> または <code>(UV)</code> の形であり、後者の U,V は正しい括り方。</li><li>実行時間制限4秒、メモリ256 MiB。</li></ul><h3>入力</h3><pre>N K
+T</pre><h3>出力</h3><p>費用の合計の最小値を1行に出力してください。</p>
+<h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 2
+(x(xx))</pre></div><div class="sample"><h4>出力</h4><pre>3</pre></div></div><p>((xx)x) → (x(xx)) の1回だけでよい。C は1因子なので費用3。</p>
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 1
+(x(x(xx)))</pre></div><div class="sample"><h4>出力</h4><pre>6</pre></div></div><p>(((xx)x)x) → ((x(xx))x) → (x((xx)x)) → (x(x(xx))) と、C が常に1因子となる3回の操作で費用6。2回で変える方法は費用2+5=7。この例では回数を増やす方が安い。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5 3
+(x(x(x(xx))))</pre></div><div class="sample"><h4>出力</h4><pre>22</pre></div></div><p>((((xx)x)x)x) → (((xx)x)(xx)) → ((x(xx))(xx)) → (x((xx)(xx))) → (x(x(x(xx)))) とする。C の因子数は1,1,2,2で、費用4+4+7+7=22。最少回数の3回で変えると23、C を常に1因子にすると24。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6 6
+(x(x(x(x(xx)))))</pre></div><div class="sample"><h4>出力</h4><pre>54</pre></div></div><p>(((((xx)x)x)x)x) → ((((xx)x)x)(xx)) → (((xx)x)(x(xx))) → ((xx)(x(x(xx)))) → (x(x(x(x(xx))))) とすると、C の因子数は順に1,2,3,4で、費用7+10+15+22=54。各掛け算記号の括りの右端を独立に最適化した下界は52だが、それを達成するための2因子ずつの移動と3因子まとめる移動は両立しない。</p>
+<details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>括り方を順序付き木に変換すると、一回の操作は隣の兄弟の部分木を子にする操作になる。移動する塊を補助的な森の部分木として固定し、目的の木との深さの差だけ繰り返し運ぶ形に正規化できる。二乗費用の厳密な凸性で、複雑に交差する移動を整理しても費用が増えないことを証明すると、三次の区間DPで解ける。</p></details>
+<details><summary>解説（ネタバレ）</summary>
+<h3>順序付き森への変換</h3><p><code>x</code> を1頂点の木、<code>(UV)</code> を U の根の末子として V の根を付けた木と読む。すると左右の因子順が前順走査順である。最初の因子を根にした木の根を除くと、初期状態は N−1 個の孤立頂点の森。操作 ((AB)C)→(A(BC)) は隣接する兄弟 x,c（x が左）について c を x の末子にする操作と同値であり、c の部分木サイズ s に対する費用を f(s)=K+s² とする。</p>
+<h3>補助森で計る費用</h3><p>以後、目標森 T の頂点番号は前順、深さ dᵢ は根で0、部分木の右端 Eᵢ は inclusive。補助森 Q は同じ前順で、Q の各部分木右端 qᵢ が Eᵢ 以下となるもの全体を考える。これは Q の祖先関係が T の祖先関係の部分集合である条件と同値。Q の親を π(i) とし、仮想親の深さを0とする。定義する量は</p>
+<pre>H(T) = min_Q Σᵢ aᵢ f(qᵢ−i+1),  aᵢ = dᵢ−d_{π(i)}.</pre>
+<p>T の根 i は重み0であり、その Q 部分木を Eᵢ まで伸ばしても取り込んだ根の深さ差は変わらない。この正規化を常にしてよい。</p>
+<h3>H(T) は実現可能</h3><p>Q の木を再帰的に構築する。根 h の直下の子を左から順に処理し、子 j のブロック [j,qⱼ] を内部だけで T のその区間への制限形に変えてから、処理済みの接頭辞へ追加する。Q の祖先関係が T のものの部分集合なのでブロックは T において j の子孫だけで構成されている。まず h の末子へ移し、直前の兄弟の末子への移動を繰り返して T の j の親まで運ぶ。既に作られた部分は T の接頭辞だから、目的の親への道筋は現在の右端の祖先列に沿う。移動は dⱼ−dₕ 回、各費用 f(qⱼ−j+1)。全 Q 木をこうして処理すると H(T) の費用で到達できる。</p>
+<h3>交換補題</h3><p>最適 Q の正の重みを持つ親 p とその子 u が Eᵤ≥qₚ を満たすなら qᵤ=qₚ でなければならない。仮に qᵤ&lt;qₚ とし、u の後に並ぶ p の子のブロックの f の和を S、長さ合計を t、u の部分木長を A、[p,qᵤ] の長さを B とする。B&gt;A。後続の子をすべて u に移す変更と、逆に p を qᵤ まで縮めて後続の子を p の親へ移す変更はいずれも Q として合法。それぞれの費用変化は</p>
+<pre>aᵤ (f(A+t)−f(A)−S)
+aₚ (S−f(B+t)+f(B))</pre><p>最適性から両方非負のはずだが、t&gt;0 と二乗の厳密な凸性により f(B+t)−f(B)&gt;f(A+t)−f(A) で矛盾する。</p>
+<h3>一手当たりの下界</h3><p>T から T′ への一操作で兄弟 x,c のうち c の部分木 C=[c,b] を x の子にするとする。最適な正規化済み Q を用いる。C に含まれる極大 Q ブロックの f の和を S とすると、Q を変えずに T′ に移る際の H の候補値増加は S（C の頂点だけ深さが1増し、C 内部の親子間では差が変わらない）。D=S−f(|C|)≤0 なら増加が操作費用以下と分かる。</p>
+<p>D&gt;0 の場合、c より左から C の途中まで伸びる Q 部分木を交差ブロックと呼ぶ。交差がなければ C の極大 Q ブロックは同じ親の下にあり、c のブロックにまとめる変更で T′ の費用を少なくとも D 減らせる。</p>
+<p>交差がある場合、交差頂点は T で x,c の真の共通祖先かつ Q で x の祖先である。正規化から重み0の T の根が交差することはない。交差頂点の Q 部分木は入れ子で、経路上の全ての頂点は T で右端が b 以上なので、交換補題により交差頂点は全て同じ右端 r を持ち、最も内側の交差頂点 p は x の Q 親となる。途中に Q 頂点があれば同じ補題でその右端も r になる。x の Q 右端を z とする。[z+1,r] は p の子のブロック列で、c の手前と C の内部を同時に含む子はない（そのような子は交差頂点となり p が最内側であることに反する）。この列の f の総和を W と置く。</p>
+<p>T′ において x を r まで伸ばす変更は合法で、増分は aₓL、ただし L=f(r−x+1)−f(z−x+1)−W。L≤−D なら aₓ≥1 より少なくとも D を節約する。</p>
+<p>そうでなければ、全交差頂点 y の右端を一斉に z まで縮めて、外したブロック列を最外側の交差頂点の親 h の下へ引き上げる（h は仮想親でもよい）。各 y の部分木から除かれるのは同じブロック列であるから増分は</p>
+<pre>Σ_y a_y (W−f(r−y+1)+f(z−y+1)) &lt; D Σ_y a_y.</pre>
+<p>各括弧は y&lt;x と凸性により −L&lt;D である。もはや交差ブロックがないため C の極大 Q ブロックは全て h の下に並ぶ。c の右端を b にして C を一つにまとめれば、T′ の深さで (d′_c−d′_h)D=(1+aₓ+Σ_y a_y)D を節約できる。従って合わせて D 以上を節約する。全場合で H(T′)≤H(T)+f(|C|)。</p>
+<p>孤立頂点の初期森は H=0。任意の操作列でこの不等式を足し合わせると費用は H(T) 以上。実現可能性と合わせて最適値はちょうど H(T) となる。</p>
+<h3>区間DP</h3><p>B(i,r) を、補助森で [i,r] が i を根とした一つの木になるとき、i 自身の項を除く最小費用とする。B(i,i)=0、その他は無限大で初期化する。i の子ブロックを前から付ける。i を降順に、j=i+1,…,Eᵢ を昇順に走査し、j≤r≤min(Eᵢ,Eⱼ) に対して</p>
+<pre>B(i,r) ← min(B(i,r),
+  B(i,j−1)+B(j,r)+(dⱼ−dᵢ)f(r−j+1))</pre><p>と更新する。答えは T の根 i について B(i,Eᵢ) の総和。根の深さはコードでは元の削除前の木における深さなので1だが、深さ差は不変であり補助森の根自身の項は計算しない。O(N³) 時間、O(N²) メモリ。操作回数の上界 N²、1操作の費用は K+N² 以下なので64bit整数で足りる。</p>
+<h3>検証と計測</h3><p>初見Astraの有効な核心確定時間は7分19.123秒、6分12.965秒。前者は完全解・実装・検証まで8分57.242秒。後者は核心確定後に環境接続が切れたため、コード検証までの時間は無効（中断前の時刻付き核心記録は有効）。別の中断試行でも独立に O(N³) の解法と実装を得たが、計測値には含めない。</p><p>初回有効な完答の O(N⁴) 解法の直接Dijkstra比較596,756件、最大5形状で最長2.361秒。別試行 O(N³) の直接比較18,495件。掲載の独立実装は N≤10、8種類の K の全55,336件で逐語Dijkstraと一致し、N=400の左右鎖・ランダム形状3件で既存の O(N³) 実装と一致（最長0.027秒）。重複する検証は合算しない。</p><p>関連：<a href="https://dmtcs.episciences.org/articles/2814/download">Balanced binary trees in the Tamari lattice</a> は同じ右回転で定まる順序、<a href="https://www.sciencedirect.com/science/article/pii/S0020019003002837">Right-arm rotation distance between binary trees</a> は回転数の距離を扱う。本問は任意箇所の一方向回転に対して右部分式サイズの二乗を費用とする。既知の直接同型は確認できなかった。</p>
+<h3>C++17</h3>
+<pre><code>#include &lt;bits/stdc++.h&gt;
+using namespace std; using ll=long long; const ll INF=1LL&lt;&lt;61;
+int main(){ios::sync_with_stdio(false);cin.tie(nullptr);
+ int N;ll K;string s;while(cin&gt;&gt;N&gt;&gt;K&gt;&gt;s){
+ vector&lt;int&gt; d(N),E(N);int p=0,v=0;
+ function&lt;int(int)&gt; parse=[&amp;](int depth)-&gt;int{
+ if(s[p++]==&#x27;x&#x27;){int i=v++;d[i]=depth;E[i]=i;return i;}
+ int a=parse(depth),b=parse(depth+1);(void)b;E[a]=v-1;++p;return a;};
+ parse(0); // original first root ignored; children of first root become forest roots
+ vector&lt;vector&lt;ll&gt;&gt; B(N,vector&lt;ll&gt;(N,INF));
+ for(int i=N-1;i&gt;=1;i--){B[i][i]=0;for(int j=i+1;j&lt;=E[i];j++)for(int r=j;r&lt;=min(E[i],E[j]);r++)
+ if(B[i][j-1]&lt;INF&amp;&amp;B[j][r]&lt;INF)B[i][r]=min(B[i][r],B[i][j-1]+B[j][r]+(d[j]-d[i])*(K+1LL*(r-j+1)*(r-j+1)));}
+ ll ans=0;for(int i=1;i&lt;N;i=E[i]+1)ans+=B[i][E[i]];cout&lt;&lt;ans&lt;&lt;&#x27;\n&#x27;;
+ }}
+</code></pre></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
