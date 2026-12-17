@@ -30,7 +30,7 @@ l r c  （縦帯 B 行）
 1 1 1
 1 1 2
 1 3 3</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><p>横帯は色1だけですが、縦帯の色は2と3です。一致する組がなく、初めの全白の盤面だけです。</p>
-<p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約125秒、2回目約95秒（核心発見約5秒、一般証明確定約14秒、実装・全例一致約42秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（95秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>長方形反転を横帯・縦帯ベクトルの外積で表すと、求めるのは盤面ではなく操作が張る空間の次元。各軸で三色共通の部分を先に分ければ、残りの外積空間では一般の部分空間に成り立たない包除原理が成り立つ。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <p>GF(2) 上の線形代数として捉えると、盤面そのものを管理せず、横・縦それぞれの部分空間の次元だけから答えが計算できる。</p>
@@ -118,5 +118,5 @@ int main() {
     return 0;
 }
 </code></pre></details>
-</details><p class="small">検証：初見ソルバー125秒で完全解・実装・検証が揃った。小盤面全列挙270,400件と重複あり乱択20,000件を文字通りの全到達盤面探索と照合し一致（親も再コンパイル・実行）。作問側別の線形空間分解による証明、実バイナリと元盤面上の独立rank比較1,650件・394,240生成長方形に一致。H=W=2000、A=B=100,000 の3ケースは0.029〜0.036秒。</p>
-<p class="small">既出調査：<a href="https://codeforces.com/problemset/problem/1672/G">CF1672G - Cross Xor</a> は行・列の和集合反転と部分指定盤面の完成数。3部分空間自体の分類は <a href="https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1935-14.pdf#page=2">Brennerの定理（関連研究）</a> や <a href="https://math.ucr.edu/home/baez/visual_insight/20160101%20-%20Free%20Modular%20Lattice%20on%203%20Generators.html">D4の3部分空間問題</a> と関連する。本問は同色帯の外積和のランクを直接扱い、日英検索で同一の競プロ問題は確認されなかった（一般的な数学の新規性を主張するものではない）。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</details>
+<details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small">検証：初見ソルバー125秒で完全解・実装・検証が揃った。小盤面全列挙270,400件と重複あり乱択20,000件を文字通りの全到達盤面探索と照合し一致（親も再コンパイル・実行）。作問側別の線形空間分解による証明、実バイナリと元盤面上の独立rank比較1,650件・394,240生成長方形に一致。H=W=2000、A=B=100,000 の3ケースは0.029〜0.036秒。</p><p class="small">既出調査：<a href="https://codeforces.com/problemset/problem/1672/G">CF1672G - Cross Xor</a> は行・列の和集合反転と部分指定盤面の完成数。3部分空間自体の分類は <a href="https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1935-14.pdf#page=2">Brennerの定理（関連研究）</a> や <a href="https://math.ucr.edu/home/baez/visual_insight/20160101%20-%20Free%20Modular%20Lattice%20on%203%20Generators.html">D4の3部分空間問題</a> と関連する。本問は同色帯の外積和のランクを直接扱い、日英検索で同一の競プロ問題は確認されなかった（一般的な数学の新規性を主張するものではない）。</p><p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約125秒、2回目約95秒（核心発見約5秒、一般証明確定約14秒、実装・全例一致約42秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（95秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

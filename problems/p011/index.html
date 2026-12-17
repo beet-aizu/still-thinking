@@ -20,7 +20,7 @@ raaabaz
 rxxyycbaz
 1 1 2 3 4 5 6 7</pre></div><div class="sample"><h4>出力</h4><pre>rxxyybcza</pre></div></div>
 <p>根の子をどちらから読んでも、最初の 5 文字は <code>rxxyy</code> です。頂点 3 を先にすると残りは <code>bcza</code>、頂点 2 を先にすると <code>cbaz</code> です。最後の 2 文字だけを <code>az</code> に並べ直すことはできません。</p>
-<p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約133秒、2回目約200秒（核心発見約62秒、一般証明確定約85秒、実装・全例一致約129秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（133秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>子をどちらから読むかは、最初に XY と YX の大小がつく深さだけで決まる。長さの異なる層の比較も、短い方を繰り返す周期語との比較に置き換えられる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>部分木の最適解を層に分解する</h3>
@@ -149,4 +149,4 @@ int main() {
 </code></pre></details>
 <p class="muted">検証：全許容親列と全2文字ラベル N=2〜8 の393,892件、およびN≤21の乱択20,000件に対し、子順の全割当てから実際にキュー BFS を行う合計2,834,926回の全探索と一致。周期語・不一致文字・前後ブロックの別途20,000比較も一致。作問側の別アルゴリズム（ハッシュ候補を厳密に検査）とも600小中規模入力と最大5形状で一致。N=200,000の6形状で実測0.043〜0.300秒、最大31,824KiB。gpt-6.3-astra / persistent、壁時計計測上界約133秒（テスト含む）。</p>
 <p class="muted">既出チェック：<a href="https://info.atcoder.jp/entry/algorithm_lectures/lex_min_string_concatenation">文字列の並べ替えと辞書順最小化</a>は通常の文字列連結比較の関連技法。<a href="https://codeforces.com/problemset/problem/2237/I2">CF2237 I2</a> は子順固定の木における色依存の探索であり別問題。今回はBFSの全層に共通の子順制約と、決定的な高速文字列比較の組合せが中心。検索範囲内で同一問題は見つからなかったが、完全な新規性は保証しない。</p>
-</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約133秒、2回目約200秒（核心発見約62秒、一般証明確定約85秒、実装・全例一致約129秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（133秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

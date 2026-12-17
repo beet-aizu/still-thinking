@@ -36,7 +36,7 @@ U_N V_N</pre><h3>出力</h3><p>最小操作回数を出力してください。<
 0 1
 1 1
 1 0</pre></div><div class="sample"><h4>出力</h4><pre>5</pre></div></div><p>下の順に運びます。4回目に、箱2が直前に受け取った青2個のうち1個を赤と一緒に運ぶのがポイントです。</p><ul><li>箱2 → 箱1：赤1個</li><li>箱4 → 箱1：青3個</li><li>箱1 → 箱2：青2個</li><li>箱2 → 箱3：赤2個と青1個</li><li>箱3 → 箱4：赤1個</li></ul><p>どの箱にも足りない色があるので、4回で済ませるなら各箱が石を受け取れるのは1回だけです。ところが最初の移動先は空の箱1か箱3で、どちらも赤と青の両方が必要です。最初から両方を送れる箱はありません。</p>
-<p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約153秒、2回目約181秒（核心発見約51秒、一般証明確定約146秒、実装・全例一致約94秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（153秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>各辺の輸送量が決まっても、まだ届いていない石は送れない。方向ごとの追加手数は、終端の辺で送る赤・青の両方を初期在庫だけで賄える最短区間の長さから1を引いた値になる。</p></details>
 <details><summary>解説（ネタバレ）</summary><p>各色だけを独立に考えれば、累積差の最小値を基準にして輸送量が0の辺で円を切り、一方向に送ることができる。各色 N−1 回以下、合計 2(N−1) 回以下で必ず目標にできる。両色をまとめると、さらに回数を削減できる。</p>
 <h3>輸送量を決めても、操作回数は決まらない</h3>
@@ -105,4 +105,4 @@ int main() {
 }</code></pre></details>
 <p class="muted">検証：操作を直接列挙する全状態 BFS と、N=3〜7 の全初期・目標配置（各色の総石数の上限を順に 5,3,2,2,2 とする）1,913,674 件で一致。さらに独立した区間和・二分探索版と元の実装の両方で、別の全探索・抽出 BFS 4,930,850 件および大きい在庫数の乱択400件に一致。N=250、最大10⁹級の個数を含むケースで実行確認。作問側は解法を完成させずに渡し、解答側が独立に解いた。所要時間は gpt-6.3-astra / persistent、壁時計計測の上界約153秒（テスト含む）。</p>
 <p class="muted">既出チェック：<a href="https://atcoder.jp/contests/arc189/tasks/arc189_c">ARC189 C</a> は赤青を別々の固定された行き先に全量移し一箱に集める別問題。<a href="https://atcoder.jp/contests/abc004/tasks/abc004_4">ABC004 D</a> はマーブルを一個ずつ移動するコスト最小化、<a href="https://atcoder.jp/contests/agc010/tasks/agc010_b">AGC010 B</a> は円環から一定量ずつ石を除く問題。日本語・英語の検索範囲では同一の操作・目的・解法は見つからなかったが、完全な新規性は保証しない。</p>
-</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約153秒、2回目約181秒（核心発見約51秒、一般証明確定約146秒、実装・全例一致約94秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（153秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

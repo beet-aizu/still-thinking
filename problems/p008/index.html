@@ -32,7 +32,7 @@ P_1 … P_N</pre>
 3 4
 4 1
 3 4 1 2</pre></div><div class="sample"><h4>出力</h4><pre>8</pre></div></div><p>どの札も向かいの頂点まで少なくとも2回動きます。交換4回で動くのは延べ8枚なので、各札がちょうど2回ずつ動く必要があります。最初の2辺が隣り合うと、続けて2回動いた札の行き先にまだ未使用の辺があり、その札がもう一度動いてしまいます。</p><p>そこで、先に向かい合う2辺を選び、次に残りの2辺を選びます。例えば 1 → 3 → 2 → 4 です。先に選ぶ組は2通り、各組の中の順序も2通りずつで、2 × 2 × 2 = 8 通りです。</p>
-<p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約148秒、2回目約127秒（核心発見約20秒、一般証明確定約41秒、実装・全例一致約94秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（127秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>唯一の閉路から1辺を外し、そこで交換される2枚を仮定すると、残りは経路が一意な木上の問題となる。札の経路から各頂点の交換順が決まるため、操作を直接探す代わりに先後関係を満たす順序を数えればよい。</p></details>
 <details><summary>解説（ネタバレ）</summary><p>補足：全辺を一度ずつ使った最終順列は必ずちょうど2つのサイクルを持つ。辺が初めて連結成分を結ぶ N−1 回の交換は置換のサイクルを併合し、唯一の閉路を閉じる交換だけがサイクルを分割する。これは必要条件に過ぎない。</p>
 <h3>辺を1本だけ除く</h3>
@@ -245,4 +245,4 @@ int main(){
 </code></pre></details>
 <p class="muted">検証：N=3～5の全238ラベル付き連結単閉路グラフおよび N=6～9 の追加65グラフに対し、実際に札を交換する全探索で合計2,367,006辺順を調査、59,254目標順列で一致。全サンプル、および N=45 の344件の実測を通過。別の作問参照解は局所巡回順・順序多項式の包除原理を用い、2,669,742小ケースで全探索と照合。さらに両解法を469件（N=45の29件を含む）で直接照合し一致。gpt-6.3-astra / persistent、壁時計計測上界約148秒（テスト含む）。</p>
 <p class="muted">既出チェック：<a href="https://codeforces.com/gym/105632/problem/E">CCPC Zhengzhou 2024 E</a> は木でマッチングによる並列交換を扱う別問題。<a href="https://combinatorialpress.com/jcmcc-articles/volume-018/an-algorithm-for-the-factorization-of-permutations-on-a-tree/">An Algorithm for the Factorization of Permutations on a Tree</a> は木における互換分解の関連研究。<a href="https://amc-journal.eu/index.php/amc/article/download/3023/2074">Upper embeddability of graphs and products of transpositions associated with edges</a> は同様の辺順・互換の枠組みで閉路数の極値や存在を扱う研究。今回の固定単閉路グラフにおける各辺1回・指定順列への順序計数とは異なり、検索範囲内で同一競プロ問題は見つからなかったが、完全な新規性は保証しない。</p>
-</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約148秒、2回目約127秒（核心発見約20秒、一般証明確定約41秒、実装・全例一致約94秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（127秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

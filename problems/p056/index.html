@@ -16,7 +16,7 @@ T</pre><p>Sᵢ は上から i 行目と i+1 行目の間、Tⱼ は左から j �
 <h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6 6
 00000
 00000</pre></div><div class="sample"><h4>出力</h4><pre>No</pre></div></div><p>どのタイルもちょうど一本の罫線をまたぎます。必要なタイルは18枚ですが、すべての罫線で枚数が4の倍数なら、合計も4の倍数になり矛盾します。</p>
-<p class="small timing-retest"><strong>同一版の新規独立2試行。</strong> 初回：核心・証明158.439秒、コード・全例一致160.909秒、検証完了172.991秒。第2試行：核心94.665秒、証明94.667秒、コード・全例一致112.762秒、検証完了133.928秒。初回の薄い板のDPには修正が入り、訂正後の時刻を記録。両試行とも過去情報認識なしと申告。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>縦横が6以上なら、全罫線の指定の合計がタイル総数と一致する余りであることだけで十分です。隅のタイルを予約しておけば、新しく2行または2列を付け足すたびに二つの指定を独立に調整できるため、巨大な盤面の問題は三つの小さな盤面に帰着します。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>全体の合同条件</h3><p>どの罫線も片側の面積が偶数なので、またぐタイルの枚数は偶数です。その半分の偶奇を罫線のビットと呼びます。一枚のタイルはちょうど一本の罫線に寄与するため、全ビットの XOR は HW/4 の偶奇と一致する必要があります。</p>
@@ -122,4 +122,4 @@ int main(){
 }
 </pre></details>
 <p class="small">既出調査：<a href="https://codeforces.com/contest/85/problem/A">Codeforces 85A</a> は罫線をまたぐタイルが一枚以上あること、<a href="https://codeforces.com/problemset/problem/1551/D1">1551D1</a> は横向きタイルの総数を指定する問題。自サイト #020 は縦置きの最小化、#030 は反転軌道、#055 は階段の行列偶奇であり、いずれも本問の罫線別合同条件とは異なります。同一設定は日英検索で確認できませんでしたが、新規性の保証はありません。</p>
-</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>同一版の新規独立2試行。</strong> 初回：核心・証明158.439秒、コード・全例一致160.909秒、検証完了172.991秒。第2試行：核心94.665秒、証明94.667秒、コード・全例一致112.762秒、検証完了133.928秒。初回の薄い板のDPには修正が入り、訂正後の時刻を記録。両試行とも過去情報認識なしと申告。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

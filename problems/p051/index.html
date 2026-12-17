@@ -11,7 +11,7 @@ X_1 ... X_N</pre><h3>出力</h3><p>求める期待値を既約分数 p/q とし�
 0 1 3 4</pre></div><div class="sample"><h4>出力</h4><pre>831870297</pre></div></div><p>例2と隣り合う家の間隔の多重集合は同じ（1,1,2）です。しかし今回は最長2が8通り、3が12通り、4が4通りで、期待値は17/6です。間隔の並び方にも答えが依存します。</p>
 <h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
 0 1000000</pre></div><div class="sample"><h4>出力</h4><pre>1000000</pre></div></div><p>どちらが最初に参加しても、もう一戸を結ぶ一本のケーブルの長さは1000000です。</p>
-<p class="small timing-retest">1回の新規独立試行：核心約10.805秒、証明約32.342秒、実装・全例一致49.799秒、検証完了67.440秒。開始時の過去情報認識なしと申告。掲載時に例の説明・例4と同距離の扱いを明記（計測は追記前の版）。直前の利用者指示による中断試行は計測に含めない。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>すでに参加した家の最左端と最右端の間に追加される家は、最長ケーブルの記録を更新しません。最初の家を決めれば左右の端の更新は独立な記録過程となり、最長距離の累積確率を二本の短い漸化式で計算できます。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>最長記録を更新するのは外側への追加だけ</h3><p>ある距離 d を固定します。参加中の家の座標の最左端または最右端が更新されるとき、新しい家は元の同じ側の端とつながります。そのケーブルの長さは端の移動幅そのものです。</p><p>逆に、端を広げる長さがいつも d 以下なら、参加済みの隣り合う家の間隔は常に d 以下です。外側の追加で d 以下の隙間が増え、内側の追加は既存の隙間を分割するだけだからです。内側の家が使うケーブルも d 以下になります。したがって最長が d 以下であることと、左右の端の更新幅がすべて d 以下であることは同値です。</p>
@@ -74,4 +74,4 @@ int main(){
 </code></pre>
 <p class="small"><strong>検証：</strong> 初見ソルバーの直接全列挙3,289入力・4,765,332順列、最大3形状（全対距離が異なる配置を含む、最大0.73秒）。作問側1,162入力・6,681,948順列の独立検査、親側の乱択180入力の逐語全順列比較でも一致。全掲載例を検算。乱択なしの厳密解。</p>
 <p class="small"><strong>既出調査：</strong> <a href="https://doi.org/10.1016/j.spa.2008.09.006">Asymptotic theory for the multidimensional random on-line nearest-neighbour graph</a> は同じ接続モデルでランダム点の全辺の加重長と漸近分布を研究。本問は固定座標で順序のみランダムにしたときの最長辺の有限の期待値を求める。日英の検索で同一の競プロ問題は確認できなかったが、新規性を保証するものではない。</p>
-</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest">1回の新規独立試行：核心約10.805秒、証明約32.342秒、実装・全例一致49.799秒、検証完了67.440秒。開始時の過去情報認識なしと申告。掲載時に例の説明・例4と同距離の扱いを明記（計測は追記前の版）。直前の利用者指示による中断試行は計測に含めない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

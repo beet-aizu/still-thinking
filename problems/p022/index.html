@@ -25,7 +25,7 @@ Lₘ Rₘ Xₘ</pre><h3>出力</h3><p>M 行。j 行目に条件 j を外した�
 0</pre></div></div><p>条件1を外すと、値2を後ろ2か所、値1を前2か所のどちらかに置きます。残りの3と4の順も自由なので、2 × 2 × 2 = 8 通りです。条件2を外す場合は前後が逆になり、同じく8通りです。</p><p>条件3を外しても、互いに重ならない二つの区間の両方に値2が必要です。順列に値2は1個しかないので、0通りです。</p>
 <h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 1
 2 2 3</pre></div><div class="sample"><h4>出力</h4><pre>6</pre></div></div><p>ただ一つの条件を外すと、残る条件はありません。1、2、3の順列6通りを全部数えます。</p>
-<p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約151秒、2回目約104秒（核心発見約10秒、一般証明確定約25秒、実装・全例一致約56秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（104秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>区間最小値を各位置の下限と、最小値そのものを置ける範囲に分けると、小さい値から置く選択肢の積になる。条件を1つ消して下限が変わるのはその条件が唯一の最大だった位置だけなので、全削除を通して下限の変更は合計 N 箇所以下。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>1. 条件が固定なら積で数えられる</h3>
@@ -165,6 +165,6 @@ int main(){
 #endif
 </code></pre></details>
 </details>
-<p class="small">検証：盲検ソルバー約151秒で完全解・実装・検証が揃った。全サンプル、独立な順列全列挙187,168入力・692,183出力一致（親も同コードを再コンパイルして確認。作問側が独立再計算と実バイナリを照合し、27,201出力一致；指定値因子・ゼロ因子の扱い・計算量も監査済み）。N=M=100,000の4ケースで最長0.462秒、最大39,288 KiB。</p>
-<p class="small">既出調査：<a href="https://atcoder.jp/contests/arc183/tasks/arc183_c">ARC183 C - Not Argmax</a> は区間の最大値の「位置」に関する禁止条件をすべて満たす順列の個数で、最小値そのものの指定と各条件の除外はない。<a href="https://atcoder.jp/contests/abc304/tasks_print?lang=ja">ABC304 Ex - Constrained Topological Sort</a> は順序・位置値の上下限制約を満たす一例の構成。本問の各条件除外ごとの積更新とは異なる。日英検索で同一問題は確認されなかった（新規性の保証ではない）。</p>
-</article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+
+
+<details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small">検証：盲検ソルバー約151秒で完全解・実装・検証が揃った。全サンプル、独立な順列全列挙187,168入力・692,183出力一致（親も同コードを再コンパイルして確認。作問側が独立再計算と実バイナリを照合し、27,201出力一致；指定値因子・ゼロ因子の扱い・計算量も監査済み）。N=M=100,000の4ケースで最長0.462秒、最大39,288 KiB。</p><p class="small">既出調査：<a href="https://atcoder.jp/contests/arc183/tasks/arc183_c">ARC183 C - Not Argmax</a> は区間の最大値の「位置」に関する禁止条件をすべて満たす順列の個数で、最小値そのものの指定と各条件の除外はない。<a href="https://atcoder.jp/contests/abc304/tasks_print?lang=ja">ABC304 Ex - Constrained Topological Sort</a> は順序・位置値の上下限制約を満たす一例の構成。本問の各条件除外ごとの積更新とは異なる。日英検索で同一問題は確認されなかった（新規性の保証ではない）。</p><p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約151秒、2回目約104秒（核心発見約10秒、一般証明確定約25秒、実装・全例一致約56秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（104秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

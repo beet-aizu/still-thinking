@@ -31,7 +31,7 @@ u_{N-1} v_{N-1}</pre><p>各辺の頂点番号は1以上N以下。</p><h3>出力<
 2 3
 3 4</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
 <p>端の 1 と 4 が最後に点灯するには、それぞれを訪れた後で、隣の 2 と 3 が点灯中に訪問される必要があります。ここで 2、3 のうち先に訪れた方を考えます。後の方の訪問が、それを消灯から点灯に変えてしまい、もう消せません。よって中の二つをともに消灯させることはできません。</p>
-<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心34.786秒、証明約53.143秒、実装・全例一致80.717秒、検証完了102.897秒。第2試行：核心35.913秒、証明約41.492秒、実装・全例一致68.166秒、検証完了114.849秒。いずれも事前認識なしと申告。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>訪問時刻そのものではなく、各辺の訪問前後関係と、各頂点が実際に点灯していたかだけを考えればよい。初期状態ごとにその条件を満たす境界の選択肢をすべて一つの集合にまとめると、訪問順の重複を数えずに済む。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>順序を辺の向きに変換</h3>
@@ -112,4 +112,4 @@ int main(){
 #endif
 </code></pre></details>
 <p class="small"><strong>検証：</strong> 初回7,102標的、第2試行9,590標的（10,785,130通りの初期状態と全訪問順）と直接一致。最大4/3形状完走、最長0.042秒。親側150小入力を両解と逐語シミュレーションで照合。追加で N=20,000 と19,999の星・全消灯の閉形式（偶数なら2^(N−1)、奇数なら2^(N−1)+2^(N−2)）および全点灯不可能を両解で確認。初期状態数や各向きごとの原像空間の列挙は指数で、汎用の射影数え上げも境界の可否集合を持つ同じ核心が必要。原制約維持。</p>
-<p class="small"><strong>既出調査：</strong> <a href="https://www.sciencedirect.com/science/article/pii/S0304397507004707">Minimum light number of lit-only σ-game on a tree</a> や <a href="https://link.springer.com/article/10.1007/s10801-014-0540-7">Lit-only sigma-game on nondegenerate graphs</a> は点灯時の近隣反転を扱うが、反復操作や到達・最小点灯数が主題。本問は各頂点の訪問が一度、自らも消灯し、固定最終状態の異なる初期状態を数える。同一出題は日英で確認できなかったが新規性保証ではない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+<p class="small"><strong>既出調査：</strong> <a href="https://www.sciencedirect.com/science/article/pii/S0304397507004707">Minimum light number of lit-only σ-game on a tree</a> や <a href="https://link.springer.com/article/10.1007/s10801-014-0540-7">Lit-only sigma-game on nondegenerate graphs</a> は点灯時の近隣反転を扱うが、反復操作や到達・最小点灯数が主題。本問は各頂点の訪問が一度、自らも消灯し、固定最終状態の異なる初期状態を数える。同一出題は日英で確認できなかったが新規性保証ではない。</p></details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心34.786秒、証明約53.143秒、実装・全例一致80.717秒、検証完了102.897秒。第2試行：核心35.913秒、証明約41.492秒、実装・全例一致68.166秒、検証完了114.849秒。いずれも事前認識なしと申告。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

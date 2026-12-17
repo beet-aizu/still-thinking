@@ -16,7 +16,7 @@ B</pre><p>Aᵢ は上から i 行目、Bⱼ は左から j 列目の指定です
 <h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>5 7
 00101
 1010110</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div><p>行ごとの黒マスを上から6,4,3,2,1個にします。列ごとの黒マスは左から5,4,3,2,1,1,0個です。</p>
-<p class="small timing-retest"><strong>同一版の新規独立2試行。</strong> 初回：核心96.581秒、証明121.905秒、実装・全例一致142.339秒、検証完了168.364秒。第2試行：核心・証明164.393秒、実装・全例一致181.716秒、検証完了207.839秒。両試行とも別の誤った近道を棄却し、過去情報認識なしと申告。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>階段の境界をたどる道に変換すると、行ごとに列の偶奇を固定でき、状態の幅が半分になります。残る「左へ二歩」を何回でも繰り返した到達集合は、大きな二進整数の加算で生じる繰り上がりと全く同じ漸化式を持つため、一回の加算でまとめて計算できます。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>階段図形の境界をたどる</h3><p>盤面の右上から左下へ、下と左の二種類の歩を進みます。既に i 行・j 列を確定したとき、次の下への歩は行長 W−j を、左への歩は列長 i を確定します。下への歩では (W−j) の偶奇が A の次の文字、左への歩では i の偶奇が B を右から読む次の文字と一致するときのみ進めます。単調な行長とこの経路は一対一に対応します。</p>
@@ -84,4 +84,4 @@ int main(){
 </code></pre>
 <p class="small"><strong>検証：</strong> 初回は H,W≤8 の全260,100指定と逐次DP5,000例、最大3形状。第2試行は H,W≤9 の全1,044,484指定と追加5,000例、最大4形状。最大実測0.453秒、0.434秒。親も語境界を含む300件を素朴な格子DPと二実装で照合し全件一致。</p>
 <p class="small"><strong>既出調査：</strong> <a href="https://dlmf.nist.gov/26.9">DLMF §26.9</a> の整数分割などで用いられる階段図形ですが、行列それぞれの偶奇指定から復元する同じ問題は確認できませんでした。自作 #030 は任意盤面の四隅反転における偶奇の不変量であり、操作のない階段図形の経路制約とは異なります。加算によるビット並列化自体は既知の道具であり、新規性の完全保証はしません。</p>
-</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>同一版の新規独立2試行。</strong> 初回：核心96.581秒、証明121.905秒、実装・全例一致142.339秒、検証完了168.364秒。第2試行：核心・証明164.393秒、実装・全例一致181.716秒、検証完了207.839秒。両試行とも別の誤った近道を棄却し、過去情報認識なしと申告。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

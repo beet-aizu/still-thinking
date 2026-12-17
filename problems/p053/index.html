@@ -6,7 +6,7 @@
 <h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6 2 4 1 4</pre></div><div class="sample"><h4>出力</h4><pre>3</pre></div></div><p>四回の4駅進む運転は、一回の2駅進む運転の前後に分かれます。どちらかには少なくとも二回連続して4駅進む運転があり、その連続区間だけで偶数の三駅すべてに停車します。奇数の駅には停車しません。</p>
 <h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 1 2 2 2</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><p>1,1,2,2 の順でも 2,2,1,1 の順でも全駅に停車します。しかし 1,2,1,2 の順では駅2に停車せず、2,1,2,1 の順では駅1に停車しません。共通する駅は0のみです。</p>
 <h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>1000000000 1 999999999 1 1</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><p>二回の運転で0に戻ります。途中の停車駅は1または999999999で、共通しません。通過した駅は数えません。</p>
-<p class="small timing-retest">1回の新規独立試行：核心約24.395秒、証明約46.832秒、実装・全例一致64.774秒、検証完了90.263秒。開始時の過去情報認識なしと申告。計測後に例の説明と例4を追加。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>出発駅以外に一つでも必ず止まる駅があるなら、運転順序を回転しても停車集合はその駅の分だけ平行移動して変わりません。隣接する二運転の交換では停車集合を高々一か所しか変えられず、この周期性を壊せないため、全順序がまったく同じ停車集合を持つことになります。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>停車集合の周期性</h3><p>ある運転順序 w の停車駅の集合を S(w)、全順序に共通する集合を C とする。駅番号の演算は M を法とします。</p><p>x∈C とします。w の途中で停車する任意の駅 s に着いたところで運転順を分割し、後半を先に、前半を後ろにして駅0から出発する別の順序を考えます。元の順序が最後に0へ戻るので、新しい停車集合は S(w)−s です。必須駅 x はこの集合にも含まれるから、s+x∈S(w) です。すべての s について成立するため S(w)+x=S(w) となります。</p>
@@ -44,4 +44,4 @@ int main(){
 </code></pre>
 <p class="small"><strong>検証：</strong> ソルバー直接全列挙 M≤32、A,B≤6 の閉路9,788入力（非自明132件）、最大制約4形状で一致、最長0.176秒。親も220件のランダム閉路で全順序の集合を直接交差して再検算。全掲載例合格。</p>
 <p class="small"><strong>既出調査：</strong> <a href="https://atcoder.jp/contests/agc031/tasks/agc031_f">AGC031 F Walk on Graph</a> はグラフ上での値更新・終点の達成可能性を問う別の設定。自作#004の円環輸送とも、固定資源の移動と全順序の共通停車集合という目的・核心が異なる。日英検索で同一問題は確認できなかったが、新規性を保証しない。</p>
-</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest">1回の新規独立試行：核心約24.395秒、証明約46.832秒、実装・全例一致64.774秒、検証完了90.263秒。開始時の過去情報認識なしと申告。計測後に例の説明と例4を追加。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

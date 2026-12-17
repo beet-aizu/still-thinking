@@ -31,7 +31,7 @@ A_M D_M</pre>
 <p>先に来た車が 1 に停まると、後の車は左に空きを見つけられません。全部停められる順番がないので答えは 0 です。</p>
 <h3>入出力例 5</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 0</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div>
 <p>車が来ないので、空き集合は {1,2,3,4} の一つです。</p>
-<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心31.989秒、証明51.174秒、実装・全例一致75.892秒、検証完了112.621秒。第2試行：核心約29.561秒、証明約45.561秒、実装・全例一致67.695秒、検証完了107.289秒。いずれも事前認識なしと申告。両試行は Fenwick 木を使う O(N log N) 解、以下は作問側のさらに簡潔な O(N+M) 解。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>最後まで空く場所は車が越えられない壁。壁として可能な位置は左右それぞれの車の数だけで判定でき、その壁が左から何番目かまで一意に決まる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>空いている場所は壁になる</h3>
@@ -83,4 +83,4 @@ int main(){
 }
 </code></pre></details>
 <p class="small"><strong>検証：</strong> 初回24,164入力・8,110,004到着順、第2試行22,164入力・3,373,512到着順を直接シミュレーションし一致。最大5/4形状、最長0.079秒。掲載線形版は作問側の逐語5,100件・最大7形状、親側でも150乱択入力について線形版・両盲検解・逐語解が一致。二次の先行壁列挙DPも同じ数学的核心を利用し、最大合法遷移約25億の比較入力で -O2 1.053秒/-O3 native 0.521秒と計測環境の2秒以内だった。よって二次解の排除は主張しない。</p>
-<p class="small"><strong>既出調査：</strong> 左右探索は <a href="https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i4p15">Bilateral Parking Procedures</a> で研究されている。<a href="https://atcoder.jp/contests/awc0150/editorial/24475">AWC0150</a> は固定順・右向きの駐車を扱う。本問は各車の初期位置・探索方向を固定したまま到着順を変え、実現する空き集合の個数を数える。同じ出題は日英で確認できなかったが、新規性保証ではない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+<p class="small"><strong>既出調査：</strong> 左右探索は <a href="https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i4p15">Bilateral Parking Procedures</a> で研究されている。<a href="https://atcoder.jp/contests/awc0150/editorial/24475">AWC0150</a> は固定順・右向きの駐車を扱う。本問は各車の初期位置・探索方向を固定したまま到着順を変え、実現する空き集合の個数を数える。同じ出題は日英で確認できなかったが、新規性保証ではない。</p></details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心31.989秒、証明51.174秒、実装・全例一致75.892秒、検証完了112.621秒。第2試行：核心約29.561秒、証明約45.561秒、実装・全例一致67.695秒、検証完了107.289秒。いずれも事前認識なしと申告。両試行は Fenwick 木を使う O(N log N) 解、以下は作問側のさらに簡潔な O(N+M) 解。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

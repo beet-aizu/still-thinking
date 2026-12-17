@@ -21,7 +21,7 @@ P_1 P_2 ... P_N</pre><h3>出力</h3><p>1行目に残り得る札の枚数を出�
 1</pre></div><div class="sample"><h4>出力</h4><pre>1
 1</pre></div></div>
 <p>操作できる三枚はありません。初めの一枚がそのまま残ります。</p>
-<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心約88.497秒、証明約107.497秒、実装・全例一致140.478秒、検証完了161.991秒。第2試行：核心・証明66.943秒、実装・全例一致92.685秒、検証完了112.311秒。いずれも事前認識なしと申告。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>候補の札 x を除き、多い方の色を +1、少ない方を −1 とする。x を残すには余分な + をちょうど消せればよい。その除去可能数の上限は、x を含まない奇数長の互いに素な区間を選び「区間の符号和−1」の合計を最大化したものに一致する。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>符号だけで考える</h3><p>x より大きい札と小さい札のうち多い側を +、少ない側を − とする（同数ならどちらでもよい）。初期の符号和 D=|N+1−2x| は非負偶数。x が関与しない三枚の操作は多数符号への置換であり、x が残る操作は異符号の二枚を消すことと同じである。</p><p>符号が混在する三枚の多数決は、隣接する異符号二枚を除くことと同じ符号列を作る。逆に、x の片側に隣接する異符号二枚を消したいとき、同じ側にもう一枚があればその札と三枚で操作できる。二枚しかなければ x と操作できる。また x を挟んで隣接する異符号二枚は x と操作できる。</p>
@@ -85,4 +85,4 @@ int main(){
 #endif
 </code></pre>
 <p>初回ソルバー：独立直接比較7,167順列、最大3形状で一致。第2試行：9,167順列、最大4形状（0.186〜0.416秒）。別途140順列を逐語再帰で両ソルバーと比較し、すべて一致。作問側でも13,167順列と131,070二値極値比較を確認。制約監査では、帰着後の64しきい値同時処理が N=199,999 で約4.3〜4.5秒。一方、AVX-512で512しきい値を並列化すると約0.68〜0.78秒で通った。どちらも左右の相殺条件という核心を使うので、別実装の排除を目的に上限は引き上げない。</p>
-<p class="small">類題確認：<a href="https://atcoder.jp/contests/agc022/tasks/agc022_e">AGC022 E Median Replace</a> は同じ中央値操作を二値列に使い、最終1にできる未知文字の置換数を数える。<a href="https://codeforces.com/gym/102586/problem/J">Median Replace Hard</a> はその真理値表を一般化する。今回は順列の厳密な最終値をすべて列挙し、到達集合には穴が生じる（入出力例2）。同じ操作の変種としての位置づけで、完全な新規性の保証はしない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+<p class="small">類題確認：<a href="https://atcoder.jp/contests/agc022/tasks/agc022_e">AGC022 E Median Replace</a> は同じ中央値操作を二値列に使い、最終1にできる未知文字の置換数を数える。<a href="https://codeforces.com/gym/102586/problem/J">Median Replace Hard</a> はその真理値表を一般化する。今回は順列の厳密な最終値をすべて列挙し、到達集合には穴が生じる（入出力例2）。同じ操作の変種としての位置づけで、完全な新規性の保証はしない。</p></details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心約88.497秒、証明約107.497秒、実装・全例一致140.478秒、検証完了161.991秒。第2試行：核心・証明66.943秒、実装・全例一致92.685秒、検証完了112.311秒。いずれも事前認識なしと申告。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

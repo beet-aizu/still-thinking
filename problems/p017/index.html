@@ -4,7 +4,7 @@
 <h2 class="problem-title">残りの二色</h2>
 <p>0,1,2,3 で表された四つの色があります。長さ N の色の列 S を T に変えたいです。</p>
 <p>1 回の操作では、色が異なる二つの位置を選びます。それらを、選んだ二色以外の残り二色に一つずつ塗り替えます。残り二色をどちらの位置に置くかは自由です。必要な最小操作回数を求めてください。不可能なら −1 を出力してください。</p>
-<p class="revision"><strong>改訂版。</strong> 2026-12-16：N≤2000 から N≤200000 に変更。初版4分51秒、改訂版の新規初見試行2分47秒。順位は改訂版の計測。</p>
+
 <h3>制約</h3><ul><li>2 ≤ N ≤ 200000</li><li>S,T は 0,1,2,3 のみからなる長さ N の文字列。</li><li>想定時間制限2秒、メモリ256MB。</li></ul>
 <h3>入力</h3><pre>N
 S
@@ -130,6 +130,6 @@ int main() {
     if (cin &gt;&gt; n &gt;&gt; s &gt;&gt; t) cout &lt;&lt; minimum_ops(s,t) &lt;&lt; '\n';
 }</code></pre></details>
 </details>
-<p class="small">検証：初見ソルバー291秒で証明・実装・検証完了。N=2..7、位置対称性で始点をソート済みに限り任意目標と文字通りのBFSを2,377,888件比較し全一致。N=2000の4ケースを各100,000回実行し1回約4.2〜4.6μs。作問側の当初の最適解は未確立。追加独立BFS 26,087,680比較、実C++111件一致、逆方向二辺の実行順序に関する証明の欠落を修正済み。</p>
-<p class="small">既出調査：<a href="https://nrich.maths.org/problems/chameleons">三色カメレオン問題</a>や<a href="https://www.cip.ifi.lmu.de/~grinberg/t/23f/lec6.pdf#page=29">四色で三者が第四色に変わる変種</a>と不変量の発想は近いが、二位置を別々の残り二色へ変更する操作、位置ごとの目標列、最小手数は異なる。AtCoder・Codeforces・ICPC等の日英検索で同一問題は確認されなかった（新規性を保証しない）。</p>
-</article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+
+
+<details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small">検証：初見ソルバー291秒で証明・実装・検証完了。N=2..7、位置対称性で始点をソート済みに限り任意目標と文字通りのBFSを2,377,888件比較し全一致。N=2000の4ケースを各100,000回実行し1回約4.2〜4.6μs。作問側の当初の最適解は未確立。追加独立BFS 26,087,680比較、実C++111件一致、逆方向二辺の実行順序に関する証明の欠落を修正済み。</p><p class="small">既出調査：<a href="https://nrich.maths.org/problems/chameleons">三色カメレオン問題</a>や<a href="https://www.cip.ifi.lmu.de/~grinberg/t/23f/lec6.pdf#page=29">四色で三者が第四色に変わる変種</a>と不変量の発想は近いが、二位置を別々の残り二色へ変更する操作、位置ごとの目標列、最小手数は異なる。AtCoder・Codeforces・ICPC等の日英検索で同一問題は確認されなかった（新規性を保証しない）。</p><p class="revision"><strong>改訂版。</strong> 2026-12-16：N≤2000 から N≤200000 に変更。初版4分51秒、改訂版の新規初見試行2分47秒。順位は改訂版の計測。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

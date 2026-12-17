@@ -16,7 +16,7 @@ P_1 … P_N</pre><h3>出力</h3><p>見える山の総数の最大値と、それ
 <h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2 1
 2 1</pre></div><div class="sample"><h4>出力</h4><pre>2 2</pre></div></div>
 <p>二つある隙間のどちらを切るかで、列は <code>1 2</code> または <code>2 1</code> になります。どちらも両方の山が見え、別の切り方として数えます。</p>
-<p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約134秒、2回目約100秒（核心発見約18秒、一般証明確定約33秒、実装・全例一致約66秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（100秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>低い山から左右をつないで作る木では、切れ目を一つ入れることは、対応する葉から根までの山を見えるようにすること。木の高さごとに頂点数と切れ目の数の小さい方が上限になり、それらの上限を同時に達成できる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>切れ目を葉とする木</h3>
@@ -153,4 +153,4 @@ int main() {
 </code></pre></details>
 <p class="muted">検証：N=2〜8の全順列・全K 362,878件、N=9〜14の乱択・全K 6,900件（合わせて14,196,168切り方を文字通り列挙）、独立の中規模DP 1,848件、合計371,626件と全サンプルで一致。作問側の別の閾値ペナルティ法とも650乱択入力とN=300,000の重いNTTケース2件で一致。N=300,000の7種類で実測最長0.855秒。gpt-6.3-astra / persistent、壁時計計測上界約134秒（テスト含む）。</p>
 <p class="muted">既出チェック：<a href="https://atcoder.jp/contests/arc230/editorial/24910">ARC230 C Buildings</a> も単一の隙間から見える建物をCartesian treeと結びつける。そちらは可視数からの高さ順列再構成・計数であり、今回の高さ列が与えられた状態でK個の切れ目を選ぶ最適化および同率計数とは異なる。<a href="https://atcoder.jp/contests/abc385/tasks/abc385_g">ABC385 G Counting Buildings</a> は左と右からの可視数の差がKの順列数を求める。また <a href="https://link.springer.com/article/10.1007/s00285-022-01779-3">Manson–Semple–Steel (2022), Counting and optimising maximum phylogenetic diversity sets</a> は、根付き木の葉を選ぶ経路和の最大化と、特に根から葉までの重み付き距離が等しい木での最適集合計数を母関数で扱う関連研究。本問の単位長Cartesian treeでは一般に葉の深さが異なり、円環の切断としての帰着と高さ別の最適化を行う。検索範囲内で同一競プロ問題は見つからなかったが、完全な新規性は保証しない。</p>
-</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約134秒、2回目約100秒（核心発見約18秒、一般証明確定約33秒、実装・全例一致約66秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（100秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

@@ -54,7 +54,7 @@ S_Q K_Q</pre><p>頂点は1から N。Dᵤ は頂点 u のリストの長さ、V�
 6
 4</pre></div></div>
 <p>頂点 1 からは <code>1 → 2 → 3 → 2 → 1 → 2 → 4 → 5 → 4</code> と進むので、4 歩目と 8 歩目の答えは 1、4 です。頂点 6 からは 4 歩で <code>6 → 5 → 4 → 5 → 6</code> と進みます。2 歩後と 12 歩後は、駒が頂点 4 にあり針の状態も同じです。よって 16 歩後は 6 歩後と同じ頂点 4 です。</p>
-<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心58.030秒、証明83.030秒、実装・全例一致123.756秒、検証完了163.721秒。第2試行：核心39.953秒、証明68.953秒、実装・全例一致116.243秒、検証完了207.839秒。いずれも事前認識なしと申告。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>駒の一周は、木を一筆で往復する同じ巡回列から、まだ使えない辺を抜いたもの。出発点を隣へ移すと、辺が使えるようになる周の番号は巡回列の二つの区間だけで ±1 変化する。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>全ての出発点で同じ巡回順を使う</h3>
@@ -191,4 +191,4 @@ int main(){
 }
 </code></pre></details>
 <p class="small"><strong>検証：</strong> 独立2試行の直接比較393,374件・212,000件、最大制約3形状ずつ（最大0.485秒）。親側でも100木・6,000質問を両実装と逐語シミュレーションで照合。既存の根ごと O(N) 再構築を用いた比較実装は N=Q=30,000 の毛虫型で O3 native 5.295秒、本解は0.638秒（同一出力）。制約は変更していない。</p>
-<p class="small"><strong>既出調査：</strong> 操作そのものは既知の rotor-router walk（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7446282/">Range and Speed of Rotor Walks on Trees</a>、<a href="https://epubs.siam.org/doi/abs/10.1137/100814299">Rotor Walks on General Trees</a>）。本問では全針をリセットする複数の任意出発点・歩数の照会が目的で、根の移動で区間加算に帰着する点を問う。日英で同一の出題は確認できなかったが、新規性を保証するものではない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+<p class="small"><strong>既出調査：</strong> 操作そのものは既知の rotor-router walk（<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7446282/">Range and Speed of Rotor Walks on Trees</a>、<a href="https://epubs.siam.org/doi/abs/10.1137/100814299">Rotor Walks on General Trees</a>）。本問では全針をリセットする複数の任意出発点・歩数の照会が目的で、根の移動で区間加算に帰着する点を問う。日英で同一の出題は確認できなかったが、新規性を保証するものではない。</p></details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心58.030秒、証明83.030秒、実装・全例一致123.756秒、検証完了163.721秒。第2試行：核心39.953秒、証明68.953秒、実装・全例一致116.243秒、検証完了207.839秒。いずれも事前認識なしと申告。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

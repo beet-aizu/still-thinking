@@ -24,7 +24,7 @@ B</pre><h3>出力</h3><p>最小操作回数を1行に出力。</p><h3>入出力�
 <h3>入出力例 5</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
 000
 011</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
-<p>二つの列は違いますが、すでにどちらも小さい順に並んでいます。</p><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心69.159秒、証明87.234秒、実装・全例一致109.340秒、検証完了156.615秒。第2試行：核心34.631秒、証明50.198秒、実装・全例一致73.024秒、検証完了90.802秒。両試行とも過去情報の認識なしと申告。</p>
+<p>二つの列は違いますが、すでにどちらも小さい順に並んでいます。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>操作を逆にたどると、二列を同時整列する問題は三色列の最小転倒数に帰着する。中間色を置く位置は、二列の累積0数の差が各段を上向きに横切る位置から独立に選べる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>逆向きの比較</h3><p>0 が少ない方を A、多い方を B とし、先頭 t 文字の 0 の個数を Aₜ,Bₜ とする。x=Aₙ,y=Bₙ,d=y−x,Dₜ=Bₜ−Aₜ。累積の添字0は0とする。</p>
@@ -76,4 +76,4 @@ int main(){
     if(cin&gt;&gt;n&gt;&gt;a&gt;&gt;b) cout&lt;&lt;solve(a,b)&lt;&lt;&#x27;\n&#x27;;
 }
 #endif
-</code></pre></details></details><p class="small">検証：作問側352,524件、各独立ソルバーは N≤10 の全1,398,100組を元の操作を逐一試す最短路探索で照合。全3例と最大4形状で一致。独立第2試行は非交差マッチングからの別証明。既出調査：<a href="https://atcoder.jp/contests/arc132/tasks/arc132_d">ARC132 D</a> は二つの二進列の間にある操作途中の列を対象にする別問題、<a href="https://atcoder.jp/contests/awc0112/tasks/awc0112_e">AWC0112 E</a> は一列の交換回数固定で転倒数を最小化する問題。日英検索で同一設定は未発見（網羅的保証ではない）。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</code></pre></details></details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small">検証：作問側352,524件、各独立ソルバーは N≤10 の全1,398,100組を元の操作を逐一試す最短路探索で照合。全3例と最大4形状で一致。独立第2試行は非交差マッチングからの別証明。既出調査：<a href="https://atcoder.jp/contests/arc132/tasks/arc132_d">ARC132 D</a> は二つの二進列の間にある操作途中の列を対象にする別問題、<a href="https://atcoder.jp/contests/awc0112/tasks/awc0112_e">AWC0112 E</a> は一列の交換回数固定で転倒数を最小化する問題。日英検索で同一設定は未発見（網羅的保証ではない）。</p><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心69.159秒、証明87.234秒、実装・全例一致109.340秒、検証完了156.615秒。第2試行：核心34.631秒、証明50.198秒、実装・全例一致73.024秒、検証完了90.802秒。両試行とも過去情報の認識なしと申告。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

@@ -65,8 +65,63 @@ def page(title, html, prefix='./', js=False, home=False):
             f'<link rel="stylesheet" href="{prefix}assets/site.css">{script}</head><body{marker}>'
             f'<main>{html}{FOOTER}</main></body></html>\n')
 
+MEASUREMENT_NOTE = re.compile(r'<p class="(?:small(?: timing-retest)?|revision|muted)">.*?</p>', re.S)
+MEASUREMENT_SUMMARY = '<summary>計測・改訂・検証の詳細（ネタバレ）</summary>'
+SAFE_NOTE = '<p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p>'
+
+def disclosure_parts(article):
+    """Split into outer-level visible chunks and complete disclosure chunks."""
+    depth = pos = begin = 0
+    for match in re.finditer(r'<details\b[^>]*>|</details>', article):
+        if match.group().startswith('</'):
+            depth -= 1
+            if depth < 0:
+                raise ValueError('unexpected details closing tag')
+            if depth == 0:
+                yield True, article[begin:match.end()]
+                pos = match.end()
+        else:
+            if depth == 0:
+                yield False, article[pos:match.start()]
+                begin = match.start()
+            depth += 1
+    if depth:
+        raise ValueError('unclosed spoiler disclosure')
+    yield False, article[pos:]
+
+def hide_measurement_notes(article):
+    """Keep timings in metadata; move detailed notes anywhere outside a fold."""
+    notes = []
+    def move(match):
+        if match.group() == SAFE_NOTE:
+            return match.group()
+        notes.append(match.group())
+        return ''
+    parts = []
+    for hidden, chunk in disclosure_parts(article):
+        if hidden and chunk.startswith('<details class="measurement-details">'):
+            notes.append(re.sub(r'^<details class="measurement-details"><summary>.*?</summary>|</details>$', '', chunk, flags=re.S))
+        elif hidden:
+            parts.append(chunk)
+        else:
+            parts.append(MEASUREMENT_NOTE.sub(move,chunk))
+    out = ''.join(parts)
+    if notes:
+        block = '<details class="measurement-details">' + MEASUREMENT_SUMMARY + ''.join(notes) + '</details>'
+        out = out.replace('</article>', block + '</article>', 1)
+    return out
+
+def check_disclosures(article):
+    for hidden, chunk in disclosure_parts(article):
+        if not hidden and any(m.group() != SAFE_NOTE for m in MEASUREMENT_NOTE.finditer(chunk)):
+            raise ValueError('visible detailed measurement, revision or validation notes')
+    if re.search(r'<details\b[^>]*\bopen(?:\s|=|>)', article):
+        raise ValueError('spoiler disclosure is open by default')
+
 def install(root, body):
     id, a, title, _, _ = unpack(body)
+    a = hide_measurement_notes(a)
+    check_disclosures(a)
     prefix = '../../'
     base = 'problems' if id.startswith('p') else 'open'
     caution = f'<p class="muted">{DESCRIPTION}</p>' if base=='open' else ''
@@ -133,7 +188,7 @@ def main():
         for a in original:
             install(root,a)
             id=unpack(a)[0]
-            assert unpack((root/'problems'/id/'index.html').read_text(encoding='utf-8'))[1]==a
+            assert unpack((root/'problems'/id/'index.html').read_text(encoding='utf-8'))[1]==hide_measurement_notes(a)
     for p in args.add:
         body=p.read_text(encoding='utf-8')
         id,a,*_=unpack(body)
@@ -160,13 +215,17 @@ def main():
     write(root/'open/index.html',page('Still thinking（未完答） | still-thinking',
         '<header><h1>Still thinking</h1><p>'+DESCRIPTION+'</p>'+nav('../','open')
         +'</header><h2>未完答の問題</h2>'+empty+unfinished,'../',js=True))
-    # Update only the common navigation of existing individual pages; article bodies are untouched.
+    # Keep every spoiler-bearing disclosure closed and migrate detailed metadata.
     for base in ('problems','open'):
         for path in (root/base).glob('[pu]*/index.html'):
             old=path.read_text(encoding='utf-8')
-            new=re.sub(r'<nav class="site-nav"[^>]*>.*?</nav>',nav('../../'),old,count=1,flags=re.S)
+            a=unpack(old)[1]
+            hidden=hide_measurement_notes(a)
+            check_disclosures(hidden)
+            new=old.replace(a,hidden,1)
+            new=re.sub(r'<nav class="site-nav"[^>]*>.*?</nav>',nav('../../'),new,count=1,flags=re.S)
             if old != new:
-                assert unpack(old)[1]==unpack(new)[1]
+                assert unpack(new)[1]==hidden
                 write(path,new)
     print(f'{n} selected, {q} quick, {variants} variants, {total} solved total, {m} unfinished problems')
 

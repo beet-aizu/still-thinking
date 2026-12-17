@@ -16,7 +16,7 @@ A₁ A₂ … Aₙ</pre><h3>出力</h3><p>答えを1行に出力。</p><h3>入�
 <p>各時点で選ぶ組は順に 4、3、2、1 通りあり、24 通りの選び方は等確率です。最終得点が 19、23、26、30 点になる選び方は、それぞれ 4、8、4、8 通りです。得点の値自体は等確率ではなく、期待値は 151/6 になります。</p>
 <h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>1
 7</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
-<p>数が一つなので、組を選ぶ操作は一度もありません。</p><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心約52秒、証明約61秒、実装・全例一致約96秒、検証完了123.794秒。第2試行：核心107.649秒、証明136.311秒、実装・全例一致176.765秒、検証完了207.311秒。いずれも過去情報の認識なしと申告。</p>
+<p>数が一つなので、組を選ぶ操作は一度もありません。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>どの区間が合体するかではなく、どの二つの元要素が最後まで生き残って出会うかを数える。出会う確率が「逆数4項」の差に分離でき、まとめて畳み込みで計算できる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>境界をランダムに消す</h3><p>添字は0始まりとする。各元要素の優先順位を (値,元添字) の辞書順で定め、現在の塊の代表はその中で最も優先度の高い（小さい）元要素とする。同値の場合の区別は得点を変えない。</p>
@@ -123,4 +123,4 @@ u solve(vector&lt;int&gt;a){
 #ifndef TEST
 int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int n;cin&gt;&gt;n;vector&lt;int&gt;a(n);for(int&amp;x:a)cin&gt;&gt;x;cout&lt;&lt;solve(a)&lt;&lt;&quot;\n&quot;;}
 #endif
-</code></pre></details></details><p class="small">検証：作問側の逐語22,544件と別の二次式225件、両独立ソルバーは各5,279件（元操作の再帰3,279、区間DP2,000）に一致。最大4形状以上を各々検証。既出調査：<a href="https://qoj.ac/problem/24750">Kick Start 2020 Round G Merge Cards</a> は隣接対の和を得点・新しい値にする別問題、<a href="https://usaco.org/index.php?cpid=1381&page=viewproblem2">USACO Merging Cells</a> は合体後のサイズとラベルを扱う問題。数の最小値を残し積を加点する本問とは異なる。日英検索で同一設定は未発見（網羅的保証ではない）。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</code></pre></details></details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small">検証：作問側の逐語22,544件と別の二次式225件、両独立ソルバーは各5,279件（元操作の再帰3,279、区間DP2,000）に一致。最大4形状以上を各々検証。既出調査：<a href="https://qoj.ac/problem/24750">Kick Start 2020 Round G Merge Cards</a> は隣接対の和を得点・新しい値にする別問題、<a href="https://usaco.org/index.php?cpid=1381&page=viewproblem2">USACO Merging Cells</a> は合体後のサイズとラベルを扱う問題。数の最小値を残し積を加点する本問とは異なる。日英検索で同一設定は未発見（網羅的保証ではない）。</p><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心約52秒、証明約61秒、実装・全例一致約96秒、検証完了123.794秒。第2試行：核心107.649秒、証明136.311秒、実装・全例一致176.765秒、検証完了207.311秒。いずれも過去情報の認識なしと申告。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

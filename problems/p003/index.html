@@ -2,7 +2,7 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>四列の入れ替え | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p003" data-seconds="188"><div class="meta"><a class="number permalink" href="#p003">#003</a><span>2026-12-16</span><span class="time">約 3m 8s · Astra persistent（改訂版）</span></div><p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p><h2 class="problem-title">四列の入れ替え</h2>
 <p>N 行4列の盤面があり、最初はどの行も左から 1,2,3,4 です。目標の j 行目は、左から整数列 P<sub>j</sub> の順になっている必要があります。</p>
 <p>1回の操作で 1 ≤ i ≤ 3 と 1 ≤ L ≤ N を選び、上から L 行目までのすべての行で、i 列目と i+1 列目の値を交換します。</p><p>目標の盤面にするための最小操作回数を求めてください。</p>
-<p class="revision"><strong>改訂版。</strong> 2026-12-16：N≤400 から N≤200000 に変更し、新規初見ソルバーで再計測。初版は4分11秒、改訂版は3分8秒。順位には改訂版の計測を使います。</p>
+
 <h3>制約</h3><ul><li>1 ≤ N ≤ 200000</li><li>各 P<sub>j</sub> は 1,2,3,4 の順列であり、入力では長さ4の数字列で与えられる。</li><li>想定時間制限3秒、メモリ256MB。</li></ul>
 <h3>入力</h3><pre>N
 P_1
@@ -401,4 +401,4 @@ int main(){
 }
 </code></pre></details>
 <p class="muted">検証：解答側の全 N≤3 の14,424盤面、N=4の乱択3,000盤面を文字通りの盤面BFSと照合。さらに独立検証で長さ13以下の514,228個のブロック内正規化語と23,553,561通りの挿入候補を調べ、状態遷移の実現可能性と支配関係を確認。作問側は N=5 の全7,962,624盤面を独立DPと盤面BFSで照合し、解答実装も N=5 の12,000盤面、N=6〜16 の双方向BFSで解ける1,800盤面、N=400の600個の厳密な不変性試験で確認。任意の長さに対する状態圧縮証明の独立監査も通過。所要時間は gpt-6.3-astra / persistent、壁時計計測の上界約251秒（テストを含む）。</p>
-<p class="muted">既出チェック：<a href="https://atcoder.jp/contests/abc332/tasks/abc332_d">ABC332 D</a> は行・列全体の交換を扱う別問題。単独の順列で隣接部分列を交換する prefix transposition とも異なる。検索範囲内で同じ操作・目的の問題は見つからなかったが、完全な新規性は保証しない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+<p class="muted">既出チェック：<a href="https://atcoder.jp/contests/abc332/tasks/abc332_d">ABC332 D</a> は行・列全体の交換を扱う別問題。単独の順列で隣接部分列を交換する prefix transposition とも異なる。検索範囲内で同じ操作・目的の問題は見つからなかったが、完全な新規性は保証しない。</p></details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="revision"><strong>改訂版。</strong> 2026-12-16：N≤400 から N≤200000 に変更し、新規初見ソルバーで再計測。初版は4分11秒、改訂版は3分8秒。順位には改訂版の計測を使います。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

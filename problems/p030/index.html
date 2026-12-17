@@ -22,7 +22,7 @@ Sₙ</pre><p>Sᵢ は上から i 行目に対応する長さ N の二進文字�
 00000
 00000
 00000</pre></div><div class="sample"><h4>出力</h4><pre>32896</pre></div></div><p>最初の盤面と、1回の反転で得られる盤面だけではありません。例えばまず行1と2・列1と2の四隅、次に行4と5・列4と5の四隅を選ぶと、1が8個の盤面になります。こうした複数回の操作も含め、異なる盤面を数えると32896通りです。</p>
-<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 検証完了112.927秒、97.839秒。正しい核心確定47.380秒、39.367秒。いずれも過去情報を認識していないと申告。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>5×5 だけ全数検証すると、どれほど大きな盤でも各行・列の偶奇と 1 の総数の mod 4 だけで到達可能性が決まる。その盤面数も、4乗根を重みに置けばわずか4つの多項式評価で数えられる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>不変量</h3><p>各行の 1 の個数の偶奇、各列のそれ、1 の総数の mod 4 を署名と呼ぶ。操作で行・列の個数は 0 または ±2、全体は ±4 変化するので署名は不変。しかし小盤面では十分ではない。例えば例2は操作ができない。N≤4は実際の操作を幅優先探索すればよい。</p>
@@ -143,4 +143,4 @@ int main(){
         &lt;&lt;&quot;; with permutation symmetry: &quot;&lt;&lt;(1&lt;&lt;25)&lt;&lt;&quot; boards&quot;&lt;&lt;endl;
 }
 </code></pre><p>出力：representative signatures 36, boards covered 1179648; with permutation symmetry: 33554432 boards</p></details>
-</details><p class="small">検証：2試行とも全4例、N≤4の全66,066盤面および5×5の18代表組の1,179,648盤面を独立探索と比較し一致。最大N=2000の3形状以上でも一致。有限補題を親が再実行し成功。既出調査：<a href="https://codeforces.com/problemset/problem/1119/C">CF 1119C</a> は同色制約なしの四隅反転・到達判定で、操作制約と数え上げの目的が異なる。日英検索で同一設定は未発見（新規性保証ではない）。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small">検証：2試行とも全4例、N≤4の全66,066盤面および5×5の18代表組の1,179,648盤面を独立探索と比較し一致。最大N=2000の3形状以上でも一致。有限補題を親が再実行し成功。既出調査：<a href="https://codeforces.com/problemset/problem/1119/C">CF 1119C</a> は同色制約なしの四隅反転・到達判定で、操作制約と数え上げの目的が異なる。日英検索で同一設定は未発見（新規性保証ではない）。</p><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 検証完了112.927秒、97.839秒。正しい核心確定47.380秒、39.367秒。いずれも過去情報を認識していないと申告。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

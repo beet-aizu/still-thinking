@@ -3,7 +3,7 @@
 <p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p>
 <h2 class="problem-title">外側が違うとき</h2>
 <p>二つの長さ N の二進文字列 S,T があります。現在の S の連続する四文字を選び、その一文字目と四文字目が異なれば、中央の二文字を交換できます。S を T に変える最小操作回数を求め、不可能なら −1 を出力してください。</p>
-<p class="revision"><strong>改訂版。</strong> 2026-12-16：N≤2000 から N≤200000 に変更し初見で再計測。初版5分44秒、改訂版1分18秒。順位は改訂版の計測。</p>
+
 <h3>制約</h3><ul><li>1 ≤ N ≤ 200000</li><li>S,T は長さ N の二進文字列。</li><li>想定時間制限2秒、メモリ256MB。</li></ul><h3>入力</h3><pre>N
 S
 T</pre><h3>出力</h3><p>最小操作回数。不可能なら −1。答えは符号付き32ビット整数の範囲を超えることがあります。</p>
@@ -157,6 +157,6 @@ int main() {
 </code></pre></details>
 <h3>別解</h3><p>差分ビット W<sub>i</sub>=S<sub>i</sub> xor S<sub>i+1</sub> で操作を <code>010↔111</code> という一つの書換に変換できる。作問側はこれを4位相の木上の歩行に写像し、書換が一つの辺の所属を連続二時刻分だけ変える性質から、終点一致が到達条件、全時刻での木上距離の和の半分が最短距離であるとの別解を得た。</p>
 </details>
-<p class="small">検証：初見ソルバー344秒で完全解と検証が揃った。N=1..12 の全22,369,620組を原文通りの文字列BFSと照合、全一致。親も同じC++を再実行し、BFS・52状態証書・最大ケースを再確認。作問側の独立位相木解法は5,592,404組の文字列BFSに一致し、実C++との692ケース（N=2000を含む）でも一致。N=2000の666,000操作が必要な入力で約5.2ms（ソルバー実測）。</p>
-<p class="small">既出調査：<a href="https://codeforces.com/contest/2254/problem/C2">CF2254C2</a> は <code>001↔100</code> の三文字局所操作で最小手数を求めるが、操作と到達条件が異なる。日英の競プロ・書換系検索で同一の問題は確認されなかった（新規性を保証するものではない）。</p>
-</article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+
+
+<details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small">検証：初見ソルバー344秒で完全解と検証が揃った。N=1..12 の全22,369,620組を原文通りの文字列BFSと照合、全一致。親も同じC++を再実行し、BFS・52状態証書・最大ケースを再確認。作問側の独立位相木解法は5,592,404組の文字列BFSに一致し、実C++との692ケース（N=2000を含む）でも一致。N=2000の666,000操作が必要な入力で約5.2ms（ソルバー実測）。</p><p class="small">既出調査：<a href="https://codeforces.com/contest/2254/problem/C2">CF2254C2</a> は <code>001↔100</code> の三文字局所操作で最小手数を求めるが、操作と到達条件が異なる。日英の競プロ・書換系検索で同一の問題は確認されなかった（新規性を保証するものではない）。</p><p class="revision"><strong>改訂版。</strong> 2026-12-16：N≤2000 から N≤200000 に変更し初見で再計測。初版5分44秒、改訂版1分18秒。順位は改訂版の計測。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

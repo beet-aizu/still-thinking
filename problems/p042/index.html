@@ -44,7 +44,7 @@ B_3</pre><h3>出力</h3><p>最小の操作回数を出力してください。�
 100
 011</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
 <p>下の 2 行で、先に 2、3 列目の正方形を選ぶと <code>010 / 101</code> になります。その後、同じ 2 行の 1、2 列目を反転すると <code>100 / 011</code> になります。1、2 列目は初めは市松ではありません。</p>
-<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心・証明約37.626秒、実装・全例一致66.632秒、検証完了132.743秒。第2試行：核心・証明約28.727秒、実装・全例一致56.047秒、検証完了87.044秒。いずれも事前認識なしと申告。盲検両解は木を構築する O(N log N) 版、以下は共通接頭辞を直接維持する作問側 O(N) 版。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>各列を記号に置き換え、接頭辞を打ち消しながら読むと木の上の道になる。市松を反転すると道の一点だけが一辺動くため、対応する点どうしの木距離の総和が最短回数になる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>各列の1の個数を固定する</h3><p>一回の操作で各列の1の個数は不変。異なれば不可能である。すべて0またはすべて1の列はどの操作にも参加できないので、そこで分けた区間を独立に扱う。</p>
@@ -124,4 +124,4 @@ int main(){
 #endif
 </code></pre></details>
 <p class="small"><strong>検証：</strong> 2試行の直接BFS426,304対・622,266対、最大N100,000の4/5形状（25億手、50億手、不可能等）で一致。親側200追加盤面対でも両解と線形版が逐語BFSに一致。行列和だけの判定には入出力例2が反例となり、切断の個数差だけの下限には入出力例3（4でなく8）が反例となる。最短50億手の入力があるため逐次シミュレーションは不適。原制約維持。</p>
-<p class="small"><strong>既出調査：</strong> <a href="https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/minimal-interchanges-of-0-1matrices-and-disjoint-circuits-in-a-graph/E5DA6D6BAFCFB321758056DC7CBAA147">Minimal Interchanges of (0,1)-Matrices and Disjoint Circuits in a Graph</a> は行・列が非隣接でもよい交換の最小回数を扱う。<a href="https://arxiv.org/abs/2212.07706">Switching Checkerboards</a> は一方向の市松交換による到達性を研究。本問は3行・隣接・双方向の最短回数。同じ出題は日英検索で確認できなかったが保証ではない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+<p class="small"><strong>既出調査：</strong> <a href="https://www.cambridge.org/core/journals/canadian-journal-of-mathematics/article/minimal-interchanges-of-0-1matrices-and-disjoint-circuits-in-a-graph/E5DA6D6BAFCFB321758056DC7CBAA147">Minimal Interchanges of (0,1)-Matrices and Disjoint Circuits in a Graph</a> は行・列が非隣接でもよい交換の最小回数を扱う。<a href="https://arxiv.org/abs/2212.07706">Switching Checkerboards</a> は一方向の市松交換による到達性を研究。本問は3行・隣接・双方向の最短回数。同じ出題は日英検索で確認できなかったが保証ではない。</p></details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心・証明約37.626秒、実装・全例一致66.632秒、検証完了132.743秒。第2試行：核心・証明約28.727秒、実装・全例一致56.047秒、検証完了87.044秒。いずれも事前認識なしと申告。盲検両解は木を構築する O(N log N) 版、以下は共通接頭辞を直接維持する作問側 O(N) 版。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

@@ -22,7 +22,7 @@ X K Y
 1</pre></div></div><p>初めの2クエリでは −2 と 2 に1個ずつ置くだけです。最後に座標0へ4個加えると、例えば <code>0, 0, -1, 1, -2, 0, 2, -1, 1, 0</code> の順に選べます。新しい石を置いていない −2 でも1回操作し、最後は −3、−2、−1、1、2、3 に1個ずつ残ります。</p>
 <h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>1
 0 1000000000000 0</pre></div><div class="sample"><h4>出力</h4><pre>125000000000250000000000</pre></div></div><p>1個ずつ追加してそのたびに安定させる手順を考えます。石を全部先に置いても、後で加えるはずの石が座標0に余分にあるだけなので、同じ順で操作できます。2<var>m</var> 個目の石を加えたときに座標0を <var>m</var> 回選び、奇数個目では操作がありません。座標0を選ぶ回数の合計は 1 から 500000000000 までの和になり、64ビット整数には収まりません。</p>
-<p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約131秒、2回目約72秒（核心発見約15秒、一般証明確定約29秒、実装・全例一致約50秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（72秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>積んだ石は安定化すると穴が高々一つの区間になり、重なった区間も同じ形にまとまる。座標 z の石を max(0,Y−z) で重み付けすると、Y での操作だけが和を1増やすので、前後の配置を比べれば操作回数が出る。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <p>安定化した石を、両端が埋まっていて内部の穴が高々1個の区間（パケットと呼ぶ）として管理できる。新しい山のパケットと重なる既存のパケットを次々に併合し、操作回数は前後の配置の座標重み付き和の差から求める。</p>
@@ -77,6 +77,6 @@ string dec(I v){if(!v)return "0";string s;for(;v;v/=10)s+=char('0'+v%10);reverse
 int main(){ios::sync_with_stdio(false);cin.tie(nullptr);int q;cin&gt;&gt;q;S s;while(q--){L x,k,y;cin&gt;&gt;x&gt;&gt;k&gt;&gt;y;cout&lt;&lt;dec(s.step(x,k,y))&lt;&lt;'\n';}}
 </code></pre></details>
 </details>
-<p class="small">検証：初見ソルバー131秒で完全解・実装・検証完了。FIFO/LIFOの文字通り発火比較114,240小規模ステップと1,307,520個の発火回数に一致。親も同じC++を再実行。Q=200,000 の同一点最大投入・最後に巨大併合・互いに離れた巨大山の3種類は標準入出力込み0.130〜0.233秒、独立三角数式と全答照合。作問側別実装とも420,000クエリ一致。</p>
-<p class="small">既出調査：操作自体は古典的な数直線上の chip-firing。<a href="https://arxiv.org/abs/1708.04849">Galashinらの Root system chip-firing II</a> §6 は同じ重心・高々一穴の安定配置を pseudo-stabilization として扱い、静的な安定化の構造を論じる。<a href="https://www.arml2.com/arml_2018/public_power_contest/contest_archive/Fall_2018/ARMLPower_Fall_2018.pdf#page=2">ARML 2018</a>にも安定配置と発火回数の小問がある。本問は大きな投入の逐次更新と指定座標の個別発火回数を同時に処理する動的計算問題で、日英検索で同一の問題は確認されなかった（新規性の保証ではない）。</p>
-</article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+
+
+<details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small">検証：初見ソルバー131秒で完全解・実装・検証完了。FIFO/LIFOの文字通り発火比較114,240小規模ステップと1,307,520個の発火回数に一致。親も同じC++を再実行。Q=200,000 の同一点最大投入・最後に巨大併合・互いに離れた巨大山の3種類は標準入出力込み0.130〜0.233秒、独立三角数式と全答照合。作問側別実装とも420,000クエリ一致。</p><p class="small">既出調査：操作自体は古典的な数直線上の chip-firing。<a href="https://arxiv.org/abs/1708.04849">Galashinらの Root system chip-firing II</a> §6 は同じ重心・高々一穴の安定配置を pseudo-stabilization として扱い、静的な安定化の構造を論じる。<a href="https://www.arml2.com/arml_2018/public_power_contest/contest_archive/Fall_2018/ARMLPower_Fall_2018.pdf#page=2">ARML 2018</a>にも安定配置と発火回数の小問がある。本問は大きな投入の逐次更新と指定座標の個別発火回数を同時に処理する動的計算問題で、日英検索で同一の問題は確認されなかった（新規性の保証ではない）。</p><p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約131秒、2回目約72秒（核心発見約15秒、一般証明確定約29秒、実装・全例一致約50秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（72秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

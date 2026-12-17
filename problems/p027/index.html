@@ -12,7 +12,7 @@ S</pre><h3>出力</h3><p>答えを整数で出力してください。答えは�
 0001011</pre></div><div class="sample"><h4>出力</h4><pre>8</pre></div></div><p>A をずらさず、B を左に1、2、3文字ずらしたとき、順に <code>0011101</code>、<code>0100111</code>、<code>1010011</code> を得ます。この3本は互いを巡回シフトしたものなので、A と B を同時にずらして得るのは、どの場合も同じ7種類です。</p><p>差が4、5、6文字のときは A と B を交換して同じ結果を得られます。差が0の <code>0000000</code> を足すと、合計8種類です。</p>
 <h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>9
 001001001</pre></div><div class="sample"><h4>出力</h4><pre>4</pre></div></div><p>どれだけずらしても、先頭3文字を3回繰り返した形です。XORで得られる先頭3文字は <code>000</code>、<code>011</code>、<code>101</code>、<code>110</code> の4種類です。</p>
-<p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約311秒、2回目約277秒（核心候補約31秒（当初は誤答確率付き）、厳密な Las Vegas 証明確定約141秒、実装・全例一致約177秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（277秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>d 文字ずらして XOR する操作と r 文字ずらして XOR する操作は順番を交換でき、出力周期をまとめて求められる。同じ回転集合なら必ず同じ候補を拾うよう指紋を線形条件で絞り、等しい指紋だけ実ビット列を比較すれば厳密に数えられる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>差だけを見る</h3><p>元の文字列の最小巡回周期 n まで短縮してよい。出力もそのブロックの繰り返しになるため、種類数は変化しない。左回転を T、X<sub>d</sub> = S XOR T<sup>d</sup>S と書く。任意の出力は X<sub>d</sub> の回転である。d=0 は零列 1 個であり、d と n−d は同じ回転集合を持つ。よって 1 ≤ d ≤ ⌊n/2⌋ だけ考える。回転集合は一致するか、互いに素かのどちらかで、集合の大きさは最小周期 p<sub>d</sub> である。</p>
@@ -188,4 +188,4 @@ int main(){
 <p>検証：N≤15 の全 65,534 列、乱数 1,000 件、合成周期 500 件を直接全探索と照合（計 67,034 件、一致）。最大制約の乱数・単一点・合成周期などを実測し、最長約 0.98 秒（単一環境での観測値）。既約多項式も検証済み。独立監査では別の 320 例と、全ての非零差が同一軌道になる最大長 LFSR 列（長さ 2047、8191、131071）を確認。最後の例は約 0.47 秒で正答 131072。</p>
 <p>既出チェック：日英の公開問題を検索。<a href="https://codeforces.com/gym/106356/problems">BUET IUPC の XOR 巡回シフト問題</a>はシフト一つを固定列と XOR した辞書順最大の列を求める問題であり、本問の独立な二つのシフトによる種類数計数とは異なる。<a href="https://atcoder.jp/contests/abc150/tasks/abc150_f">ABC150 F</a>は巡回シフトと共通 XOR による一致検出で、目的が異なる。完全一致は検索範囲で確認できなかった（独創性を保証するものではない）。</p>
 <p>計測：新規 Astra persistent が問題文のみから解法・実装・検証を揃えるまで 311 秒。途中の実行環境再接続を含む。</p>
-</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約311秒、2回目約277秒（核心候補約31秒（当初は誤答確率付き）、厳密な Las Vegas 証明確定約141秒、実装・全例一致約177秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（277秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

@@ -29,7 +29,7 @@ U_M V_M W_M</pre><p>i 番目の道路は町 U_i, V_i を双方向に結び、維
 2 3 1
 3 4 1</pre></div><div class="sample"><h4>出力</h4><pre>8 8 16 0</pre></div></div>
 <p>町 4 から出る道路は 1 本だけなので、町 4 を分けると必ず一方が孤立します。町 3 を分ける場合は、町 1 と町 2 への道路を別の側につなげば、町 4 への道路はどちらにつないでも全町を結べます。4 通りについて費用は 4 ずつなので、町 3 の答えは 16 です。</p>
-<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心・証明約38秒、オーバーフロー修正後の実装・全例一致167.414秒、全検証171.529秒。第2試行：核心27〜47秒、証明47〜56秒、実装・全例一致約78秒、全検証約131秒（開始は秒精度、核心・証明は時刻区間）。核心の最短値は保守的に初回約38秒を採用。どちらも事前認識なしと申告。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>町をどう分けても、元のKruskal法が採用した道路はすべて残る。追加されるのは、分けた町の両側を初めて結ぶ道路1本だけなので、それ以前の道路が連結しない条件は「二つの道路を同じ側に置く」という等式の集まりになる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>共通の最小全域木</h3>
@@ -136,4 +136,4 @@ int main(){
 #endif
 </code></pre></details>
 <p class="small"><strong>検証：</strong> 初回58,894グラフ、第2試行33,475グラフ（2,050,060個の分割割当）を直接 Prim 法で比較。最大制約3形状ずつ全出力一致、最長0.345秒。親も100個の重み付きグラフで両実装と独立逐語解を照合。単純なパス逐次走査を用いる比較実装は長鎖・弦の最大形状で7秒を超えて中止、参照0.122秒。同一制約を維持。</p>
-<p class="small"><strong>既出調査：</strong> MSTの辺変更感度問題（<a href="https://atcoder.jp/contests/past202004-open/tasks/past202004_o?lang=ja">PAST 可変全域木</a>）は指定辺を含む最小全域木のコストを問う。<a href="https://atcoder.jp/contests/diverta2019/tasks/diverta2019_f">diverta 2019 F</a> は重みの割当を数える別問題。本問の頂点分割と割当全体の費用総和との同一出題は日英検索で確認できないが、新規性を保証するものではない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+<p class="small"><strong>既出調査：</strong> MSTの辺変更感度問題（<a href="https://atcoder.jp/contests/past202004-open/tasks/past202004_o?lang=ja">PAST 可変全域木</a>）は指定辺を含む最小全域木のコストを問う。<a href="https://atcoder.jp/contests/diverta2019/tasks/diverta2019_f">diverta 2019 F</a> は重みの割当を数える別問題。本問の頂点分割と割当全体の費用総和との同一出題は日英検索で確認できないが、新規性を保証するものではない。</p></details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心・証明約38秒、オーバーフロー修正後の実装・全例一致167.414秒、全検証171.529秒。第2試行：核心27〜47秒、証明47〜56秒、実装・全例一致約78秒、全検証約131秒（開始は秒精度、核心・証明は時刻区間）。核心の最短値は保守的に初回約38秒を採用。どちらも事前認識なしと申告。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

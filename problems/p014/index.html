@@ -24,7 +24,7 @@ T</pre><h3>出力</h3><p>最小操作回数を出力してください。不可�
 ()()
 (())</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div>
 <p>上下の文字列は異なりますが、どちらもすでに正しい括弧列です。</p>
-<p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約151秒、2回目約146秒（核心発見約99秒、一般証明確定約110秒、実装・全例一致約129秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（146秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>両行の残高が非負で、残りの総和も合うなら、未完了なのに行き詰まるのは両残高が0かつ残りに両方が開き括弧の列がない場合だけ。完成可能性を保つ中で最も左の列を選ぶのが最短になる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <p>残りの中で最も左にある、選んだ後も正しい括弧列を完成できる列を貪欲に選ぶ。単に現在の残高が非負になる列を選ぶのでは不十分であり、完成可能性を判定する条件を付け足す必要がある。</p>
@@ -112,4 +112,4 @@ int main() {
 #endif</code></pre></details>
 <p class="muted">検証：N=2,4,…,14で括弧の個数が同じ全二段の入力12,701,244件を、実際の上下同時の隣接交換による多始点BFSと照合して一致。別の4次元個数DPでもN=12〜38の525件を実際の解答実装と比較して一致。全サンプル、N=300,000の5ケースの実測も通過（最大約0.014秒）。64ビット整数が必要な逆順の例も独立に検証済み。gpt-6.3-astra / persistent、壁時計計測約151秒（テスト含む）。</p>
 <p class="muted">既出チェック：<a href="https://codeforces.com/problemset/problem/2224/C">CF2224C</a> は二段括弧列の同じ位置の上下を交換する可否・構成、<a href="https://atcoder.jp/contests/arc175/tasks/arc175_b">ARC175 B Parenthesis Arrangement</a> は単一括弧列の任意位置交換と反転を扱う。本問は上下の列を固定したまま隣接位置を共通に交換する最小化であり、検索範囲内で同一問題は見つからなかったが、完全な新規性は保証しない。</p>
-</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約151秒、2回目約146秒（核心発見約99秒、一般証明確定約110秒、実装・全例一致約129秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（146秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

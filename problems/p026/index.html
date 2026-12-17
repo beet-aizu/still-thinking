@@ -6,7 +6,7 @@
 <h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>8 7 9 27</pre></div><div class="sample"><h4>出力</h4><pre>3</pre></div></div><p>例1と比べて A と B の順だけを逆にしました。最初の切り捨ては <code>27 → 24 → 21 → 18</code> となります。2回目は <code>18 → 16 → 14 → 9</code>、3回目は <code>9 → 8 → 7 → 0</code> なので、今度は3回です。</p>
 <h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6 10 15 89</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div><p>最初は <code>89 → 84 → 80 → 75</code>、次は <code>75 → 72 → 70 → 60</code> です。60は6、10、15のどれの倍数でもあるので、そこで変化が止まります。</p>
 <h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6 10 15 60</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div><p>例3の最後の数から始めます。どの切り捨てでも60のままなので、数を変える操作は0回です。</p>
-<p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約465秒、2回目約295秒（核心発見約77秒、一般証明確定約135秒、実装・全例一致約245秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（295秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>一段降下する地点を並べると、二段降下の連続部分で節約できる手数は、隣り合う地点の偶奇が変わるかだけで決まる。二種類の剰余が同時に少ししか動かない間隔を選べば、地点を一つずつ調べずに数えられる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <p>1回の操作量を数える代わりに、「C の倍数を1段下がるか2段下がるか」を考える。2段下がる箇所の連続区間の長さだけで答えが決まるので、それを剰余の規則性を利用して高速に処理する。</p>
@@ -283,5 +283,5 @@ int main() {
 }
 #endif
 </code></pre></details></details>
-<p class="small">検証：盲検ソルバー465秒で完全解・実装・検証が揃った。C=2..24、1≤A,B&lt;C、X=0..576 の2,494,948入力で文字通りの逐次計算と両高速分岐を強制して一致。さらに最大2200万段の逐次比較を含む5,112入力で一致（親も再コンパイル・実行）。作問側別Pythonの1,396入力も実バイナリと一致。分岐境界・最大制約を含む8ケースの実測0.00057〜1.00522秒、最大RSS120,076 KiB。</p>
-<p class="small">既出調査：<a href="https://codeforces.com/gym/106430/problems">CF Gym 106430 の丸め問題</a> は倍数への近い丸めと選択する操作の最短化。標準的な floor sum・剰余和の計算も関連するが、こちらは固定の3回の切り捨てを繰り返し、降下量の連続部分の偶奇を数える。日英検索で同一の競プロ問題は確認されなかった（新規性の保証ではない）。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+
+<details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small">検証：盲検ソルバー465秒で完全解・実装・検証が揃った。C=2..24、1≤A,B&lt;C、X=0..576 の2,494,948入力で文字通りの逐次計算と両高速分岐を強制して一致。さらに最大2200万段の逐次比較を含む5,112入力で一致（親も再コンパイル・実行）。作問側別Pythonの1,396入力も実バイナリと一致。分岐境界・最大制約を含む8ケースの実測0.00057〜1.00522秒、最大RSS120,076 KiB。</p><p class="small">既出調査：<a href="https://codeforces.com/gym/106430/problems">CF Gym 106430 の丸め問題</a> は倍数への近い丸めと選択する操作の最短化。標準的な floor sum・剰余和の計算も関連するが、こちらは固定の3回の切り捨てを繰り返し、降下量の連続部分の偶奇を数える。日英検索で同一の競プロ問題は確認されなかった（新規性の保証ではない）。</p><p class="small timing-retest"><strong>独立再計測（2026-12-16、制約変更なし）。</strong> 初回の検証完了まで約465秒、2回目約295秒（核心発見約77秒、一般証明確定約135秒、実装・全例一致約245秒）。初回の核心時刻は未記録のため、一覧の順位は従来と同じ検証完了時間の短い方（295秒）。ソルバー自身の申告では開始時に本問の過去情報を認識していない。独立した小規模比較・最大制約検証・全例照合済み。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

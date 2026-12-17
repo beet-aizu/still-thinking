@@ -37,7 +37,7 @@ u_{N-1} v_{N-1} c_{N-1}</pre><p>各道の両端を u_i,v_i で表し、町の番
 <p>最初から最大次数は町 1 の 3 で、その道はすべて青です。赤い道 (5,6) が残っていますが、最初の操作から行えません。</p>
 <h3>入出力例 5</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>1</pre></div><div class="sample"><h4>出力</h4><pre>Yes</pre></div></div>
 <p>赤い道が一本もないので、最初から目標を満たしています。</p>
-<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心・証明33.966秒、実装・全例一致69.613秒、検証完了103.979秒。第2試行：核心37.034秒、証明49.996秒、実装・全例一致76.877秒、検証完了137.090秒。いずれも事前認識なしと申告。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>削除の全順序を決めなくてよい。赤辺に「最大次数の段」と「削除を担当する端点」を付ける。各段で頂点の担当辺がその頂点の最初の削除になればよく、木の上ではこの局所的な順序制約が必ず両立する。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>三段の静的な割当へ</h3><p>初期の最大次数を D、青辺だけの最大次数を B とする。最大次数は減ることしかなく、B を下回らない。最大次数 D−t での操作を第 t 段 (0≤t≤D−B≤2) と呼ぶ。各赤辺に削除する段と、操作で選ぶ町（担当頂点）を割り当てる。担当頂点から相手へ辺を向ける。</p><p>頂点 u の初期次数を d(u)、第 t 段より前に消える接続辺の本数を h_t(u) とする。条件は二つ。</p><ol><li>すべての頂点 u と段 t で d(u)−h_t(u) ≤ D−t。</li><li>頂点 u が各段で担当する辺は高々1本。それを持つなら条件1が等号で成立する。</li></ol><p>実際の操作からこの条件を満たす割当が得られる。同じ段に接続辺を一本消した時点で次数は最大次数より小さくなるので、担当辺はその頂点では最初でなければならない。</p>
@@ -123,4 +123,4 @@ int main(){
 #endif
 </code></pre>
 <p>両盲検とも N≤6 の全ラベル付き木・全彩色の合法41,540件を逐語DFSと比較、最大3形状に合格（第1試行最大0.063秒、第2試行最大0.102秒）。作問側で625,045件と最大7形状、別途223ランダム小規模の逐語DFSでも両解が一致。最大次数差2は段数を限定するための約束で、一般のグラフへの高速解がないことを主張するものではない。次数100,001の入力も確認済み。</p>
-<p class="small">類題確認：<a href="https://atcoder.jp/contests/arc233/tasks/arc233_c">ARC233 C Equal Degree Deletion</a> は現在次数が等しい両端の辺を消せる部分木の計数。本問は片端が全体最大であり、青い辺は残したまま固定赤辺の全削除の可否を判定するので別の規則・問いである。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+<p class="small">類題確認：<a href="https://atcoder.jp/contests/arc233/tasks/arc233_c">ARC233 C Equal Degree Deletion</a> は現在次数が等しい両端の辺を消せる部分木の計数。本問は片端が全体最大であり、青い辺は残したまま固定赤辺の全削除の可否を判定するので別の規則・問いである。</p></details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心・証明33.966秒、実装・全例一致69.613秒、検証完了103.979秒。第2試行：核心37.034秒、証明49.996秒、実装・全例一致76.877秒、検証完了137.090秒。いずれも事前認識なしと申告。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

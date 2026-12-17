@@ -24,7 +24,7 @@ A_N B_N</pre><p>A<sub>i</sub> はある点から最も近い点までの距離�
 <h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
 7 7
 7 7</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div><p>二点は距離7離れ、左端は0なので {0,7} だけです。同じ記録の交換は別の座標集合になりません。</p>
-<p class="small timing-retest">1回の新規独立試行：核心約27.534秒、証明約51.145秒、実装・全例一致72.369秒、検証完了98.963秒。開始時の過去情報認識なしと申告。計測後に例の説明と例4を追加。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>最遠距離が分かると各点の座標は左右対称な二択に絞れます。両端から内側に向かって置くと、最近距離をまだ満たしていない可能性があるのは左右の最新点だけ。しかも一方は常に最新の深さなので、二つの端点を記憶するつもりの DP が一添字と二ビットに縮みます。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>最遠距離は折り返した座標</h3><p>D=max B<sub>i</sub> は座標の最大値です。両端 0,D に置く点は必ず二つあり、D−B を深さ x とすると、その点の可能な座標は x または D−x。従って 2x&gt;D、同じ深さが3点以上、中央に2点以上、深さ0がちょうど2点でない記録は不可能です。</p>
@@ -97,4 +97,4 @@ int main(){
 </code></pre>
 <p class="small"><strong>検証：</strong> 独立ソルバーは小さい座標集合からの有効7,027件と不成立25,110件（合計32,137件）を直接照合。N=4000の密配置・独立選択多数・片側中心の3形状、最大0.050秒。親は D≤12 の座標全列挙から抜粋した700件（不正な最近距離の変形を含む）を再検算。全掲載例も一致。</p>
 <p class="small"><strong>既出調査：</strong> <a href="https://archive.dimacs.rutgers.edu/TechnicalReports/abstracts/2002/2002-37.html">Turnpike problem</a> は対距離の多重集合から配置を復元する。本問の情報は各点の最近・最遠距離のペアのみで、端からの未知の左右割当と最近距離の等号判定が中心。自作 #023 の固定木上の遠距離観測や #033 の固定二列マージとも異なる。日英検索で同一問題を確認できなかったが、新規性を保証しない。</p>
-</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest">1回の新規独立試行：核心約27.534秒、証明約51.145秒、実装・全例一致72.369秒、検証完了98.963秒。開始時の過去情報認識なしと申告。計測後に例の説明と例4を追加。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

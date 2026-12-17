@@ -41,7 +41,7 @@ C_(N-1) D_(N-1)</pre><p>赤い道が町 Aᵢ と町 Bᵢ を、青い道が町 C
 5 2
 2 6
 1 6</pre></div><div class="sample"><h4>出力</h4><pre>0</pre></div></div><p>最初の候補は青い木の端の1,4,5です。1からだと次に赤い道でつながる2,3,6のどれを選んでも未訪問の青い木を分断します。4からだと次は2に限られますが町5が孤立します。5から始めて次に3を訪れると町4が孤立します。</p>
-<p class="small timing-retest"><strong>同一版の新規独立2試行。</strong> 初回：核心160.802秒、証明195.060秒、実装と全例一致229.455秒、検証完了261.056秒。第2試行：核心83.617秒、証明121.367秒、実装と全例一致174.134秒、検証完了197.608秒。いずれも過去情報認識なしと申告。初回の O(N log N) 解とは異なる第2試行の線形解を掲載。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>両方の木で内部にある町を取り除くと、始点側の赤い枝と終点側の青い枝が残る全頂点を覆う必要があります。この枝の選択に二通りあるなら、両木で同じ二分割を作る次数2の頂点に限られ、その一か所で残りの選択が決まるため、全始終点を調べる代わりに高々2回だけ閉路を検査すれば足ります。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>始終点を固定したとき</h3><p>始点 s から赤木の辺を外向きに、終点 t に向けて青木の辺を内向きにします。訪問順に要求されるのは、赤木では親が子より先、青木では子が親より先となることです。つまり二つの有向木の合併に閉路がないことが必要十分。始点は青木の葉、終点は赤木の葉でなければなりません。</p>
@@ -175,4 +175,4 @@ int main(){
 </code></pre>
 <p class="small"><strong>検証：</strong> 初回21,491組・最大4形状、第2試行は N≤6 全ラベル付き木の順序対と N=7〜12 の追加12,000件、合計1,707,507件の直接部分集合比較、最大3形状。第2解の実測最長0.159秒、約68,296 KiB。親の独立部分集合検算250件と二実装の乱択300件も一致。全4例照合済み。</p>
 <p class="small"><strong>既出調査：</strong> <a href="https://atcoder.jp/contests/abc251/tasks/abc251_f">ABC251 F Two Spanning Trees</a> は単一グラフから条件付きの二全域木を構成する問題。こちらは既に二木が与えられ、その異なる根の組の全可否を数える。一般的な st-numbering は一つのグラフで前後近傍を選ぶ設定で、本問の二木の枝被覆条件とは異なる。日英で同一問題を確認できず、新規性の完全保証はしない。</p>
-</details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>同一版の新規独立2試行。</strong> 初回：核心160.802秒、証明195.060秒、実装と全例一致229.455秒、検証完了261.056秒。第2試行：核心83.617秒、証明121.367秒、実装と全例一致174.134秒、検証完了197.608秒。いずれも過去情報認識なしと申告。初回の O(N log N) 解とは異なる第2試行の線形解を掲載。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

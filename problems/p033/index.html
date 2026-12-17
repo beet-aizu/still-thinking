@@ -15,7 +15,7 @@ X₁ X₂ … Xₙ</pre><h3>出力</h3><p>答えを 998244353 で割った余り
 <p>連続した 3 個の石のうち、隣り合う 2 個を選んで外へ広げようとすると、一方の端に別の石があります。間隔が 3 の石のペアもないため、何も動かせません。</p>
 <h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
 -999999999999 -1000000000000</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
-<p>負の座標が大きい側から入力されていますが、初めの 2 個の石は隣り合っています。外側へ一度広げると、座標は <code>−1000000000001</code> と <code>−999999999998</code> になります。座標の制約は初めの配置に対するもので、操作後の座標を制限しません。</p><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回は正しい核心・証明約79秒（暫定核心を訂正）、実装・全例一致約104秒、検証完了125.198秒。第2試行は正しい核心・証明約80秒、実装・全例一致約108秒、検証完了129.946秒。両試行とも過去情報を認識していないと申告。</p>
+<p>負の座標が大きい側から入力されていますが、初めの 2 個の石は隣り合っています。外側へ一度広げると、座標は <code>−1000000000001</code> と <code>−999999999998</code> になります。座標の制約は初めの配置に対するもので、操作後の座標を制限しません。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>左から i 番目の石の座標から 2i を引くと、操作は差1の隣接二値の交換に変わる。偶数列と奇数列の許されるマージ全体が連結することを示せば、到達可能な配置を二次元DPで数えられる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>座標を補正する</h3><p>石を左から x₁,…,xₙ とし、uᵢ=xᵢ−2i と置く。石の座標が厳密に昇順である条件は uᵢ≤uᵢ₊₁+1 と同値。この条件を満たす列を合法と呼ぶ。</p>
@@ -73,4 +73,4 @@ int main(){
     cout&lt;&lt;solve(x)&lt;&lt;&#x27;\n&#x27;;
 }
 #endif
-</code></pre></details></details><p class="small">検証：作問側35,266件、独立第1試行16,383件（14座標の全非空配置）、独立第2試行32,767件（15座標の全非空配置）の逐語BFS、全3例と最大3形状以上で一致。</p><p class="small">既出・関連研究：局所操作自体は既知の物理モデル pair-hopping（<a href="https://arxiv.org/abs/2109.00548">Moudgalya ら、§6.1</a>）。<a href="https://arxiv.org/html/2606.06653v1#A3">2026年の関連論文</a> Appendix C.3 は最大成分の二文字置換と二項係数を扱う。本問は任意の疎配置から座標範囲によらず個別成分サイズを数える競技プログラミング版で、操作や特殊な場合の発想の新規性は主張しない。確認した日英文献・問題では同じ一般入力の多項式時間解法を確認できなかったが、網羅的保証ではない。</p></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</code></pre></details></details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small">検証：作問側35,266件、独立第1試行16,383件（14座標の全非空配置）、独立第2試行32,767件（15座標の全非空配置）の逐語BFS、全3例と最大3形状以上で一致。</p><p class="small">既出・関連研究：局所操作自体は既知の物理モデル pair-hopping（<a href="https://arxiv.org/abs/2109.00548">Moudgalya ら、§6.1</a>）。<a href="https://arxiv.org/html/2606.06653v1#A3">2026年の関連論文</a> Appendix C.3 は最大成分の二文字置換と二項係数を扱う。本問は任意の疎配置から座標範囲によらず個別成分サイズを数える競技プログラミング版で、操作や特殊な場合の発想の新規性は主張しない。確認した日英文献・問題では同じ一般入力の多項式時間解法を確認できなかったが、網羅的保証ではない。</p><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回は正しい核心・証明約79秒（暫定核心を訂正）、実装・全例一致約104秒、検証完了125.198秒。第2試行は正しい核心・証明約80秒、実装・全例一致約108秒、検証完了129.946秒。両試行とも過去情報を認識していないと申告。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

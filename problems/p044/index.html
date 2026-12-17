@@ -29,7 +29,7 @@ T</pre><h3>出力</h3><p>最小操作回数を出力せよ。不可能ならば 
 101
 010</pre></div><div class="sample"><h4>出力</h4><pre>-1</pre></div></div>
 <p>どの操作も 1 の個数を変えませんが、初めは 2 個、目標では 1 個です。</p>
-<p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心・証明76.187秒、実装・全例92.536秒、検証完了111.910秒。第2試行：核心30.228秒、証明43.085秒、実装・全例62.256秒、検証完了87.184秒。 いずれも事前認識なしと申告。</p>
+
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>すれ違う必要のある 1 と 0 を辺で結ぶと、1回の操作は一つの頂点で辺をまとめて覆うことに対応する。最小頂点被覆で選んだ 1 を右から、0 を左から動かせば本当に各文字1回で済む。答えは最大マッチングであり、辺が単調な区間なので貪欲に数えられる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>必要なすれ違いだけを考える</h3><p>同じ文字同士は順序が変わらないため、それぞれ左から0始まりで番号をつける。1の個数が違えば不可能。i 番目の1より左にある0の個数を、S では L_i、T では R_i とする。1 は右にしか移動できないため L_i&gt;R_i なら不可能。</p>
@@ -61,4 +61,4 @@ int main(){
 }
 </code></pre>
 <p>初回ソルバーの独立逐語BFSは長さ1〜11の全5,592,404組、最大5形状で一致。第2試行は長さ1〜10の全1,398,100組、最大4形状で一致（各0.005秒未満）。 作問側でも全1,400,300組と最大7形状を確認。明示的な必要交換表は最大100億マスで、1マス1ビットでも約1.25GBになる。一方、帰着後の単純な空き列走査やビット集合も実測では通る。核心は高速化だけでなく帰着の正当性なので制約を維持した。</p>
-<p class="small">類題確認：<a href="https://codeforces.com/contest/2061/problem/F1">CF 2061F1 Kevin and Binary String</a> は両方向に極大ブロックを交換する別の操作。<a href="https://qoj.ac/download.php?id=10524&amp;type=statement">ICPC Tokyo 2014 Bit String Reordering</a> は隣接1対ずつの交換。いずれも本問とは操作が異なる。既出がないことの保証ではない。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+<p class="small">類題確認：<a href="https://codeforces.com/contest/2061/problem/F1">CF 2061F1 Kevin and Binary String</a> は両方向に極大ブロックを交換する別の操作。<a href="https://qoj.ac/download.php?id=10524&amp;type=statement">ICPC Tokyo 2014 Bit String Reordering</a> は隣接1対ずつの交換。いずれも本問とは操作が異なる。既出がないことの保証ではない。</p></details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回：核心・証明76.187秒、実装・全例92.536秒、検証完了111.910秒。第2試行：核心30.228秒、証明43.085秒、実装・全例62.256秒、検証完了87.184秒。 いずれも事前認識なしと申告。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
