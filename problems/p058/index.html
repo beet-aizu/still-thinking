@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>最短の敷き直し | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p058" data-seconds="121" data-core-seconds="48.127" data-core-trials="2"><div class="meta"><a class="number permalink" href="#p058">#058</a><span>2026-12-17</span><span class="time">2分01秒</span></div><h2 class="problem-title">最短の敷き直し</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>最短の敷き直し | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p058" data-seconds="121" data-core-seconds="48.127" data-core-trials="2"><div class="meta"><a class="number permalink" href="#p058">#058</a><span>2026-12-17</span><span class="time">2分01秒</span></div><p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p><h2 class="problem-title">最短の敷き直し</h2>
 <p>4 行 N 列の長方形の床が、1×2 のドミノで隙間なく敷き詰められています。1回の操作で、縦置きのドミノ二枚が並んで覆っている 2×2 の正方形を、横置きのドミノ二枚で敷き直せます。逆に、横置き二枚を縦置き二枚に敷き直すこともできます。</p>
 <p>すべてのドミノを横置きにしたいです。必要な操作回数の最小値を K とします。</p><p>ちょうど K 回で目標に達する手順の中で、途中に縦置きになっているドミノの枚数の最大値をできるだけ小さくしてください。最初の配置と最後の配置も最大値を取る対象に含めます。</p>
 <h3>制約</h3><ul><li>2 ≤ N ≤ 200000。N は偶数。</li><li>入力は床の正しい敷き詰めを表す。</li><li>実行時間制限3秒、メモリ512 MiB。</li></ul>
@@ -29,6 +29,11 @@ DRLDDRLD
 URLUURLU
 RLRLRLRL
 RLRLRLRL</pre></div><div class="sample"><h4>出力</h4><pre>6 6</pre></div></div><p>上二行を、左の4列と右の4列に分けて考えると、どちらも例3と同じ手順で敷き直せます。元の上端の横置きを取り除く2回と、上端に目標の横置き四枚を作る4回は別々に必要です。4〜5列目の縦置き二枚から横置きを作ることもできますが、これは目標にない横置きを作る操作なので、最短6回に含められません。最短手順の最初の操作では、縦置きが4枚から6枚に増えます。</p>
+<h3>入出力例 5</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4
+DRLD
+UDDU
+DUUD
+URLU</pre></div><div class="sample"><h4>出力</h4><pre>7 6</pre></div></div><p>今度は4行すべてを使います。操作する2×2の正方形の左上を順に (2,2)、(1,2)、(1,1)、(1,3)、(3,2)、(3,1)、(3,3) と選べば、縦置き枚数は 6→4→6→4→2→4→2→0 と変わります。最初は中央の正方形以外を敷き直せず、これに加えて最初の上下端の横置きを取り除く2回と、目標の横置き8枚を作る4回が必要です。初期の6枚を超えない7回の手順を作れるので、答えは 7 6 です。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>どの配置からでも、最短手順のまま縦ドミノを初期の枚数より2枚を超えて増やさずに済む。初手で最短距離を縮めつつ縦ドミノを減らせるかどうかが、ピークの答えを決める。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <p><strong>切れ目ごとに独立な下界。</strong> 列 j と j+1 の間をまたぐ横ドミノが存在する行を、上からビット0〜3として整数 mⱼ に表します。端の m₀,mₙ は0です。列の左右のマスクは重複せず、残りのマスを縦に敷き詰められなければなりません。この条件から、0からたどれるマスクは0,3,6,9,12,15だけです。隣接可能なマスクの組は 0–0, 0–3, 0–9, 0–12, 0–15, 3–12, 6–9 とその逆です。</p>

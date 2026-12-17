@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>まとめてすれ違う | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><p class="muted">「未完答」は、Astra がこの試行で掲載の入力上限に対応する完全解を得られなかったという意味です。上限は探索時の設定です。人類にとって未解決であること、難易度、上限を満たす解法の存在は保証しません。</p><article class="problem" id="u016"><div class="meta"><a class="number permalink" href="#u016">#u016</a><span>2026-12-17</span><span class="time">未完答（接続中断）</span></div><h2 class="problem-title">まとめてすれ違う</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>まとめてすれ違う | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><p class="muted">「未完答」は、Astra がこの試行で掲載の入力上限に対応する完全解を得られなかったという意味です。上限は探索時の設定です。人類にとって未解決であること、難易度、上限を満たす解法の存在は保証しません。</p><article class="problem" id="u016"><div class="meta"><a class="number permalink" href="#u016">#u016</a><span>2026-12-17</span><span class="time">未完答（接続中断）</span></div><p class="muted">探索は掲載サンプル改訂前の問題文で実施しました。</p><h2 class="problem-title">まとめてすれ違う</h2>
 <p>長さ N の0と1の列 S があります。正の整数 a,b を選び、連続する a 個の1のすぐ後に連続する b 個の0が並ぶ部分を、b 個の0の後に a 個の1が並ぶ形に変えられます。例えば a=2,b=3 の操作は <code>11000</code> を <code>00011</code> に変えます。同じ文字のまとまりの一部だけを選んでも構いません。</p><p>この1回の操作の費用は K+max(a,b) です。S をちょうど T に変えるための費用の合計の最小値を求めてください。不可能な場合は -1 を出力してください。</p>
 <h3>制約</h3><ul><li>2 ≤ N ≤ 120</li><li>1 ≤ K ≤ 10⁶</li><li>S,T は長さ N の0,1列で、1の個数が等しい。</li><li>実行時間制限5秒、メモリ256 MiB。</li></ul><h3>入力</h3><pre>N K
 S
@@ -16,6 +16,12 @@ T</pre><h3>出力</h3><p>答えを1行に出力してください。</p>
 <h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 4
 1001
 0110</pre></div><div class="sample"><h4>出力</h4><pre>-1</pre></div></div><p>右端の1を左へ動かす必要があるが、この操作では1は右にしか進まない。</p>
+<h3>入出力例 5</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6 1
+101000
+000101</pre></div><div class="sample"><h4>出力</h4><pre>7</pre></div></div><p>101000 → 011000 → 000110 → 000101 とすれば費用は2+3+2=7です。2回で行うなら101000 → 100001 → 000101 のみで、費用は4+4=8です。3回の費用を6にするには全て1対1ですが、必要なすれ違いは6組あります。4回以上なら8以上です。</p>
+<h3>入出力例 6</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6 3
+101000
+000101</pre></div><div class="sample"><h4>出力</h4><pre>12</pre></div></div><p>直前の例からKだけを3にしました。今度は101000 → 100001 → 000101 の2回が6+6=12で最小です。3回なら1対1ばかりでは足りず、少なくとも4+4+5=13、4回以上は16以上です。</p>
 <details><summary>部分結果・詰まった点（ネタバレ）</summary>
 <h3>すれ違いを長方形で表す</h3><p>左から i 番目の1より前にある0の数を初期列で Lᵢ、目標列で Rᵢ とする。Lᵢ&gt;Rᵢ なら不可能。それ以外なら単位交換だけでも到達できる。必要なすれ違いを行 i の列 Lᵢ,…,Rᵢ−1 のセルとすると、各行の左右端が単調な図形になる。a 個の1と b 個の0を一度に交換する操作は a×b の長方形を一つ取り除くことに対応する。合法な操作列はこれらのセルを重複なく長方形に分割し、その費用は各長方形の K+max(a,b) の和になる。</p>
 <h3>直線で再帰的に分割するDPは不十分</h3><p>N=14,K=1,S=11101100110000,T=00100100110111 を考える。L=(0,0,0,1,1,3,3)、R=(2,4,6,6,7,7,7)。初期から次の操作列が得られる（各行は操作後の列）。</p>

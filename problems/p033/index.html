@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>つめて、ひらいて | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p033" data-seconds="125"><div class="meta"><a class="number permalink" href="#p033">#033</a><span>2026-12-16</span><span class="time">約 2m 05s · Astra persistent（2試行の最短）</span></div>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>つめて、ひらいて | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p033" data-seconds="125"><div class="meta"><a class="number permalink" href="#p033">#033</a><span>2026-12-16</span><span class="time">旧制約で計測 · 約 2m 05s · Astra persistent（2試行の最短）</span></div>
 <p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p>
 <h2 class="problem-title">つめて、ひらいて</h2>
 <p>数直線上の整数座標に石が N 個置かれています。一つの座標に置ける石は高々 1 個です。</p><p>1 回の操作では、連続する 4 個の整数座標を選びます。つぎのどちらかなら、その 4 座標の石の有無をすべて入れ替えます。</p><ul><li>両端だけに石があり、内側の 2 座標が空いている。</li><li>内側の 2 座標だけに石があり、両端が空いている。</li></ul><p>他の座標は変えません。操作を 0 回以上行って得られる石の位置の集合は何通りですか。998244353 で割った余りを求めてください。</p>
-<h3>制約</h3><ul><li>1 ≤ N ≤ 6000</li><li>−10¹² ≤ Xᵢ ≤ 10¹²</li><li>初めの座標 Xᵢ は互いに異なる整数。</li></ul><h3>入力</h3><pre>N
+<h3>制約</h3><ul><li>1 ≤ N ≤ 6000</li><li>−10⁵ ≤ Xᵢ ≤ 10⁵</li><li>初めの座標 Xᵢ は互いに異なる整数。</li><li>実行時間・メモリ上限：確認できた原問題文では未設定。</li></ul><h3>入力</h3><pre>N
 X₁ X₂ … Xₙ</pre><h3>出力</h3><p>答えを 998244353 で割った余りを 1 行に出力。</p><h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3
 2 5 8</pre></div><div class="sample"><h4>出力</h4><pre>3</pre></div></div>
 <p>座標 2〜5 を選ぶと {3,4,8}、座標 5〜8 を選ぶと {2,6,7} になります。どちらからも次にできるのは元に戻す操作だけです。最初の {2,5,8} も含めて 3 通りです。</p>
@@ -14,8 +14,8 @@ X₁ X₂ … Xₙ</pre><h3>出力</h3><p>答えを 998244353 で割った余り
 4 5 6</pre></div><div class="sample"><h4>出力</h4><pre>1</pre></div></div>
 <p>連続した 3 個の石のうち、隣り合う 2 個を選んで外へ広げようとすると、一方の端に別の石があります。間隔が 3 の石のペアもないため、何も動かせません。</p>
 <h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>2
--999999999999 -1000000000000</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
-<p>負の座標が大きい側から入力されていますが、初めの 2 個の石は隣り合っています。外側へ一度広げると、座標は <code>−1000000000001</code> と <code>−999999999998</code> になります。座標の制約は初めの配置に対するもので、操作後の座標を制限しません。</p>
+-99999 -100000</pre></div><div class="sample"><h4>出力</h4><pre>2</pre></div></div>
+<p>負の座標が大きい側から入力されていますが、初めの 2 個の石は隣り合っています。外側へ一度広げると、座標は <code>−100001</code> と <code>−99998</code> になります。座標の制約は初めの配置に対するもので、操作後の座標を制限しません。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>左から i 番目の石の座標から 2i を引くと、操作は差1の隣接二値の交換に変わる。偶数列と奇数列の許されるマージ全体が連結することを示せば、到達可能な配置を二次元DPで数えられる。</p></details>
 <details><summary>解説（ネタバレ）</summary>
 <h3>座標を補正する</h3><p>石を左から x₁,…,xₙ とし、uᵢ=xᵢ−2i と置く。石の座標が厳密に昇順である条件は uᵢ≤uᵢ₊₁+1 と同値。この条件を満たす列を合法と呼ぶ。</p>
@@ -31,17 +31,17 @@ X₁ X₂ … Xₙ</pre><h3>出力</h3><p>答えを 998244353 で割った余り
 <h3>数え上げ</h3>
 <p>各要素について、元の列でその要素より前にあった交換不能な反対列要素のうち、最後の番号を need とする。マージ時に need 個以上反対列要素を使用済みでなければ置けない。すべての要素でこれを課すと交換不能な組の順序が保たれる。上限を別途明示する必要はない（反対側の need が制限する）。</p>
 <p>DP の状態は (使用済み E 個数 i, 使用済み O 個数 j, 末尾の種類)。新しい要素を置くたびに need の下限と直前からの下降幅≤1 を判定する。証明から数え上げるマージはすべて到達可能であり、同じ補正値の列が同じマージを表すため重複もしない。元の座標は uᵢ+2i として一意に復元できる。</p>
-<p>ソート O(N log N)、need 計算とマージ DP は O(N²) 時間、行のローリングで O(N) 追加領域。座標値は64ビット。</p>
+<p>ソート O(N log N)、need 計算とマージ DP は O(N²) 時間、行のローリングで O(N) 追加領域。現行の座標範囲では補正値とその差も符号付き32ビット整数に収まる。</p>
 <details><summary>参考実装（C++17）</summary><pre><code>#include &lt;bits/stdc++.h&gt;
 using namespace std;
-using ll=long long;
+using Coord=int;
 constexpr int MOD=998244353;
-struct Token {ll v; int pos, need;};
-int solve(vector&lt;ll&gt; x) {
+struct Token {Coord v; int pos, need;};
+int solve(vector&lt;Coord&gt; x) {
     sort(x.begin(),x.end());
     vector&lt;Token&gt; a(1), b(1);
     for(int i=0; i&lt;(int)x.size(); ++i) {
-        ll y=x[i]-2LL*i;
+        Coord y=x[i]-2*i;
         auto &amp;same=(y%2 ? b:a), &amp;opp=(y%2 ? a:b);
         int k=(int)opp.size()-1;
         while(k&gt;0 &amp;&amp; abs(y-opp[k].v)==1) --k;
@@ -69,8 +69,8 @@ int solve(vector&lt;ll&gt; x) {
 #ifndef TEST
 int main(){
     ios::sync_with_stdio(false);cin.tie(nullptr);
-    int n; cin&gt;&gt;n; vector&lt;ll&gt; x(n); for(auto &amp;v:x)cin&gt;&gt;v;
+    int n; cin&gt;&gt;n; vector&lt;Coord&gt; x(n); for(auto &amp;v:x)cin&gt;&gt;v;
     cout&lt;&lt;solve(x)&lt;&lt;&#x27;\n&#x27;;
 }
 #endif
-</code></pre></details></details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small">検証：作問側35,266件、独立第1試行16,383件（14座標の全非空配置）、独立第2試行32,767件（15座標の全非空配置）の逐語BFS、全3例と最大3形状以上で一致。</p><p class="small">既出・関連研究：局所操作自体は既知の物理モデル pair-hopping（<a href="https://arxiv.org/abs/2109.00548">Moudgalya ら、§6.1</a>）。<a href="https://arxiv.org/html/2606.06653v1#A3">2026年の関連論文</a> Appendix C.3 は最大成分の二文字置換と二項係数を扱う。本問は任意の疎配置から座標範囲によらず個別成分サイズを数える競技プログラミング版で、操作や特殊な場合の発想の新規性は主張しない。確認した日英文献・問題では同じ一般入力の多項式時間解法を確認できなかったが、網羅的保証ではない。</p><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回は正しい核心・証明約79秒（暫定核心を訂正）、実装・全例一致約104秒、検証完了125.198秒。第2試行は正しい核心・証明約80秒、実装・全例一致約108秒、検証完了129.946秒。両試行とも過去情報を認識していないと申告。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>
+</code></pre></details></details><details class="measurement-details"><summary>計測・改訂・検証の詳細（ネタバレ）</summary><p class="small">検証：作問側35,266件、独立第1試行16,383件（14座標の全非空配置）、独立第2試行32,767件（15座標の全非空配置）の逐語BFS、全3例と最大3形状以上で一致。</p><p class="small">既出・関連研究：局所操作自体は既知の物理モデル pair-hopping（<a href="https://arxiv.org/abs/2109.00548">Moudgalya ら、§6.1</a>）。<a href="https://arxiv.org/html/2606.06653v1#A3">2026年の関連論文</a> Appendix C.3 は最大成分の二文字置換と二項係数を扱う。本問は任意の疎配置から座標範囲によらず個別成分サイズを数える競技プログラミング版で、操作や特殊な場合の発想の新規性は主張しない。確認した日英文献・問題では同じ一般入力の多項式時間解法を確認できなかったが、網羅的保証ではない。</p><p class="small timing-retest"><strong>同一制約の独立2試行。</strong> 初回は正しい核心・証明約79秒（暫定核心を訂正）、実装・全例一致約104秒、検証完了125.198秒。第2試行は正しい核心・証明約80秒、実装・全例一致約108秒、検証完了129.946秒。両試行とも過去情報を認識していないと申告。</p><p class="revision"><strong>2026-12-17：座標上限を改訂。</strong> 初版では −10¹² ≤ Xᵢ ≤ 10¹²、改訂版は −10⁵ ≤ Xᵢ ≤ 10⁵。N≤6000 は維持。既存の計測は旧制約のまま保全する。補正値 uᵢ=xᵢ−2i の異なる値を順に並べ、最小値を元の偶奇と一致する0または1に移す。連続する異値の差 g を min(g,2+(g mod 2)) に置き換えても、大小・同値・差1・偶奇がすべて保たれる。全操作列の合法性が双方向に保たれ、復元座標は[0,5N)に収まるので問題の構造は同じ。6000石の交互配置では到達数が二項係数 C(6000,3000) になる。座標を縮小しても配置列挙は不可能で、座標ごとの単純集約では順位間の相関を落とす。新しい32ビット版は境界・逐語BFSを含む8,195件の照合で一致。</p></details></article><footer>still-thinking. · <a href="https://github.com/beet-aizu/still-thinking">GitHub</a></footer></main></body></html>

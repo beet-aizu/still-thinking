@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>二人組と三人組 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><p class="muted">「未完答」は、Astra がこの試行で掲載の入力上限に対応する完全解を得られなかったという意味です。上限は探索時の設定です。人類にとって未解決であること、難易度、上限を満たす解法の存在は保証しません。</p><article class="problem" id="u011"><div class="meta"><a class="number permalink" href="#u011">#u011</a><span>2026-12-17</span><span class="time">実用解候補あり・最悪時の評価未確定</span></div><h2 class="problem-title">二人組と三人組</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>二人組と三人組 | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><p class="muted">「未完答」は、Astra がこの試行で掲載の入力上限に対応する完全解を得られなかったという意味です。上限は探索時の設定です。人類にとって未解決であること、難易度、上限を満たす解法の存在は保証しません。</p><article class="problem" id="u011"><div class="meta"><a class="number permalink" href="#u011">#u011</a><span>2026-12-17</span><span class="time">実用解候補あり・最悪時の評価未確定</span></div><p class="muted">探索は掲載サンプル改訂前の問題文で実施しました。</p><h2 class="problem-title">二人組と三人組</h2>
 <p>N 個の町を結ぶ道路が N−1 本あり、町と道路のつながりは木です。各町から一人ずつ参加者が来ます。</p><p>参加者全員を二人組と三人組に分けます。三人組をちょうど K 組作らなければなりません。</p><p>一つの組の費用は、その組の参加者の町をすべてつなぐのに必要な道路の長さの合計です。他の参加者の町を途中で通って構いません。同じ道路を複数の組が必要とするときは、それぞれの組の費用に含めます。</p><p>すべての組の費用の合計の最小値を求めてください。</p>
 <h3>制約</h3><ul><li>2 ≤ N ≤ 4000</li><li>0 ≤ 3K ≤ N かつ N−3K は偶数。</li><li>1 ≤ uᵢ,vᵢ ≤ N、1 ≤ wᵢ ≤ 10⁹。</li><li>入力はすべて整数。与えられるグラフは木。</li><li>実行時間制限8秒、メモリ512 MiB。</li></ul>
 <h3>入力</h3><pre>N K
@@ -20,7 +20,13 @@ u_{N-1} v_{N-1} w_{N-1}</pre><p>i 番目の道路は町 uᵢ と町 vᵢ を結�
 3 4 10
 4 5 1
 5 6 1</pre></div><div class="sample"><h4>出力</h4><pre>12</pre></div></div><p>すべて二人組です。道路3–4の両側にそれぞれ三人いるので、この道路を使う組が少なくとも一つ必要です。他の二組の費用はそれぞれ1以上です。(1,2)、(3,4)、(5,6) に分ければ合計12になります。</p>
-<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>9 3
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>6 2
+1 2 1
+2 3 1
+3 4 10
+4 5 1
+5 6 1</pre></div><div class="sample"><h4>出力</h4><pre>4</pre></div></div><p>例3と同じ道で、三人組を二つ作ります。(1,2,3) と (4,5,6) に分けると2+2=4で、長さ10の道は不要です。三人をつなぐには各組で少なくとも2本の道が必要なので、これが最小です。</p>
+<h3>入出力例 5</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>9 3
 1 2 10
 2 3 1
 1 4 10

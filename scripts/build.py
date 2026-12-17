@@ -16,7 +16,7 @@ BASE_STYLE = """
 .examples{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media(max-width:520px){.catalog .entry{grid-template-columns:auto minmax(0,1fr)}.catalog .time{grid-column:2}.examples{grid-template-columns:minmax(0,1fr)}main{padding-inline:14px}}
 """
-JS = "(() => {\n  const list = document.querySelector('.catalog');\n  if (!list) return;\n  const items = Array.from(list.querySelectorAll('.entry'));\n  const legacy = () => {\n    const link = document.getElementById(location.hash.slice(1))?.querySelector('a');\n    if (link) location.replace(link.href);\n    else if (document.body.dataset.home === 'true' && /^#p\\d{3,}$/.test(location.hash)) {\n      location.replace(new URL('problems/' + location.hash.slice(1) + '/', location.href));\n    }\n  };\n  if (document.body.dataset.home === 'true') {\n    window.addEventListener('hashchange', legacy);\n    if (/^#u\\d{3,}$/.test(location.hash)) {\n      location.replace(new URL('open/' + location.hash, location.href));\n      return;\n    }\n  }\n  legacy();\n  const form = document.getElementById('problem-tools');\n  if (!form) return;\n  const sort = document.getElementById('problem-sort');\n  const search = document.getElementById('problem-search');\n  const count = document.getElementById('problem-count');\n  const empty = document.getElementById('no-problems');\n  const normalize = s => s.normalize('NFKC').toLocaleLowerCase().trim();\n  const id = p => Number(p.id.slice(1));\n  const seconds = p => p.dataset.seconds ? Number(p.dataset.seconds) : null;\n  const render = () => {\n    const query = normalize(search.value);\n    const order = sort.value;\n    let visible = 0;\n    items.sort((a,b) => {\n      if (order === 'published') return id(b) - id(a);\n      const x=seconds(a), y=seconds(b);\n      if (x===null || y===null) return x===null && y===null ? id(b)-id(a) : x===null ? 1 : -1;\n      return (order==='short' ? x-y : y-x) || id(b)-id(a);\n    });\n    for (const p of items) {\n      const title = p.querySelector('a').textContent;\n      p.hidden = !normalize(title + ' #' + p.id.slice(1) + ' ' + id(p)).includes(query);\n      if (!p.hidden) visible++;\n      list.append(p);\n    }\n    count.textContent = visible + ' / ' + items.length + ' 問';\n    empty.hidden = visible !== 0;\n  };\n  const key = 'still-thinking-sort';\n  try {\n    const saved = localStorage.getItem(key);\n    if (['long','short','published'].includes(saved)) sort.value = saved;\n  } catch {}\n  sort.addEventListener('change', () => { try { localStorage.setItem(key, sort.value); } catch {} render(); });\n  search.addEventListener('input', render);\n  form.hidden = false;\n  render();\n})();\n"
+JS = "(() => {\n  const list = document.querySelector('.catalog');\n  if (!list) return;\n  const items = Array.from(list.querySelectorAll('.entry'));\n  const legacy = () => {\n    const link = document.getElementById(location.hash.slice(1))?.querySelector('a');\n    if (link) location.replace(link.href);\n    else if (document.body.dataset.home === 'true' && /^#p\\d{3,}$/.test(location.hash)) {\n      location.replace(new URL('problems/' + location.hash.slice(1) + '/', location.href));\n    }\n  };\n  if (document.body.dataset.home === 'true') {\n    window.addEventListener('hashchange', legacy);\n    if (/^#u\\d{3,}$/.test(location.hash)) {\n      location.replace(new URL('open/' + location.hash, location.href));\n      return;\n    }\n  }\n  legacy();\n  const form = document.getElementById('problem-tools');\n  if (!form) return;\n  const sort = document.getElementById('problem-sort');\n  const search = document.getElementById('problem-search');\n  if (!items.some(p => p.dataset.coreSeconds)) { for (const o of Array.from(sort.options)) if (o.value.startsWith('core-')) o.remove(); }\n  const count = document.getElementById('problem-count');\n  const empty = document.getElementById('no-problems');\n  const normalize = s => s.normalize('NFKC').toLocaleLowerCase().trim();\n  const id = p => Number(p.id.slice(1));\n  const seconds = (p, order) => { const v = order.startsWith('core-') ? p.dataset.coreSeconds : p.dataset.seconds; return v ? Number(v) : null; };\n  const render = () => {\n    const query = normalize(search.value);\n    const order = sort.value;\n    let visible = 0;\n    items.sort((a,b) => {\n      if (order === 'published') return id(b) - id(a);\n      const x=seconds(a, order), y=seconds(b, order);\n      if (x===null || y===null) return x===null && y===null ? id(b)-id(a) : x===null ? 1 : -1;\n      return (order.endsWith('short') ? x-y : y-x) || id(b)-id(a);\n    });\n    for (const p of items) {\n      const title = p.querySelector('a').textContent;\n      p.hidden = !normalize(title + ' #' + p.id.slice(1) + ' ' + id(p)).includes(query);\n      if (!p.hidden) visible++;\n      list.append(p);\n    }\n    count.textContent = visible + ' / ' + items.length + ' 問';\n    empty.hidden = visible !== 0;\n  };\n  const key = 'still-thinking-sort';\n  try {\n    const saved = localStorage.getItem(key);\n    if (Array.from(sort.options).some(o => o.value === saved)) sort.value = saved;\n  } catch {}\n  sort.addEventListener('change', () => { try { localStorage.setItem(key, sort.value); } catch {} render(); });\n  search.addEventListener('input', render);\n  form.hidden = false;\n  render();\n})();\n"
 
 ART = re.compile(r'<article\b[^>]*>.*?</article>', re.S)
 HEADER = re.compile(r'<header>.*?</header>', re.S)
@@ -26,7 +26,7 @@ DESCRIPTION = ('「未完答」は、Astra がこの試行で掲載の入力上�
                '上限は探索時の設定です。人類にとって未解決であること、難易度、上限を満たす解法の存在は保証しません。')
 TOOLBAR = """
 <div class="toolbar" id="problem-tools" hidden>
-<label>並び順<select id="problem-sort"><option value="long">所要時間が長い順</option><option value="short">所要時間が短い順</option><option value="published">掲載順（新しい順）</option></select></label>
+<label>並び順<select id="problem-sort"><option value="core-long">核心時間が長い順</option><option value="core-short">核心時間が短い順</option><option value="long">連続完答時間が長い順</option><option value="short">連続完答時間が短い順</option><option value="published">掲載順（新しい順）</option></select></label>
 <label class="search">問題を探す<input id="problem-search" type="search" autocomplete="off" placeholder="タイトル・問題番号"></label>
 <span class="muted count" id="problem-count" role="status" aria-live="polite"></span>
 </div>
@@ -67,7 +67,7 @@ def page(title, html, prefix='./', js=False, home=False):
 
 MEASUREMENT_NOTE = re.compile(r'<p class="(?:small(?: timing-retest)?|revision|muted)">.*?</p>', re.S)
 MEASUREMENT_SUMMARY = '<summary>計測・改訂・検証の詳細（ネタバレ）</summary>'
-SAFE_NOTE = '<p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p>'
+SAFE_NOTES = {'<p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p>', '<p class="muted">探索は掲載サンプル改訂前の問題文で実施しました。</p>'}
 
 def disclosure_parts(article):
     """Split into outer-level visible chunks and complete disclosure chunks."""
@@ -93,7 +93,7 @@ def hide_measurement_notes(article):
     """Keep timings in metadata; move detailed notes anywhere outside a fold."""
     notes = []
     def move(match):
-        if match.group() == SAFE_NOTE:
+        if match.group() in SAFE_NOTES:
             return match.group()
         notes.append(match.group())
         return ''
@@ -113,7 +113,7 @@ def hide_measurement_notes(article):
 
 def check_disclosures(article):
     for hidden, chunk in disclosure_parts(article):
-        if not hidden and any(m.group() != SAFE_NOTE for m in MEASUREMENT_NOTE.finditer(chunk)):
+        if not hidden and any(m.group() not in SAFE_NOTES for m in MEASUREMENT_NOTE.finditer(chunk)):
             raise ValueError('visible detailed measurement, revision or validation notes')
     if re.search(r'<details\b[^>]*\bopen(?:\s|=|>)', article):
         raise ValueError('spoiler disclosure is open by default')
@@ -153,16 +153,28 @@ def catalog(root, base, tier=None, prefix='./'):
             trials = re.search(r'\bdata-core-trials="(\d+)"', tag)
             scope = ('first' if trials and int(trials.group(1)) == 1 else 'min') if c else meta.get('scope')
             variant = re.search(r'\bdata-variant-of="(p\d{3,})"', tag)
-            collection = 'variant' if variant else (('quick' if core < 45 else 'selected') if core is not None else ('quick' if sec and int(sec)<120 else 'selected'))
+            automatic = 'quick' if core is not None and core < 45 else 'provisional'
+            override = meta.get('editorial_tier')
+            if override and override not in ('selected','quick','archive','provisional'):
+                raise ValueError(f'{id}: invalid editorial_tier')
+            # v4 needs explicit editorial judgement; old entries are migrated by audit.
+            collection = 'variant' if variant else (override or ('archive' if 'data-protocol="v4"' in tag else automatic))
+            if collection == 'selected' and 'data-protocol="v4"' in tag:
+                if core is None or core < 45 or not trials or int(trials.group(1)) != 2:
+                    raise ValueError(f'{id}: v4 selected entry lacks two eligible core trials')
             if tier and tier != 'all' and tier != collection:
                 continue
-            if core is not None:
-                label = {'min':'最短核心','first':'初回核心（1試行）'}.get(scope,'第2試行の核心')
+            if meta.get("measurement_scope") == "prior_constraints":
+                stamp = ""
+                detail = f'<small class="core-time">旧制約の核心 約{round(core)}秒（現制約は未計測）</small>' if core is not None else '<small class="core-time">現制約の核心未計測</small>'
+            elif core is not None:
+                stamp += f' data-core-seconds="{core}"'
+                label = {'min':'最短核心','first':'初回核心（1試行）'}.get(scope,'第2試行のみの核心')
                 detail = f'<small class="core-time">{label} 約{round(core)}秒</small>'
             else:
-                detail = '<small class="core-time">核心未計測・完答時間で暫定分類</small>'
+                detail = '<small class="core-time">核心未計測（難度評価の対象外）</small>'
             if tier == 'all':
-                detail += '<small class="core-time">' + {'quick':'短時間の良問','selected':'厳選','variant':'同型変種'}[collection] + '</small>'
+                detail += '<small class="core-time">' + {'quick':'短時間の良問','selected':'厳選','variant':'同型変種','archive':'通常完答','provisional':'再確認待ち'}[collection] + '</small>'
         rows.append(f'<li class="entry" id="{id}"{stamp}><span class="number">#{id[1:] if kind=="p" else id}</span>'
                     f'<a href="{target}">{escape(title)}</a><span class="time">{escape(time)}{detail}</span></li>')
     return '<ul class="catalog">\n'+'\n'.join(rows)+'\n</ul>', len(rows)
@@ -174,6 +186,8 @@ def main():
     ap.add_argument('--add', type=Path, action='append', default=[], help='one proposed article fragment; repeat for multiple')
     args=ap.parse_args()
     root=args.root
+    if not args.legacy:
+        write(root/'assets/site.js',JS.lstrip())
     if args.legacy:
         old=args.legacy.read_text(encoding='utf-8')
         original=ART.findall(old)
@@ -199,16 +213,18 @@ def main():
     quick, q = catalog(root,'problems','quick','../')
     all_solved, total = catalog(root,'problems','all','../')
     unfinished, m = catalog(root,'open')
-    variants = total-n-q
-    assert variants >= 0
+    _, variants = catalog(root,'problems','variant','../')
+    _, archived = catalog(root,'problems','archive','../')
+    _, provisional = catalog(root,'problems','provisional','../')
+    assert total == n+q+variants+archived+provisional
     intro = (root/'assets/introduction.html').read_text(encoding='utf-8')
-    split = '<p class="muted">明快で意外な核心をもつ問題を厳選。核心到達が45秒未満の問題は短時間の良問へ分けます。核心未計測の既存問題は検証完了2分を暫定基準にします。同型変種は全完答にのみ残します。人間の難易度とは異なります。</p>'
-    counts = f'<p class="muted">厳選 {n}問・<a href="quick/">短時間の良問 {q}問</a>・<a href="open/">未完答 {m}問</a> · <a href="all/">全完答 {total}問（同型変種 {variants}問を含む）</a></p>'
+    split = '<p class="muted">明快で意外な核心をもつ問題を、計測と編集上の品質を別々に確認して厳選します。短時間の良問・通常完答・再確認待ち・同型変種は全完答でも探せます。核心時間と連続完答時間は別指標であり、人間の難易度とは異なります。</p>'
+    counts = f'<p class="muted">厳選 {n}問・<a href="quick/">短時間の良問 {q}問</a>・<a href="open/">未完答 {m}問</a> · <a href="all/">全完答 {total}問（通常 {archived}・再確認待ち {provisional}・同型 {variants}）</a></p>'
     write(root/'index.html',page('still-thinking',intro+nav('./','selected')+'</header>'
                                 +'<h2>厳選した問題</h2>'+split+counts+TOOLBAR+selected,js=True,home=True))
     for folder,title,body,current,desc in [
         ('quick','短時間の良問',quick,'quick','Astra が短時間で核心に至ったものの、問題設定や発見に価値がある完答問題。'),
-        ('all','全完答問題',all_solved,'all','厳選・短時間の良問・同型変種をまとめて検索・並べ替えできます。')]:
+        ('all','全完答問題',all_solved,'all','厳選・短時間の良問・通常完答・再確認待ち・同型変種をまとめて検索・並べ替えできます。')]:
         write(root/folder/'index.html',page(title+' | still-thinking',
             f'<header><h1>{title}</h1><p>{desc}</p>'+nav('../',current)+'</header>'+split+TOOLBAR+body,'../',js=True))
     empty = '<p class="muted">未完答の掲載問題はまだありません。</p>' if not m else ''

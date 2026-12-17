@@ -21,20 +21,21 @@
   if (!form) return;
   const sort = document.getElementById('problem-sort');
   const search = document.getElementById('problem-search');
+  if (!items.some(p => p.dataset.coreSeconds)) { for (const o of Array.from(sort.options)) if (o.value.startsWith('core-')) o.remove(); }
   const count = document.getElementById('problem-count');
   const empty = document.getElementById('no-problems');
   const normalize = s => s.normalize('NFKC').toLocaleLowerCase().trim();
   const id = p => Number(p.id.slice(1));
-  const seconds = p => p.dataset.seconds ? Number(p.dataset.seconds) : null;
+  const seconds = (p, order) => { const v = order.startsWith('core-') ? p.dataset.coreSeconds : p.dataset.seconds; return v ? Number(v) : null; };
   const render = () => {
     const query = normalize(search.value);
     const order = sort.value;
     let visible = 0;
     items.sort((a,b) => {
       if (order === 'published') return id(b) - id(a);
-      const x=seconds(a), y=seconds(b);
+      const x=seconds(a, order), y=seconds(b, order);
       if (x===null || y===null) return x===null && y===null ? id(b)-id(a) : x===null ? 1 : -1;
-      return (order==='short' ? x-y : y-x) || id(b)-id(a);
+      return (order.endsWith('short') ? x-y : y-x) || id(b)-id(a);
     });
     for (const p of items) {
       const title = p.querySelector('a').textContent;
@@ -48,7 +49,7 @@
   const key = 'still-thinking-sort';
   try {
     const saved = localStorage.getItem(key);
-    if (['long','short','published'].includes(saved)) sort.value = saved;
+    if (Array.from(sort.options).some(o => o.value === saved)) sort.value = saved;
   } catch {}
   sort.addEventListener('change', () => { try { localStorage.setItem(key, sort.value); } catch {} render(); });
   search.addEventListener('input', render);

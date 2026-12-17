@@ -1,18 +1,24 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>二つの棚で長く待つ | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p060" data-seconds="195" data-core-seconds="92.636" data-core-trials="2"><div class="meta"><a class="number permalink" href="#p060">#060</a><span>2026-12-17</span><span class="time">3分15秒</span></div><h2 class="problem-title">二つの棚で長く待つ</h2>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>二つの棚で長く待つ | still-thinking</title><link rel="stylesheet" href="../../assets/site.css"></head><body><main><nav class="site-nav" aria-label="問題の区分"><a href="../../">厳選</a><a href="../../quick/">短時間の良問</a><a href="../../all/">全完答</a><a href="../../open/">Still thinking（未完答）</a></nav><article class="problem" id="p060" data-seconds="195" data-core-seconds="92.636" data-core-trials="2"><div class="meta"><a class="number permalink" href="#p060">#060</a><span>2026-12-17</span><span class="time">3分15秒</span></div><p class="muted">解答時間は掲載サンプル改訂前の問題文での計測です。</p><h2 class="problem-title">二つの棚で長く待つ</h2>
 <p>赤と青の棚があり、各棚にはカードを C 枚まで積めます。どちらの棚も最初は空です。</p><p>時刻 T₁ &lt; T₂ &lt; … &lt; T₂ₙ に、順に 2N 回の操作を行います。各操作の記号は <code>+</code> または <code>-</code> です。</p><ul><li><code>+</code>：赤の棚の一番上にカードを1枚置くか、青の棚の一番上のカードを1枚取り出す。</li><li><code>-</code>：青の棚の一番上にカードを1枚置くか、赤の棚の一番上のカードを1枚取り出す。</li></ul><p>空の棚から取り出したり、満杯の棚に置いたりすることはできません。時刻 t に置いたカードを時刻 u に取り出すと、得点 (u−t)² を得ます。</p><p>最後に両方の棚を空にし、赤の棚に置く操作をちょうど K 回行うとき、得点の合計の最大値を求めてください。不可能なら −1 を出力してください。</p><h3>制約</h3><ul><li>1 ≤ N ≤ 150</li><li>1 ≤ C ≤ N、0 ≤ K ≤ N</li><li>0 ≤ T₁ &lt; T₂ &lt; … &lt; T₂ₙ ≤ 10⁶、すべて整数</li><li>S は長さ2Nの文字列で、+ と - をN個ずつ含む。</li><li>実行時間制限4秒、メモリ512 MiB。</li></ul><h3>入力</h3><pre>N C K
 S
 T_1 ... T_(2N)</pre><h3>出力</h3><p>得点の合計の最大値。不可能なら -1。</p>
 <h3>入出力例 1</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 1 2
 +-+-+-
 0 1 2 3 4 5</pre></div><div class="sample"><h4>出力</h4><pre>11</pre></div></div><p>時刻 0 と 4 に赤の棚へ、時刻 1 に青の棚へカードを置きます。青のカードは時刻 2 に、赤のカードは時刻 3 と 5 に取り出せます。得点は 9+1+1=11 です。赤に置く回数が 1 回なら最大 27 点、3 回なら最大 3 点ですが、この例では 2 回に限ります。</p>
-<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 2 2
+<h3>入出力例 2</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 1 1
++-+-+-
+0 1 2 3 4 5</pre></div><div class="sample"><h4>出力</h4><pre>27</pre></div></div><p>例1からKだけを1にしました。時刻0に赤に置いた1枚を時刻5に取り出し、青は時刻1から2と3から4に使います。得点は25+1+1=27です。赤は時刻0に置くしかなく、残る二つの+は必ず青からの取り出しなのでこの手順に決まります。</p>
+<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 2 3
 +++---
-0 1 2 3 4 5</pre></div><div class="sample"><h4>出力</h4><pre>-1</pre></div></div><p>最初の三つの操作中は青の棚が空のままなので、すべて赤の棚にカードを置く必要があります。赤の棚には 2 枚しか置けません。</p>
-<h3>入出力例 3</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 2 2
+0 1 2 3 4 5</pre></div><div class="sample"><h4>出力</h4><pre>-1</pre></div></div><p>最初の三つの+は全て赤に置くしかありません。赤に3回置く指定には合いますが、棚の容量が2枚なので3枚目を置けません。</p>
+<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 3 3
++++---
+0 1 2 3 4 5</pre></div><div class="sample"><h4>出力</h4><pre>35</pre></div></div><p>直前の例から容量だけを3に変えました。赤に時刻0、1、2に置き、上から時刻3、4、5に取り出す一通りです。得点は1+9+25=35です。</p>
+<h3>入出力例 5</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>3 2 2
 ++--+-
 0 1 3 7 10 11</pre></div><div class="sample"><h4>出力</h4><pre>206</pre></div></div><p>時刻 0 と 1 に赤の棚に置き、時刻 3 に青の棚に置きます。時刻 7 に赤、時刻 10 に青、時刻 11 に赤から取り出します。時刻 7 に取り出す赤のカードは時刻 1 に置いたものです。得点は 36+49+121=206 です。</p>
-<h3>入出力例 4</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 3 3
+<h3>入出力例 6</h3><div class="examples"><div class="sample"><h4>入力</h4><pre>4 3 3
 +-++--+-
 0 1 2 3 5 7 8 13</pre></div><div class="sample"><h4>出力</h4><pre>247</pre></div></div><p>時刻 0、2、3 に赤の棚に、時刻 1 に青の棚に置きます。時刻 5、7 に赤から、8 に青から、13 に赤から取り出すと、得点は 4+25+49+169=247 です。</p>
 <details class="core-insight"><summary>明快で意外な核心 <span class="spoiler-label">（ネタバレ）</span></summary><p>両棚に置いた累計枚数を最大化する基準の操作列を作ると、指定回数 K のためにそこから外れる区間はすべて片方の棚だけで操作する区間にできる。しかもその区間は、基準で反対色のカードが棚にある期間と一致する。カードの時刻を丸ごと持つ探索が、基準の入れ子区間を選ぶ問題に変わる。</p></details>
